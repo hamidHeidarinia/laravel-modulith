@@ -1,0 +1,12 @@
+{
+    "name": "modules/{{module-name}}",
+    "description": "",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Modules\\{{ModuleNamespaceJson}}\\": "app/",
+            "Modules\\{{ModuleNamespaceJson}}\\Database\\Factories\\": "database/factories/",
+            "Modules\\{{ModuleNamespaceJson}}\\Database\\Seeders\\": "database/seeders/"
+        }
+    }
+}

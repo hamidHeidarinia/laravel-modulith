@@ -1,0 +1,6 @@
+{
+    "name": "{{ModuleName}}",
+    "alias": "{{module-name}}",
+    "description": "",
+    "priority": 0
+}
