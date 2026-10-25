@@ -1,0 +1,57 @@
+{
+    "name": "hamidheidarinia/laravel-modulith",
+    "description": "A modular monolith toolkit for Laravel: create and manage isolated modules for large applications and SaaS platforms.",
+    "type": "library",
+    "license": "GPL-3.0",
+    "authors": [
+        {
+            "name": "Hamid Heidarinia",
+            "email": "heidarinia.hamid@gmail.com"
+        }
+    ],
+    "keywords": [
+        "laravel",
+        "modules",
+        "modular",
+        "modular-monolith",
+        "modulith",
+        "sail"
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/console": "^12.0|^13.0",
+        "illuminate/filesystem": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modular\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modular\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modular\\ModularServiceProvider"
+            ],
+            "aliases": {
+                "Module": "Modular\\Facades\\Module"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite=Unit",
+        "test:feature": "phpunit --testsuite=Feature"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
