@@ -1,32 +1,33 @@
 <?php
 
-namespace Modular\Console\Commands\Make;
+namespace Modulith\Console\Commands\Make;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
-use Modular\Support\NameParser;
-use Modular\Support\Stubs;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\NameParser;
+use Modulith\Support\Stubs;
 
 /**
-* Create the Repository interface and implementation:
-* app/Repositories/Contracts/{Name}RepositoryInterface.php
-* app/Repositories/{Name}Repository.php
-*
-* The interface is automatically bound to its implementation by the module provider.
-*/
+ * Creates a repository interface and its implementation:
+ *   app/Repositories/Contracts/{Name}RepositoryInterface.php
+ *   app/Repositories/{Name}Repository.php
+ *
+ * The interface is bound to the implementation automatically by the module provider.
+ */
 class MakeRepositoryCommand extends Command
 {
     use InteractsWithModules;
-    
-    protected $signature = 'module:make-repository {module : Module name, e.g. Order}
-                                {name : Entity name, e.g. Order (may include subdirectories, e.g. Admin/Report)}
-                                {--model= : Model name (defaults to the entity name)}
-                                {--force : Overwrite if files exist}';
 
-    protected $description = 'Create a Repository and its Interface in a module';
+    protected $signature = 'module:make-repository {module : Module name, e.g. Order}
+                            {name : Entity name, e.g. Order (may include sub-directories, e.g. Admin/Report)}
+                            {--model= : Model name (default: the entity name)}
+                            {--force : Overwrite if it already exists}';
+
+    protected $description = 'Create a repository and its interface in a module';
+
     public function handle(Filesystem $files, ModuleManager $manager): int
     {
         $module = $this->resolveModuleOrFail($manager, $this->argument('module'));
@@ -38,7 +39,7 @@ class MakeRepositoryCommand extends Command
         $parsed = NameParser::parse((string) $this->argument('name'));
 
         if ($parsed === null) {
-            $this->error('Invalid name; each segment must start with a letter and contain only letters, numbers, or underscores.');
+            $this->error('Invalid name; each segment must start with a letter and contain only letters, numbers or underscores.');
 
             return self::FAILURE;
         }
@@ -91,7 +92,7 @@ class MakeRepositoryCommand extends Command
             $this->info("{$label} created: {$target}");
         }
 
-        $this->line('The Interface is automatically bound to the Repository by the module provider.');
+        $this->line('The module provider binds the interface to the repository automatically.');
 
         return self::SUCCESS;
     }

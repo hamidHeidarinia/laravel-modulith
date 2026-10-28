@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class ModulePublishCommandTest extends TestCase
 {

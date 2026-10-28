@@ -1,11 +1,11 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\Module;
-use Modular\Modules\ModuleManager;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\Module;
+use Modulith\Modules\ModuleManager;
 
 class ModuleRouteListCommand extends Command
 {
@@ -13,7 +13,7 @@ class ModuleRouteListCommand extends Command
 
     protected $signature = 'module:route-list {module? : Module name (default: all enabled modules)}';
 
-    protected $description = 'Display the routes of a module (or of all enabled modules)';
+    protected $description = 'List the routes of a module (or of all enabled modules)';
 
     public function handle(ModuleManager $manager): int
     {
@@ -44,7 +44,7 @@ class ModuleRouteListCommand extends Command
         }
 
         if ($rows === []) {
-            $this->warn('No routes were found for the module(s).');
+            $this->warn('No routes were found for the selected module(s).');
 
             return self::SUCCESS;
         }
@@ -57,12 +57,12 @@ class ModuleRouteListCommand extends Command
     }
 
     /**
-    * A route belongs to the module whose namespace matches its controller's namespace or whose
-    * route name prefix matches; if several modules match (e.g. Shop and Shop/Orders), the deepest module wins.
-    *
-    * @param \Illuminate\Routing\Route $route
-    * @param Module[] $modules
-    */
+     * A route belongs to the module whose namespace matches its controller or whose name prefix matches its name;
+     * if several modules match (e.g. Shop and Shop/Orders) the deepest module wins.
+     *
+     * @param \Illuminate\Routing\Route $route
+     * @param Module[] $modules
+     */
     protected function ownerOf($route, array $modules): ?Module
     {
         $action = $route->getActionName();

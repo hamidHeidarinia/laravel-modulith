@@ -1,13 +1,13 @@
-# {{ModuleName}} Module
+# {{ModuleName}} module
 
-This module has exactly the same directory structure as the root of a Laravel project; in other words, it is itself a small, independent Laravel application.
+This module has exactly the same directory layout as the root of a Laravel project; in other words it is a small, self-contained Laravel application of its own.
 Full namespace of this module: `Modules\{{ModuleNamespace}}`
 
 ## Structure
 ```
 {{ModuleName}}/
-├── module.json                   # Module metadata (name, priority, service provider)
-├── composer.json                 # For reference / standalone publishing only (the main autoload is registered in the project's root composer.json)
+├── module.json                   # Module metadata (name, alias, description, priority)
+├── composer.json                 # Reference / stand-alone publishing only (the main autoload is registered in the project's root composer.json)
 ├── app/
 │   ├── Http/Controllers/
 │   ├── Models/
@@ -29,14 +29,14 @@ Full namespace of this module: `Modules\{{ModuleNamespace}}`
     └── Feature/
 ```
 
-## Usage in Sail
+## Usage with Sail
 ```bash
-vendor/bin/sail module:list
-vendor/bin/sail migrate
-vendor/bin/sail test --testsuite=Modules
+./vendor/bin/sail artisan module:list
+./vendor/bin/sail artisan module:migrate {{ModuleName}}
+./vendor/bin/sail artisan module:test {{ModuleName}}
 ```
 
-## Route URL of This Module
+## Route URL of this module
 ```
 /{{module-route}}
 ```

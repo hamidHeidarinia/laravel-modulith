@@ -1,11 +1,11 @@
 <?php
 
-namespace Modular\Tests\Feature\Generators;
+namespace Modulith\Tests\Feature\Generators;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Generators\GeneratorDefinition;
-use Modular\Generators\GeneratorRegistry;
-use Modular\Tests\TestCase;
+use Modulith\Generators\GeneratorDefinition;
+use Modulith\Generators\GeneratorRegistry;
+use Modulith\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class MakeClassCommandsTest extends TestCase
@@ -43,7 +43,7 @@ class MakeClassCommandsTest extends TestCase
         $this->assertStringContainsString("namespace {$expectedNamespace};", $code);
         $this->assertMatchesRegularExpression('/\b(class|interface|trait|enum) ' . $class . '\b/', $code);
 
-        token_get_all($code, TOKEN_PARSE); // Syntax error => ParseError
+        token_get_all($code, TOKEN_PARSE);   // syntax error => ParseError
         $this->addToAssertionCount(1);
     }
 
@@ -238,7 +238,7 @@ class MakeClassCommandsTest extends TestCase
     {
         $this->createBareModule('Blog');
 
-        $dir = $this->workspace . '/stubs/modular/generators';
+        $dir = $this->workspace . '/stubs/modulith/generators';
         mkdir($dir, 0777, true);
         file_put_contents("{$dir}/trait.stub", "<?php\n// custom {{ class }}\n");
 

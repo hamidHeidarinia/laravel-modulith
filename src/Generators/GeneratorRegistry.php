@@ -1,44 +1,44 @@
 <?php
 
-namespace Modular\Generators;
+namespace Modulith\Generators;
 
 use Illuminate\Console\Command;
-use Modular\Console\Commands\Make\MakeClassCommand;
-use Modular\Console\Commands\Make\MakeConfigCommand;
-use Modular\Console\Commands\Make\MakeMigrationCommand;
-use Modular\Console\Commands\Make\MakeModelCommand;
-use Modular\Console\Commands\Make\MakeRepositoryCommand;
-use Modular\Console\Commands\Make\MakeTableMigrationCommand;
-use Modular\Console\Commands\Make\MakeViewCommand;
+use Modulith\Console\Commands\Make\MakeClassCommand;
+use Modulith\Console\Commands\Make\MakeConfigCommand;
+use Modulith\Console\Commands\Make\MakeMigrationCommand;
+use Modulith\Console\Commands\Make\MakeModelCommand;
+use Modulith\Console\Commands\Make\MakeRepositoryCommand;
+use Modulith\Console\Commands\Make\MakeTableMigrationCommand;
+use Modulith\Console\Commands\Make\MakeViewCommand;
 
 /**
-* The list of all module:make-* commands (equivalent to Laravel's own make:* commands, but inside a module).
-*/
+ * Registry of all module:make-* commands (module-aware equivalents of Laravel's make:* commands).
+ */
 final class GeneratorRegistry
 {
     /** @return GeneratorDefinition[] */
     public static function definitions(): array
     {
-        $model = '{--model= : Name of the related model (default: guessed from the class name)}';
+        $model = '{--model= : Related model name (default: guessed from the class name)}';
 
         return [
-            new GeneratorDefinition('cast', 'Create a new Cast in the module', 'cast', 'app/Casts', 'Casts'),
-            new GeneratorDefinition('channel', 'Create a Channel class for broadcasting', 'channel', 'app/Broadcasting', 'Broadcasting'),
-            new GeneratorDefinition('class', 'Create a simple class in the module', 'class', 'app'),
+            new GeneratorDefinition('cast', 'Create a new cast in a module', 'cast', 'app/Casts', 'Casts'),
+            new GeneratorDefinition('channel', 'Create a broadcasting channel class in a module', 'channel', 'app/Broadcasting', 'Broadcasting'),
+            new GeneratorDefinition('class', 'Create a plain class in a module', 'class', 'app'),
             new GeneratorDefinition(
-                'command', 'Create an artisan command in the module', 'command', 'app/Console/Commands', 'Console\\Commands',
-                options: ['{--command= : Name of the artisan command (default: module-alias:class-name)}'],
+                'command', 'Create an Artisan command in a module', 'command', 'app/Console/Commands', 'Console\\Commands',
+                options: ['{--command= : Artisan command name (default: module-alias:class-name)}'],
                 hint: 'Commands in this directory are registered automatically by the provider of modules created with module:make.',
             ),
             new GeneratorDefinition(
-                'component', 'Create a class-based Component along with its view', 'component', 'app/View/Components', 'View\\Components',
+                'component', 'Create a class-based component together with its view', 'component', 'app/View/Components', 'View\\Components',
                 extra: ['stub' => 'component.view', 'path' => 'resources/views/components/{path}.blade.php'],
             ),
             new GeneratorDefinition(
-                'controller', 'Create a controller in the module', 'controller.plain', 'app/Http/Controllers', 'Http\\Controllers', 'Controller',
+                'controller', 'Create a controller in a module', 'controller.plain', 'app/Http/Controllers', 'Http\\Controllers', 'Controller',
                 options: [
                     '{--api : API controller (without create/edit)}',
-                    '{--invokable : Single-method controller with __invoke}',
+                    '{--invokable : Single-action controller with __invoke}',
                     '{--resource : Resource controller with all methods}',
                 ],
                 variants: [
@@ -47,65 +47,65 @@ final class GeneratorRegistry
                     'resource' => ['stub' => 'controller.resource'],
                 ],
             ),
-            new GeneratorDefinition('enum', 'Create a new Enum in the module', 'enum', 'app/Enums', 'Enums'),
-            new GeneratorDefinition('event', 'Create a new Event in the module', 'event', 'app/Events', 'Events'),
-            new GeneratorDefinition('exception', 'Create an Exception class in the module', 'exception', 'app/Exceptions', 'Exceptions'),
+            new GeneratorDefinition('enum', 'Create a new enum in a module', 'enum', 'app/Enums', 'Enums'),
+            new GeneratorDefinition('event', 'Create a new event in a module', 'event', 'app/Events', 'Events'),
+            new GeneratorDefinition('exception', 'Create an exception class in a module', 'exception', 'app/Exceptions', 'Exceptions'),
             new GeneratorDefinition(
-                'factory', 'Create a model Factory in the module', 'factory', 'database/factories', 'Database\\Factories', 'Factory',
+                'factory', 'Create a model factory in a module', 'factory', 'database/factories', 'Database\\Factories', 'Factory',
                 options: [$model],
             ),
-            new GeneratorDefinition('interface', 'Create an Interface in the module', 'interface', 'app/Interfaces', 'Interfaces'),
-            new GeneratorDefinition('job', 'Create a queue Job in the module', 'job', 'app/Jobs', 'Jobs'),
-            new GeneratorDefinition('job-middleware', 'Create a Job Middleware in the module', 'job-middleware', 'app/Jobs/Middleware', 'Jobs\\Middleware'),
-            new GeneratorDefinition('listener', 'Create a Listener in the module', 'listener', 'app/Listeners', 'Listeners'),
+            new GeneratorDefinition('interface', 'Create an interface in a module', 'interface', 'app/Interfaces', 'Interfaces'),
+            new GeneratorDefinition('job', 'Create a queued job in a module', 'job', 'app/Jobs', 'Jobs'),
+            new GeneratorDefinition('job-middleware', 'Create a job middleware in a module', 'job-middleware', 'app/Jobs/Middleware', 'Jobs\\Middleware'),
+            new GeneratorDefinition('listener', 'Create an event listener in a module', 'listener', 'app/Listeners', 'Listeners'),
             new GeneratorDefinition(
-                'mail', 'Create a Mailable along with its view', 'mail', 'app/Mail', 'Mail',
+                'mail', 'Create a mailable together with its view', 'mail', 'app/Mail', 'Mail',
                 extra: ['stub' => 'mail.view', 'path' => 'resources/views/mail/{path}.blade.php'],
             ),
             new GeneratorDefinition(
-                'middleware', 'Create a Middleware in the module', 'middleware', 'app/Http/Middleware', 'Http\\Middleware',
+                'middleware', 'Create a middleware in a module', 'middleware', 'app/Http/Middleware', 'Http\\Middleware',
                 hint: 'To use it, register the middleware in the module provider or in bootstrap/app.php.',
             ),
-            new GeneratorDefinition('model', 'Create an Eloquent model in the module', 'model', 'app/Models', 'Models', options: [
-                '{--m|migration : Create the model migration}',
-                '{--f|factory : Create the model factory}',
-                '{--s|seeder : Create the model seeder}',
-                '{--c|controller : Create the model resource controller}',
-                '{--p|policy : Create the model policy}',
-                '{--a|all : Create the migration, factory, seeder, controller and policy}',
+            new GeneratorDefinition('model', 'Create an Eloquent model in a module', 'model', 'app/Models', 'Models', options: [
+                '{--m|migration : Create a migration for the model}',
+                '{--f|factory : Create a factory for the model}',
+                '{--s|seeder : Create a seeder for the model}',
+                '{--c|controller : Create a resource controller for the model}',
+                '{--p|policy : Create a policy for the model}',
+                '{--a|all : Create a migration, factory, seeder, controller and policy}',
             ]),
-            new GeneratorDefinition('notification', 'Create a Notification in the module', 'notification', 'app/Notifications', 'Notifications'),
-            new GeneratorDefinition('observer', 'Create a model Observer in the module', 'observer', 'app/Observers', 'Observers', 'Observer', options: [$model]),
+            new GeneratorDefinition('notification', 'Create a notification in a module', 'notification', 'app/Notifications', 'Notifications'),
+            new GeneratorDefinition('observer', 'Create a model observer in a module', 'observer', 'app/Observers', 'Observers', 'Observer', options: [$model]),
             new GeneratorDefinition(
-                'policy', 'Create a Policy in the module', 'policy', 'app/Policies', 'Policies', 'Policy',
+                'policy', 'Create a policy in a module', 'policy', 'app/Policies', 'Policies', 'Policy',
                 options: [$model],
                 variants: ['model' => ['stub' => 'policy.model']],
             ),
             new GeneratorDefinition(
-                'provider', 'Create an additional Service Provider in the module', 'provider', 'app/Providers', 'Providers', 'ServiceProvider',
-                hint: 'This provider is not registered automatically; register it in register() or boot() of the module\'s main provider.',
+                'provider', 'Create an additional service provider in a module', 'provider', 'app/Providers', 'Providers', 'ServiceProvider',
+                hint: 'This provider is not registered automatically; register it in register() or boot() of the main module provider.',
             ),
-            new GeneratorDefinition('request', 'Create a Form Request in the module', 'request', 'app/Http/Requests', 'Http\\Requests', 'Request'),
-            new GeneratorDefinition('resource', 'Create an API Resource in the module', 'resource', 'app/Http/Resources', 'Http\\Resources'),
-            new GeneratorDefinition('rule', 'Create a Validation Rule in the module', 'rule', 'app/Rules', 'Rules'),
-            new GeneratorDefinition('scope', 'Create a Global Scope in the module', 'scope', 'app/Models/Scopes', 'Models\\Scopes'),
+            new GeneratorDefinition('request', 'Create a form request in a module', 'request', 'app/Http/Requests', 'Http\\Requests', 'Request'),
+            new GeneratorDefinition('resource', 'Create an API resource in a module', 'resource', 'app/Http/Resources', 'Http\\Resources'),
+            new GeneratorDefinition('rule', 'Create a validation rule in a module', 'rule', 'app/Rules', 'Rules'),
+            new GeneratorDefinition('scope', 'Create a global scope in a module', 'scope', 'app/Models/Scopes', 'Models\\Scopes'),
             new GeneratorDefinition(
-                'service', 'Create a Service in the module', 'service', 'app/Services', 'Services', 'Service',
-                options: ['{--repository : Inject the module\'s Repository Interface (must have been created beforehand with module:make-repository)}'],
+                'service', 'Create a service class in a module', 'service', 'app/Services', 'Services', 'Service',
+                options: ['{--repository : Inject the repository interface of the module (create it first with module:make-repository)}'],
                 variants: ['repository' => ['stub' => 'service.repository']],
             ),
-            new GeneratorDefinition('seeder', 'Create a Seeder in the module', 'seeder', 'database/seeders', 'Database\\Seeders', 'Seeder'),
+            new GeneratorDefinition('seeder', 'Create a seeder in a module', 'seeder', 'database/seeders', 'Database\\Seeders', 'Seeder'),
             new GeneratorDefinition(
-                'test', 'Create a test class in the module', 'test.feature', 'tests/Feature', 'Tests\\Feature', 'Test',
+                'test', 'Create a test class in a module', 'test.feature', 'tests/Feature', 'Tests\\Feature', 'Test',
                 options: ['{--unit : Create a Unit test instead of a Feature test}'],
                 variants: ['unit' => ['stub' => 'test.unit', 'dir' => 'tests/Unit', 'namespace' => 'Tests\\Unit']],
             ),
-            new GeneratorDefinition('trait', 'Create a Trait in the module', 'trait', 'app/Traits', 'Traits'),
+            new GeneratorDefinition('trait', 'Create a trait in a module', 'trait', 'app/Traits', 'Traits'),
         ];
     }
 
     /**
-     * Ready-made migrations (equivalent to Laravel's make:*-table).
+     * Ready-made table migrations (equivalents of Laravel's make:*-table commands).
      *
      * @return array<string, array{description: string, stub: string, migration: string}>
      */
@@ -122,7 +122,7 @@ final class GeneratorRegistry
     }
 
     /**
-     * All generator commands (as instances, since the signature is built from data).
+     * All generator commands (as instances, because their signature is built from data).
      *
      * @return Command[]
      */

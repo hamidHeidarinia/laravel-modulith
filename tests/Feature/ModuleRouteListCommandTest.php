@@ -1,10 +1,10 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class ModuleRouteListCommandTest extends TestCase
 {
@@ -67,7 +67,7 @@ class ModuleRouteListCommandTest extends TestCase
         $exit = Artisan::call('module:route-list', ['module' => 'Quiet']);
 
         $this->assertSame(0, $exit);
-        $this->assertStringContainsString('Not found', Artisan::output());
+        $this->assertStringContainsString('No routes were found', Artisan::output());
     }
 
     public function test_unknown_module_fails(): void

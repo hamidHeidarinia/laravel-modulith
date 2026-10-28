@@ -1,22 +1,22 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
 
 class ModulePublishCommand extends Command
 {
     use InteractsWithModules;
 
     public const TAGS = ['config', 'views', 'lang'];
-    
-    protected $signature = 'module:publish {module : Module name}
-                                {--tag=* : config, views, or lang (default: all)}
-                                {--force : Overwrite existing files}';
 
-    protected $description = 'Publish a module\'s config, views, and lang files into the project (equivalent to vendor:publish)';
+    protected $signature = 'module:publish {module : Module name}
+                            {--tag=* : config, views or lang (default: all)}
+                            {--force : Overwrite existing files}';
+
+    protected $description = 'Publish the config, views and lang files of a module into the project (like vendor:publish)';
 
     public function handle(ModuleManager $manager): int
     {

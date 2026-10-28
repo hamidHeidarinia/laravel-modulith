@@ -1,20 +1,20 @@
 <?php
 
-namespace Modular\Console\Commands\Make;
+namespace Modulith\Console\Commands\Make;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Generators\GeneratorDefinition;
-use Modular\Modules\ModuleManager;
-use Modular\Support\NameParser;
-use Modular\Support\Stubs;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Generators\GeneratorDefinition;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\NameParser;
+use Modulith\Support\Stubs;
 
 /**
-* Generic command for creating a class inside a module; the behavior of each command
-* (module:make-controller, etc.) comes from GeneratorDefinition.
-*/
+ * Generic class generator for modules; the behaviour of each command (module:make-controller, ...)
+ * is taken from its GeneratorDefinition.
+ */
 class MakeClassCommand extends Command
 {
     use InteractsWithModules;
@@ -38,8 +38,8 @@ class MakeClassCommand extends Command
         $parsed = NameParser::parse((string) $this->argument('name'));
 
         if ($parsed === null) {
-            $this->error('The name is invalid.');
-            $this->line('Each segment must start with a letter and contain only letters, numbers, or underscores; for a subdirectory use /, e.g. Admin/Post.');
+            $this->error('Invalid name.');
+            $this->line('Each segment must start with a letter and contain only letters, numbers or underscores; use / for sub-directories, e.g. Admin/Post.');
 
             return self::FAILURE;
         }
@@ -61,7 +61,7 @@ class MakeClassCommand extends Command
         $target = $module->path . '/' . $relativeDir . '/' . $class . '.php';
 
         if ($files->exists($target) && ! $this->option('force')) {
-                $this->error("{$class} already exists. Use --force to overwrite it.");
+            $this->error("{$class} already exists. Use --force to overwrite it.");
 
             return self::FAILURE;
         }
@@ -105,7 +105,7 @@ class MakeClassCommand extends Command
         $files->ensureDirectoryExists(dirname($target));
         $files->put($target, Stubs::render(Stubs::get($files, $stub), $replacements));
 
-        $this->info("{$class} was created: {$target}");
+        $this->info("{$class} created: {$target}");
 
         if ($extraPath !== null) {
             $extraTarget = $module->path . '/' . $extraPath;
@@ -113,7 +113,7 @@ class MakeClassCommand extends Command
             if (! $files->exists($extraTarget) || $this->option('force')) {
                 $files->ensureDirectoryExists(dirname($extraTarget));
                 $files->put($extraTarget, Stubs::render(Stubs::get($files, $g->extra['stub']), $replacements));
-                $this->info("The view file was created: {$extraTarget}");
+                $this->info("View file created: {$extraTarget}");
             }
         }
 

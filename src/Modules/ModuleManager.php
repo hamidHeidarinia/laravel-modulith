@@ -1,6 +1,6 @@
 <?php
 
-namespace Modular\Modules;
+namespace Modulith\Modules;
 
 use Illuminate\Filesystem\Filesystem;
 
@@ -17,10 +17,9 @@ class ModuleManager
     }
 
     /**
-    * Recursively scan the modules directory; every directory that contains
-    * a module.json is considered a module (at any depth, so nested modules
-    * are supported as well).
-    */
+     * Recursively scans the modules directory; every directory that contains a module.json
+     * counts as a module (at any depth, so nested modules are supported).
+     */
     public function scan(): void
     {
         $this->modules = [];
@@ -48,7 +47,7 @@ class ModuleManager
             );
         }
 
-        // Loading order is based on the priority in module.json (default 0)
+        // Load order is based on the priority in module.json (default 0)
         uasort($this->modules, function (Module $a, Module $b) {
             $pa = $this->readMeta($a)['priority'] ?? 0;
             $pb = $this->readMeta($b)['priority'] ?? 0;
@@ -57,8 +56,8 @@ class ModuleManager
     }
 
     /**
-    * Recursively search for every directory that contains a module.json, at any depth.
-    */
+     * Recursively finds every directory that has a module.json, at any depth.
+     */
     protected function findModuleDirectories(string $dir): array
     {
         $found = [];
@@ -103,9 +102,9 @@ class ModuleManager
     }
 
     /**
-    * Find a module by the name the user typed; besides an exact match, it is
-    * insensitive to case and to "-" and "_" (blog, article-management/category and ArticleManagement/Category are all the same).
-    */
+     * Finds a module from the name the user typed; besides an exact match it ignores letter
+     * case and - / _ characters (blog, task-manager/hamid and TaskManager/Hamid are the same).
+     */
     public function resolve(string $name): ?Module
     {
         $name = trim(str_replace('\\', '/', $name), '/');
@@ -128,6 +127,48 @@ class ModuleManager
         }
 
         return null;
+    }
+
+    /**
+     * Modules nested inside the given module, at any depth.
+     *
+     * @return Module[]
+     */
+    public function nested(Module $module): array
+    {
+        $prefix = $module->name . '/';
+
+        return array_values(array_filter(
+            $this->modules,
+            fn (Module $m) => str_starts_with($m->name, $prefix)
+        ));
+    }
+
+    /**
+     * Permanently deletes a module directory, removes it from the status file
+     * and prunes parent directories that became empty.
+     */
+    public function delete(Module $module): void
+    {
+        $this->files->deleteDirectory($module->path);
+
+        if ($this->files->exists($this->statusFile)) {
+            $this->writeStatus(array_diff($this->disabledModules(), [$module->name]));
+        }
+
+        $this->pruneEmptyParents($module->path);
+        $this->scan();
+    }
+
+    protected function pruneEmptyParents(string $path): void
+    {
+        $root = rtrim(str_replace('\\', '/', $this->modulesPath), '/');
+        $dir = dirname(str_replace('\\', '/', $path));
+
+        while ($dir !== $root && str_starts_with($dir, $root . '/') && is_dir($dir) && ! (new \FilesystemIterator($dir))->valid()) {
+            $this->files->deleteDirectory($dir);
+            $dir = dirname($dir);
+        }
     }
 
     public function has(string $name): bool

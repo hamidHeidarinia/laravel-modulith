@@ -1,15 +1,16 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Modular\Modules\ModuleManager;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\ComposerRunner;
 
 class ModuleMakeCommand extends Command
 {
-    protected $signature = 'module:make {name : Module name; for a nested module use /, e.g. ArticleManagement/category}
+    protected $signature = 'module:make {name : Module name; for a nested module use /, e.g. TaskManager/Hamid}
                             {--force : Overwrite if it already exists}
                             {--repository : Create a Repository and its Interface (app/Repositories)}';
 
@@ -23,14 +24,14 @@ class ModuleMakeCommand extends Command
             return self::FAILURE;
         }
 
-        $name = implode('/', $segments);           // "ArticleManagement/category"
-        $shortName = end($segments);                 // "category"
-        $namespacePath = implode('\\', $segments);    // "ArticleManagement\category"  (single backslash, for php files)
-        $namespacePathJson = implode('\\\\', $segments); // "ArticleManagement\\category" (double backslash, for json files)
+        $name = implode('/', $segments);           // "TaskManager/Hamid"
+        $shortName = end($segments);                 // "Hamid"
+        $namespacePath = implode('\\', $segments);    // "TaskManager\Hamid"  (single backslash, for php files)
+        $namespacePathJson = implode('\\\\', $segments); // "TaskManager\\Hamid" (double backslash, for json files)
         $kebabSegments = array_map(fn ($s) => Str::kebab($s), $segments);
-        $moduleAlias = implode('-', $kebabSegments);      // "article-management-category"
-        $moduleRoute = implode('/', $kebabSegments);      // "article-management/category"
-        $moduleRouteName = implode('.', $kebabSegments);  // "article-management.category"
+        $moduleAlias = implode('-', $kebabSegments);      // "task-manager-hamid"
+        $moduleRoute = implode('/', $kebabSegments);      // "task-manager/hamid"
+        $moduleRouteName = implode('.', $kebabSegments);  // "task-manager.hamid"
 
         $base = $manager->modulesPath($name);
 
@@ -45,12 +46,12 @@ class ModuleMakeCommand extends Command
 
         $this->renamePlaceholders($files, $base, $shortName);
         $this->replaceInFiles($files, $base, [
-            '{{ ModuleName }}' => $shortName,
-            '{{ ModuleNamespace }}' => $namespacePath,
-            '{{ ModuleNamespaceJson }}' => $namespacePathJson,
-            '{{ module-name }}' => $moduleAlias,
-            '{{ module-route }}' => $moduleRoute,
-            '{{ module-route-name }}' => $moduleRouteName,
+            '{{ModuleName}}' => $shortName,
+            '{{ModuleNamespace}}' => $namespacePath,
+            '{{ModuleNamespaceJson}}' => $namespacePathJson,
+            '{{module-name}}' => $moduleAlias,
+            '{{module-route}}' => $moduleRoute,
+            '{{module-route-name}}' => $moduleRouteName,
         ]);
         $this->registerAutoload($files, $name, $namespacePath, $manager);
 
@@ -69,7 +70,7 @@ class ModuleMakeCommand extends Command
     }
 
     /**
-     * Creates the optional part (--repository) using the module:make-repository command.
+     * Creates the optional part (--repository) with the module:make-repository command.
      */
     protected function generateOptionalParts(string $name, string $shortName): int
     {
@@ -88,7 +89,7 @@ class ModuleMakeCommand extends Command
 
     /**
      * Splits the name by / into segments and validates each segment.
-     * Example: "ArticleManagement/category" -> ['ArticleManagement', 'category']
+     * Example: "TaskManager/Hamid" -> ['TaskManager', 'Hamid']
      */
     protected function parseSegments(string $raw): ?array
     {
@@ -102,9 +103,9 @@ class ModuleMakeCommand extends Command
 
         foreach ($parts as $part) {
             if (! preg_match('/^[A-Za-z][A-Za-z0-9_-]*$/', $part)) {
-                $this->error("The segment \"{$part}\" of the module name is invalid.");
+                $this->error("The segment '{$part}' of the module name is invalid.");
                 $this->line('Each segment must start with a letter and contain only letters, numbers, hyphens, or underscores.');
-                $this->line('For a nested module use /, e.g.: ArticleManagement/category');
+                $this->line('For a nested module use /, e.g.: TaskManager/Hamid');
                 return null;
             }
         }
@@ -127,7 +128,7 @@ class ModuleMakeCommand extends Command
 
         $json = json_decode($files->get($composerPath), true);
 
-        $modulesPath = config('modular.modules_path', 'Modules');
+        $modulesPath = config('modulith.modules_path', 'Modules');
         $root = "{$modulesPath}/{$name}";
 
         // Since we use json_encode to write the file, there is no need to manually escape backslashes.
@@ -143,18 +144,7 @@ class ModuleMakeCommand extends Command
 
     protected function runComposerDumpAutoload(): void
     {
-        $process = proc_open(
-            'composer dump-autoload',
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $pipes,
-            base_path()
-        );
-
-        if (is_resource($process)) {
-            fclose($pipes[1]);
-            fclose($pipes[2]);
-            proc_close($process);
-        }
+        $this->laravel->make(ComposerRunner::class)->dumpAutoload(base_path());
     }
 
     protected function renamePlaceholders(Filesystem $files, string $base, string $shortName): void
@@ -166,11 +156,11 @@ class ModuleMakeCommand extends Command
             $files->move($providerOld, $providerNew);
         }
 
-        // Any file that has {{ ModuleName }} in its name (controller, model, factory, seeder, test) gets renamed
+        // Any file that has {{ModuleName}} in its name (controller, model, factory, seeder, test) gets renamed
         foreach ($files->allFiles($base) as $file) {
             $path = $file->getPathname();
-            if (str_contains($path, '{{ ModuleName }}')) {
-                $newPath = str_replace('{{ ModuleName }}', $shortName, $path);
+            if (str_contains($path, '{{ModuleName}}')) {
+                $newPath = str_replace('{{ModuleName}}', $shortName, $path);
                 $files->move($path, $newPath);
             }
         }

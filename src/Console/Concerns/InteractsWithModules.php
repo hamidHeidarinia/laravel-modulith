@@ -1,16 +1,16 @@
 <?php
 
-namespace Modular\Console\Concerns;
+namespace Modulith\Console\Concerns;
 
 use Illuminate\Filesystem\Filesystem;
-use Modular\Modules\Module;
-use Modular\Modules\ModuleManager;
-use Modular\Support\Stubs;
+use Modulith\Modules\Module;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\Stubs;
 
 trait InteractsWithModules
 {
     /**
-     * Finds the module from the argument; if it does not exist, prints an error message and returns null.
+     * Finds the module from the argument; prints an error and returns null when it does not exist.
      */
     protected function resolveModuleOrFail(ModuleManager $manager, ?string $name): ?Module
     {
@@ -26,7 +26,7 @@ trait InteractsWithModules
 
     /**
      * For commands with an optional {module?} argument:
-     * if a name is given, only that module; otherwise all enabled modules. Returns null on error.
+     * if a name is given only that module is targeted, otherwise all enabled modules. Returns null on error.
      *
      * @return Module[]|null
      */
@@ -44,8 +44,8 @@ trait InteractsWithModules
     }
 
     /**
-     * Writes a new timestamped migration file in the module's database/migrations.
-     * If a migration with the same name already exists, it reports an error and returns null.
+     * Writes a new timestamped migration file to the module's database/migrations directory.
+     * Reports an error and returns null if a migration with the same name already exists.
      *
      * @param array<string, string> $replacements
      */

@@ -1,11 +1,11 @@
 <?php
 
-namespace Modular\Console\Commands\Make;
+namespace Modulith\Console\Commands\Make;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Str;
-use Modular\Modules\ModuleManager;
-use Modular\Support\NameParser;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\NameParser;
 
 class MakeModelCommand extends MakeClassCommand
 {

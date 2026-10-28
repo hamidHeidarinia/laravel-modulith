@@ -1,21 +1,21 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
-use Modular\Support\PhpunitRunner;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\PhpunitRunner;
 
 class ModuleTestCommand extends Command
 {
     use InteractsWithModules;
 
-    protected $signature = 'module:test {module? : Module name (default: all active modules)}
-                            {--filter= : Only run tests that match this pattern}
+    protected $signature = 'module:test {module? : Module name (default: all enabled modules)}
+                            {--filter= : Only run tests matching this pattern}
                             {--stop-on-failure : Stop on the first failure}';
 
-    protected $description = 'Run tests for a module (or all active modules)';
+    protected $description = 'Run the tests of a module (or of all enabled modules)';
 
     public function handle(ModuleManager $manager, PhpunitRunner $runner): int
     {
@@ -40,7 +40,7 @@ class ModuleTestCommand extends Command
                 continue;
             }
 
-            $this->info("Tests for module {$module->name}");
+            $this->info("Running tests of module {$module->name}");
             $ran++;
 
             if ($runner->run($dir, $options) !== 0) {
@@ -53,7 +53,7 @@ class ModuleTestCommand extends Command
         }
 
         if ($ran === 0) {
-            $this->warn('No tests directory found for the module(s).');
+            $this->warn('No tests directory was found for the selected module(s).');
         }
 
         return $status;

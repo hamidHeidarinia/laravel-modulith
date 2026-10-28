@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class EnableDisableCommandTest extends TestCase
 {
@@ -14,7 +14,7 @@ class EnableDisableCommandTest extends TestCase
         $exit = Artisan::call('module:disable', ['name' => 'Blog']);
 
         $this->assertSame(0, $exit);
-        $this->assertStringContainsString('was disabled', Artisan::output());
+        $this->assertStringContainsString('has been disabled', Artisan::output());
         $this->assertFalse($this->manager()->find('Blog')->enabled);
         $this->assertSame(['Blog'], json_decode(file_get_contents($this->statusFile()), true));
     }
@@ -37,7 +37,7 @@ class EnableDisableCommandTest extends TestCase
         $exit = Artisan::call('module:enable', ['name' => 'Blog']);
 
         $this->assertSame(0, $exit);
-        $this->assertStringContainsString('was enabled', Artisan::output());
+        $this->assertStringContainsString('has been enabled', Artisan::output());
         $this->assertTrue($this->manager()->find('Blog')->enabled);
         $this->assertSame([], json_decode(file_get_contents($this->statusFile()), true));
     }
@@ -52,13 +52,13 @@ class EnableDisableCommandTest extends TestCase
 
     public function test_nested_module_can_be_disabled_and_enabled_via_commands(): void
     {
-        $this->createBareModule('ArticleManagement/Category');
+        $this->createBareModule('TaskManager/Hamid');
 
-        $this->assertSame(0, Artisan::call('module:disable', ['name' => 'ArticleManagement/Category']));
-        $this->assertFalse($this->manager()->find('ArticleManagement/Category')->enabled);
+        $this->assertSame(0, Artisan::call('module:disable', ['name' => 'TaskManager/Hamid']));
+        $this->assertFalse($this->manager()->find('TaskManager/Hamid')->enabled);
 
-        $this->assertSame(0, Artisan::call('module:enable', ['name' => 'ArticleManagement/Category']));
-        $this->assertTrue($this->manager()->find('ArticleManagement/Category')->enabled);
+        $this->assertSame(0, Artisan::call('module:enable', ['name' => 'TaskManager/Hamid']));
+        $this->assertTrue($this->manager()->find('TaskManager/Hamid')->enabled);
     }
 
     public function test_disabling_one_module_does_not_affect_others(): void

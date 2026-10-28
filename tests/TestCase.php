@@ -1,23 +1,25 @@
 <?php
 
-namespace Modular\Tests;
+namespace Modulith\Tests;
 
 use Illuminate\Filesystem\Filesystem;
-use Modular\Console\Commands\ModuleMakeCommand;
-use Modular\Facades\Module;
-use Modular\ModularServiceProvider;
-use Modular\Modules\ModuleManager;
-use Modular\Tests\Support\TestableModuleMakeCommand;
+use Modulith\Facades\Module;
+use Modulith\ModulithServiceProvider;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\ComposerRunner;
+use Modulith\Tests\Support\FakeComposerRunner;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
 {
-    /** Isolated temporary directory used as the base_path of the test application */
+    /** Isolated temporary directory used as the test application's base_path */
     protected string $workspace;
+
+    protected FakeComposerRunner $composer;
 
     protected function setUp(): void
     {
-        $this->workspace = sys_get_temp_dir() . '/modular-tests-' . uniqid('', true);
+        $this->workspace = sys_get_temp_dir() . '/modulith-tests-' . uniqid('', true);
 
         mkdir($this->workspace . '/Modules', 0777, true);
 
@@ -26,7 +28,7 @@ abstract class TestCase extends Orchestra
             'autoload' => ['psr-4' => ['App\\' => 'app/']],
         ], JSON_PRETTY_PRINT));
 
-        TestableModuleMakeCommand::$dumpAutoloadCalls = 0;
+        $this->composer = new FakeComposerRunner();
 
         parent::setUp();
 
@@ -40,7 +42,9 @@ abstract class TestCase extends Orchestra
             $this->workspace . '/modules_statuses.json',
         ));
 
-        Module::clearResolvedInstance('modular');
+        $this->app->instance(ComposerRunner::class, $this->composer);
+
+        Module::clearResolvedInstance('modulith');
     }
 
     protected function tearDown(): void
@@ -52,7 +56,7 @@ abstract class TestCase extends Orchestra
 
     protected function getPackageProviders($app): array
     {
-        return [ModularServiceProvider::class];
+        return [ModulithServiceProvider::class];
     }
 
     protected function getPackageAliases($app): array
@@ -62,8 +66,6 @@ abstract class TestCase extends Orchestra
 
     protected function defineEnvironment($app): void
     {
-        $app->bind(ModuleMakeCommand::class, TestableModuleMakeCommand::class);
-
         $app['config']->set('database.default', 'testing');
         $app['config']->set('database.connections.testing', [
             'driver' => 'sqlite',
@@ -93,8 +95,8 @@ abstract class TestCase extends Orchestra
     }
 
     /**
-    * Quickly create a minimal module (only module.json) and rescan.
-    */
+     * Quickly creates a minimal module (module.json only) and rescans.
+     */
     protected function createBareModule(string $name, array $meta = []): void
     {
         $dir = $this->modulePath($name);

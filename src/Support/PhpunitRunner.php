@@ -1,10 +1,10 @@
 <?php
 
-namespace Modular\Support;
+namespace Modulith\Support;
 
 /**
-* Runs phpunit on a path. Separated so that it can be replaced in tests.
-*/
+ * Runs phpunit on a path. Kept separate so tests can replace it.
+ */
 class PhpunitRunner
 {
     /**

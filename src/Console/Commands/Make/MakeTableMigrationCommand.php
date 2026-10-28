@@ -1,15 +1,15 @@
 <?php
 
-namespace Modular\Console\Commands\Make;
+namespace Modulith\Console\Commands\Make;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
 
 /**
-* Equivalent of make:cache-table, make:queue-table, make:session-table, etc. for a module.
-*/
+ * Module-aware equivalents of make:cache-table, make:queue-table, make:session-table, ...
+ */
 class MakeTableMigrationCommand extends Command
 {
     use InteractsWithModules;
@@ -40,7 +40,7 @@ class MakeTableMigrationCommand extends Command
             return self::FAILURE;
         }
 
-        $this->info("migration was created: {$path}");
+        $this->info("Migration created: {$path}");
 
         return self::SUCCESS;
     }

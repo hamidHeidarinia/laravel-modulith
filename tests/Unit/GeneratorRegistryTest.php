@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Unit;
+namespace Modulith\Tests\Unit;
 
-use Modular\Generators\GeneratorRegistry;
-use Modular\Support\Stubs;
+use Modulith\Generators\GeneratorRegistry;
+use Modulith\Support\Stubs;
 use PHPUnit\Framework\TestCase;
 
 class GeneratorRegistryTest extends TestCase
@@ -24,7 +24,7 @@ class GeneratorRegistryTest extends TestCase
             }
 
             foreach ($names as $name) {
-                $this->assertFileExists(Stubs::packagePath($name), "stub {$name} برای {$definition->name} وجود ندارد");
+                $this->assertFileExists(Stubs::packagePath($name), "stub {$name} for {$definition->name} does not exist");
             }
         }
     }

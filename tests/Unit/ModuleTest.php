@@ -1,8 +1,8 @@
 <?php
 
-namespace Modular\Tests\Unit;
+namespace Modulith\Tests\Unit;
 
-use Modular\Modules\Module;
+use Modulith\Modules\Module;
 use PHPUnit\Framework\TestCase;
 
 class ModuleTest extends TestCase

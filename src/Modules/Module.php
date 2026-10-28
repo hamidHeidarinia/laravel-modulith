@@ -1,14 +1,14 @@
 <?php
 
-namespace Modular\Modules;
+namespace Modulith\Modules;
 
 use Illuminate\Support\Str;
 
 class Module
 {
     /**
-    * @param string $name Relative module path separated by "/", e.g. "ArticleManagement/Category"
-    */
+     * @param string $name Relative module path separated by /, e.g. "TaskManager/Hamid"
+     */
     public function __construct(
         public string $name,
         public string $path,
@@ -17,8 +17,8 @@ class Module
     }
 
     /**
-    * Name segments in StudlyCase, e.g. ['ArticleManagement', 'Category']
-    */
+     * Name segments in StudlyCase, e.g. ['TaskManager', 'Hamid']
+     */
     public function segments(): array
     {
         return array_values(array_map(
@@ -28,8 +28,8 @@ class Module
     }
 
     /**
-    * The last segment of the name (used for class names), e.g. "Category"
-    */
+     * Last name segment (used for class names), e.g. "Hamid"
+     */
     public function shortName(): string
     {
         $segments = $this->segments();
@@ -37,32 +37,32 @@ class Module
     }
 
     /**
-    * Full namespace separated by "\" (without the Modules prefix), e.g. "ArticleManagement\Category"
-    */
+     * Full namespace joined by \ (without the Modules prefix), e.g. "TaskManager\Hamid"
+     */
     public function namespacePath(): string
     {
         return implode('\\', $this->segments());
     }
 
     /**
-    * Unique flat alias (kebab-case, separated by "-") for config/view/lang, e.g. "article-management-category"
-    */
+     * Unique flat alias (kebab-case joined by -) for config/view/lang, e.g. "task-manager-hamid"
+     */
     public function alias(): string
     {
         return implode('-', array_map(fn ($s) => Str::kebab($s), $this->segments()));
     }
 
     /**
-    * Nested route prefix (kebab-case, separated by "/"), e.g. "article-management/category"
-    */
+     * Nested route prefix (kebab-case joined by /), e.g. "task-manager/hamid"
+     */
     public function routePrefix(): string
     {
         return implode('/', array_map(fn ($s) => Str::kebab($s), $this->segments()));
     }
 
     /**
-    * Route name prefix separated by ".", e.g. "article-management.category"
-    */
+     * Route name prefix joined by ".", e.g. "task-manager.hamid"
+     */
     public function routeName(): string
     {
         return implode('.', array_map(fn ($s) => Str::kebab($s), $this->segments()));

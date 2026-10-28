@@ -1,10 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\Support\TestableModuleMakeCommand;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class ModuleMakeCommandTest extends TestCase
@@ -55,7 +54,7 @@ class ModuleMakeCommandTest extends TestCase
             $this->assertDoesNotMatchRegularExpression(
                 self::PLACEHOLDER_PATTERN,
                 file_get_contents($path),
-                "Placeholder left behind in {$path}"
+                "placeholder left over in {$path}"
             );
             $checked++;
         }
@@ -74,7 +73,7 @@ class ModuleMakeCommandTest extends TestCase
                 continue;
             }
 
-            // On a syntax error, a ParseError is thrown and the test fails
+            // on a syntax error ParseError is thrown and the test fails
             token_get_all(file_get_contents($path), TOKEN_PARSE);
             $this->addToAssertionCount(1);
         }
@@ -124,7 +123,7 @@ class ModuleMakeCommandTest extends TestCase
 
         $json = json_decode(file_get_contents($this->modulePath('TaskManager/Hamid/composer.json')), true);
 
-        $this->assertNotNull($json, 'The module composer.json is not valid JSON');
+        $this->assertNotNull($json, 'composer.json of the module is not valid JSON');
         $this->assertSame('modules/task-manager-hamid', $json['name']);
         $this->assertSame('app/', $json['autoload']['psr-4']['Modules\\TaskManager\\Hamid\\']);
     }
@@ -148,7 +147,7 @@ class ModuleMakeCommandTest extends TestCase
         $this->assertSame('Modules/Blog/app/', $psr4['Modules\\Blog\\']);
         $this->assertSame('Modules/Blog/database/factories/', $psr4['Modules\\Blog\\Database\\Factories\\']);
         $this->assertSame('Modules/Blog/database/seeders/', $psr4['Modules\\Blog\\Database\\Seeders\\']);
-        // Previous mappings remain untouched
+        // existing mappings stay untouched
         $this->assertSame('app/', $psr4['App\\']);
     }
 
@@ -167,7 +166,7 @@ class ModuleMakeCommandTest extends TestCase
     {
         Artisan::call('module:make', ['name' => 'Blog']);
 
-        $this->assertSame(1, TestableModuleMakeCommand::$dumpAutoloadCalls);
+        $this->assertSame(1, $this->composer->calls);
     }
 
     public function test_created_module_is_discoverable_after_rescan(): void
@@ -213,7 +212,7 @@ class ModuleMakeCommandTest extends TestCase
         $this->assertSame(1, $exit);
         $this->assertSame([], glob($this->modulePath('*')));
         $this->assertSame($composerBefore, file_get_contents($this->workspace . '/composer.json'));
-        $this->assertSame(0, TestableModuleMakeCommand::$dumpAutoloadCalls);
+        $this->assertSame(0, $this->composer->calls);
     }
 
     public static function invalidNames(): array
@@ -282,7 +281,7 @@ class ModuleMakeCommandTest extends TestCase
         $this->assertFileExists($this->modulePath('Order/app/Repositories/Contracts/OrderRepositoryInterface.php'));
         $this->assertFileExists($this->modulePath('Order/app/Repositories/OrderRepository.php'));
 
-        // The base structure is also created as before
+        // the base structure is still created as before
         $this->assertFileExists($this->modulePath('Order/app/Models/Order.php'));
         $this->assertFileExists($this->modulePath('Order/app/Http/Controllers/OrderController.php'));
         $this->assertFileExists($this->modulePath('Order/app/Providers/OrderServiceProvider.php'));
@@ -304,7 +303,7 @@ class ModuleMakeCommandTest extends TestCase
     {
         Artisan::call('module:make', ['name' => 'Order', '--repository' => true]);
 
-        $this->assertSame(1, TestableModuleMakeCommand::$dumpAutoloadCalls);
+        $this->assertSame(1, $this->composer->calls);
     }
 
     public function test_flags_with_force_regenerate_existing_files(): void

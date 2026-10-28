@@ -1,10 +1,10 @@
 <?php
 
-namespace Modular\Tests\Unit;
+namespace Modulith\Tests\Unit;
 
 use Illuminate\Filesystem\Filesystem;
-use Modular\Modules\Module;
-use Modular\Modules\ModuleManager;
+use Modulith\Modules\Module;
+use Modulith\Modules\ModuleManager;
 use PHPUnit\Framework\TestCase;
 
 class ModuleManagerTest extends TestCase
@@ -17,7 +17,7 @@ class ModuleManagerTest extends TestCase
         parent::setUp();
 
         $this->files = new Filesystem();
-        $this->root = sys_get_temp_dir() . '/modular-manager-' . uniqid('', true);
+        $this->root = sys_get_temp_dir() . '/modulith-manager-' . uniqid('', true);
         mkdir($this->root . '/Modules', 0777, true);
     }
 
@@ -61,7 +61,7 @@ class ModuleManagerTest extends TestCase
     {
         $this->makeModule('Blog');
         $this->makeModule('Shop');
-        mkdir($this->root . '/Modules/NotAModule');   // Without module.json
+        mkdir($this->root . '/Modules/NotAModule');   // without module.json
 
         $manager = $this->manager();
 
@@ -78,7 +78,7 @@ class ModuleManagerTest extends TestCase
 
         $this->assertTrue($manager->has('TaskManager/Hamid'));
         $this->assertTrue($manager->has('Shop/Orders/Refunds'));
-        // The intermediate directory has no module.json, so it is not a module
+        // the intermediate directory has no module.json, so it is not a module
         $this->assertFalse($manager->has('TaskManager'));
         $this->assertFalse($manager->has('Shop'));
     }
@@ -107,7 +107,7 @@ class ModuleManagerTest extends TestCase
     public function test_modules_are_sorted_by_priority(): void
     {
         $this->makeModule('Late', ['priority' => 10]);
-        $this->makeModule('Default', []);               // Default: 0
+        $this->makeModule('Default', []);               // default: 0
         $this->makeModule('Early', ['priority' => -5]);
 
         $this->assertSame(['Early', 'Default', 'Late'], array_keys($this->manager()->all()));
@@ -224,5 +224,56 @@ class ModuleManagerTest extends TestCase
         $this->assertNull($manager->resolve('Nope'));
         $this->assertNull($manager->resolve(''));
         $this->assertNull($manager->resolve('/'));
+    }
+
+    public function test_nested_returns_modules_at_any_depth_below_the_given_module(): void
+    {
+        $this->makeModule('Shop');
+        $this->makeModule('Shop/Orders');
+        $this->makeModule('Shop/Orders/Refunds');
+        $this->makeModule('ShopExtra');
+
+        $manager = $this->manager();
+        $nested = array_map(fn ($m) => $m->name, $manager->nested($manager->find('Shop')));
+
+        $this->assertEqualsCanonicalizing(['Shop/Orders', 'Shop/Orders/Refunds'], $nested);
+        $this->assertSame([], $manager->nested($manager->find('ShopExtra')));
+    }
+
+    public function test_delete_removes_directory_status_entry_and_rescans(): void
+    {
+        $this->makeModule('Blog');
+        $this->makeModule('Shop');
+        $manager = $this->manager();
+        $manager->disable('Blog');
+
+        $manager->delete($manager->find('Blog'));
+
+        $this->assertDirectoryDoesNotExist($this->root . '/Modules/Blog');
+        $this->assertFalse($manager->has('Blog'));
+        $this->assertTrue($manager->has('Shop'));
+        $this->assertSame([], json_decode(file_get_contents($this->root . '/modules_statuses.json'), true));
+    }
+
+    public function test_delete_prunes_empty_parents_but_never_the_modules_root(): void
+    {
+        $this->makeModule('Group/Only');
+        $manager = $this->manager();
+
+        $manager->delete($manager->find('Group/Only'));
+
+        $this->assertDirectoryDoesNotExist($this->root . '/Modules/Group');
+        $this->assertDirectoryExists($this->root . '/Modules');
+    }
+
+    public function test_delete_keeps_parent_that_still_has_content(): void
+    {
+        $this->makeModule('Group/One');
+        $this->makeModule('Group/Two');
+        $manager = $this->manager();
+
+        $manager->delete($manager->find('Group/One'));
+
+        $this->assertDirectoryExists($this->root . '/Modules/Group/Two');
     }
 }

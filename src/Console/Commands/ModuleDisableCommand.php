@@ -1,15 +1,15 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Modules\ModuleManager;
+use Modulith\Modules\ModuleManager;
 
 class ModuleDisableCommand extends Command
 {
     protected $signature = 'module:disable {name}';
 
-    protected $description = 'Disabling a module';
+    protected $description = 'Disable a module';
 
     public function handle(ModuleManager $manager): int
     {
@@ -21,7 +21,7 @@ class ModuleDisableCommand extends Command
         }
 
         $manager->disable($name);
-        $this->info("Module {$name} was disabled.");
+        $this->info("Module {$name} has been disabled.");
 
         return self::SUCCESS;
     }

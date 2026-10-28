@@ -1,10 +1,10 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Support\PhpunitRunner;
-use Modular\Tests\TestCase;
+use Modulith\Support\PhpunitRunner;
+use Modulith\Tests\TestCase;
 
 class ModuleTestCommandTest extends TestCase
 {
@@ -88,7 +88,7 @@ class ModuleTestCommandTest extends TestCase
 
         $this->assertSame(0, $exit);
         $this->assertSame([], $this->runner->calls);
-        $this->assertStringContainsString('Not found', Artisan::output());
+        $this->assertStringContainsString('No tests directory', Artisan::output());
     }
 
     public function test_unknown_module_fails(): void

@@ -1,12 +1,12 @@
 <?php
 
-namespace Modular\Console\Commands\Make;
+namespace Modulith\Console\Commands\Make;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
-use Modular\Support\Stubs;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
+use Modulith\Support\Stubs;
 
 class MakeConfigCommand extends Command
 {
@@ -16,7 +16,7 @@ class MakeConfigCommand extends Command
                             {name : Config file name, e.g. services}
                             {--force : Overwrite if it already exists}';
 
-    protected $description = 'Create a new config file in the module';
+    protected $description = 'Create a new config file in a module';
 
     public function handle(Filesystem $files, ModuleManager $manager): int
     {
@@ -29,7 +29,7 @@ class MakeConfigCommand extends Command
         $name = trim((string) $this->argument('name'));
 
         if (! preg_match('/^[A-Za-z0-9_-]+$/', $name)) {
-            $this->error('The config name is invalid; only letters, numbers, hyphens, and underscores are allowed.');
+            $this->error('Invalid config name; use only letters, numbers, hyphens and underscores.');
 
             return self::FAILURE;
         }
@@ -37,7 +37,7 @@ class MakeConfigCommand extends Command
         $target = $module->path . '/config/' . $name . '.php';
 
         if ($files->exists($target) && ! $this->option('force')) {
-            $this->error("The config {$name} already exists. Use --force to overwrite it.");
+            $this->error("Config {$name} already exists. Use --force to overwrite it.");
 
             return self::FAILURE;
         }
@@ -45,10 +45,10 @@ class MakeConfigCommand extends Command
         $files->ensureDirectoryExists(dirname($target));
         $files->put($target, Stubs::render(Stubs::get($files, 'config'), []));
 
-        $this->info("The config was created: {$target}");
+        $this->info("Config created: {$target}");
 
         $key = $name === 'config' ? $module->alias() : $module->alias() . '.' . $name;
-        $this->line("Usage key: config('{$key}')");
+        $this->line("Config key: config('{$key}')");
 
         return self::SUCCESS;
     }

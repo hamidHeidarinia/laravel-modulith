@@ -1,23 +1,23 @@
 <?php
 
-namespace Modular\Console\Commands\Migrate;
+namespace Modulith\Console\Commands\Migrate;
 
 use Illuminate\Console\Command;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\ModuleManager;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\ModuleManager;
 
 /**
-* Base for the module:migrate-* commands; runs the corresponding Laravel command only on the
-* database/migrations path of the module(s).
-*/
+ * Base class of the module:migrate-* commands; runs the matching Laravel command only on the
+ * database/migrations path of the selected module(s).
+ */
 abstract class AbstractModuleMigrateCommand extends Command
 {
     use InteractsWithModules;
 
-    /** Name of the Laravel command that gets called, e.g. migrate:rollback */
+    /** Name of the Laravel command that is invoked, e.g. migrate:rollback */
     abstract protected function laravelCommand(): string;
 
-    /** Options that are passed unchanged to the Laravel command */
+    /** Options that are passed to the Laravel command unchanged */
     protected array $passthrough = [];
 
     public function handle(ModuleManager $manager): int
@@ -39,7 +39,7 @@ abstract class AbstractModuleMigrateCommand extends Command
         }
 
         if ($paths === []) {
-            $this->warn('No migration directory was found for the module(s).');
+            $this->warn('No migration directory was found for the selected module(s).');
 
             return self::SUCCESS;
         }

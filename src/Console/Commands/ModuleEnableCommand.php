@@ -1,15 +1,15 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Modules\ModuleManager;
+use Modulith\Modules\ModuleManager;
 
 class ModuleEnableCommand extends Command
 {
     protected $signature = 'module:enable {name}';
 
-    protected $description = 'Enabling a module';
+    protected $description = 'Enable a module';
 
     public function handle(ModuleManager $manager): int
     {
@@ -21,7 +21,7 @@ class ModuleEnableCommand extends Command
         }
 
         $manager->enable($name);
-        $this->info("Module {$name} was enabled.");
+        $this->info("Module {$name} has been enabled.");
 
         return self::SUCCESS;
     }

@@ -1,17 +1,17 @@
 <?php
 
-namespace Modules\{{ ModuleNamespace }}\Providers;
+namespace Modules\{{ModuleNamespace}}\Providers;
 
 use Illuminate\Support\ServiceProvider;
 
-class {{ ModuleName }}ServiceProvider extends ServiceProvider
+class {{ModuleName}}ServiceProvider extends ServiceProvider
 {
-    protected string $moduleName = '{{ ModuleName }}';
-    protected string $moduleNameLower = '{{ module-name }}';
+    protected string $moduleName = '{{ModuleName}}';
+    protected string $moduleNameLower = '{{module-name}}';
 
     /**
-    * Module root path (two levels above app/Providers)
-    */
+     * Module root path (two levels above app/Providers)
+     */
     protected function modulePath(string $path = ''): string
     {
         return __DIR__ . '/../../' . ltrim($path, '/');
@@ -24,7 +24,7 @@ class {{ ModuleName }}ServiceProvider extends ServiceProvider
             $this->moduleNameLower
         );
 
-        // Other config files of the module (e.g. module:make-config services) under the key {alias}.{file}
+        // Other module config files (e.g. module:make-config services) are merged under the key {alias}.{file}
         foreach (glob($this->modulePath('config/*.php')) ?: [] as $file) {
             $key = basename($file, '.php');
 
@@ -37,8 +37,8 @@ class {{ ModuleName }}ServiceProvider extends ServiceProvider
     }
 
     /**
-    * Automatically bind every XRepositoryInterface inside app/Repositories/Contracts to its corresponding XRepository
-    */
+     * Automatically binds every XRepositoryInterface in app/Repositories/Contracts to the matching XRepository
+     */
     protected function bindRepositories(): void
     {
         $directory = $this->modulePath('app/Repositories/Contracts');
@@ -96,8 +96,8 @@ class {{ ModuleName }}ServiceProvider extends ServiceProvider
     }
 
     /**
-    * Automatically register the artisan commands inside the module's app/Console/Commands
-    */
+     * Automatically registers the Artisan commands in the module's app/Console/Commands directory
+     */
     protected function registerModuleCommands(): void
     {
         $directory = $this->modulePath('app/Console/Commands');

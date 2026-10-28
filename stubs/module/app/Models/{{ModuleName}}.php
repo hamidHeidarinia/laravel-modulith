@@ -12,8 +12,8 @@ class {{ModuleName}} extends Model
     protected $guarded = [];
 
     /**
-    * To use the module's factory (database/factories) instead of the default path app/database/factories
-    */
+     * Use the module's factory (database/factories) instead of the default app/database/factories path
+     */
     protected static function newFactory()
     {
         return \Modules\{{ModuleNamespace}}\Database\Factories\{{ModuleName}}Factory::new();

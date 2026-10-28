@@ -1,8 +1,8 @@
 <?php
 
-namespace Modular\Tests\Unit;
+namespace Modulith\Tests\Unit;
 
-use Modular\Support\NameParser;
+use Modulith\Support\NameParser;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 

@@ -1,11 +1,11 @@
 <?php
 
-namespace Modular\Tests\Feature\Generators;
+namespace Modulith\Tests\Feature\Generators;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Console\Commands\Make\MakeMigrationCommand;
-use Modular\Generators\GeneratorRegistry;
-use Modular\Tests\TestCase;
+use Modulith\Console\Commands\Make\MakeMigrationCommand;
+use Modulith\Generators\GeneratorRegistry;
+use Modulith\Tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 class MakeMigrationCommandsTest extends TestCase
@@ -137,7 +137,7 @@ class MakeMigrationCommandsTest extends TestCase
         token_get_all(file_get_contents($file), TOKEN_PARSE);
         $this->addToAssertionCount(1);
 
-        // Running it again should be rejected
+        // running it again must be rejected
         $this->assertSame(1, Artisan::call("module:make-{$command}", ['module' => 'Blog']));
     }
 

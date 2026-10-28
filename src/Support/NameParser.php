@@ -1,17 +1,17 @@
 <?php
 
-namespace Modular\Support;
+namespace Modulith\Support;
 
 use Illuminate\Support\Str;
 
 final class NameParser
 {
     /**
-    * "Admin/PostController" -> ['dirs' => ['Admin'], 'class' => 'PostController']
-    * Each segment must start with a letter and contain only letters/numbers/underscores. The separator is / or \.
-    *
-    * @return array{dirs: string[], class: string}|null null means the name is invalid
-    */
+     * "Admin/PostController" -> ['dirs' => ['Admin'], 'class' => 'PostController']
+     * Each segment must start with a letter and contain only letters, digits or underscores. The separator is / or \.
+     *
+     * @return array{dirs: string[], class: string}|null  null means the name is invalid
+     */
     public static function parse(string $raw): ?array
     {
         $parts = array_values(array_filter(

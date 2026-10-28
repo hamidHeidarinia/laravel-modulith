@@ -1,14 +1,13 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
-use Modular\Support\PhpunitRunner;
-use Modular\Tests\TestCase;
+use Modulith\Support\PhpunitRunner;
+use Modulith\Tests\TestCase;
 
 /**
-* Real test of PhpunitRunner using a fake "phpunit" executable that records its arguments
-* and exits with a specified exit code.
-*/
+ * Real test of PhpunitRunner using a fake "phpunit" that records its arguments and exits with a chosen exit code.
+ */
 class PhpunitRunnerTest extends TestCase
 {
     private function fakePhpunit(int $exitCode): string

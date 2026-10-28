@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature\Generators;
+namespace Modulith\Tests\Feature\Generators;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class MakeRepositoryCommandTest extends TestCase
 {
@@ -92,7 +92,7 @@ class MakeRepositoryCommandTest extends TestCase
         $this->createBareModule('Order');
         Artisan::call('module:make-repository', ['module' => 'Order', 'name' => 'Order']);
 
-        unlink($this->modulePath('Order/app/Repositories/OrderRepository.php')); // Only the Interface remains.
+        unlink($this->modulePath('Order/app/Repositories/OrderRepository.php'));   // only the interface remains
         $interfaceBefore = file_get_contents($this->modulePath('Order/app/Repositories/Contracts/OrderRepositoryInterface.php'));
 
         $exit = Artisan::call('module:make-repository', ['module' => 'Order', 'name' => 'Order']);

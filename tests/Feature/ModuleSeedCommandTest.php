@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature;
+namespace Modulith\Tests\Feature;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class ModuleSeedCommandTest extends TestCase
 {
@@ -34,7 +34,7 @@ class ModuleSeedCommandTest extends TestCase
         $exit = Artisan::call('module:seed');
 
         $this->assertSame(0, $exit);
-        $this->assertStringContainsString('رد شد', Artisan::output());
+        $this->assertStringContainsString('skipped', Artisan::output());
     }
 
     public function test_default_seeder_of_module_is_executed(): void

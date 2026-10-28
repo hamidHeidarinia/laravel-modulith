@@ -1,27 +1,27 @@
 <?php
 
-namespace Modular\Console\Commands;
+namespace Modulith\Console\Commands;
 
 use Illuminate\Console\Command;
-use Modular\Console\Concerns\InteractsWithModules;
-use Modular\Modules\Module;
-use Modular\Modules\ModuleManager;
+use Modulith\Console\Concerns\InteractsWithModules;
+use Modulith\Modules\Module;
+use Modulith\Modules\ModuleManager;
 
 class ModuleSeedCommand extends Command
 {
     use InteractsWithModules;
 
-    protected $signature = "module:seed {module? : Module name (default: all enabled modules)}
-                            {--class= : Seeder class (short name inside the module's Database\Seeders or the full name)}
+    protected $signature = 'module:seed {module? : Module name (default: all enabled modules)}
+                            {--class= : Seeder class (short name inside the Database\Seeders namespace of the module, or a fully qualified name)}
                             {--database= : Connection name}
-                            {--force : Run in production}";
+                            {--force : Run in production without confirmation}';
 
     protected $description = 'Run the seeder of a module (or of all enabled modules)';
 
     public function handle(ModuleManager $manager): int
     {
         if ($this->option('class') && $this->argument('module') === null) {
-            $this->error('To use --class, you must also provide the module name.');
+            $this->error('You must specify a module name when using --class.');
 
             return self::FAILURE;
         }
@@ -40,10 +40,10 @@ class ModuleSeedCommand extends Command
 
             if (! class_exists($class)) {
                 if ($explicit) {
-                    $this->error("Seeder class was not found: {$class}");
+                    $this->error("Seeder class not found: {$class}");
                     $status = self::FAILURE;
                 } else {
-                    $this->warn("Module {$module->name}: seeder was not found ({$class}), skipped.");
+                    $this->warn("Module {$module->name}: seeder not found ({$class}), skipped.");
                 }
 
                 continue;

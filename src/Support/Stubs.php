@@ -1,15 +1,15 @@
 <?php
 
-namespace Modular\Support;
+namespace Modulith\Support;
 
 use Illuminate\Filesystem\Filesystem;
 
 /**
-* Reads and renders the generator stubs.
-*
-* If the project has a `stubs/modular/generators/{name}.stub` file
-* (after `vendor:publish --tag=modular-stubs`), it is used instead of the package's default stub.
-*/
+ * Reads and renders the generator stubs.
+ *
+ * If the project has a `stubs/modulith/generators/{name}.stub` file
+ * (after `vendor:publish --tag=modulith-stubs`) it is used instead of the package's default stub.
+ */
 final class Stubs
 {
     public static function packagePath(string $name): string
@@ -19,14 +19,14 @@ final class Stubs
 
     public static function get(Filesystem $files, string $name): string
     {
-        $custom = base_path('stubs/modular/generators/' . $name . '.stub');
+        $custom = base_path('stubs/modulith/generators/' . $name . '.stub');
 
         return $files->get($files->exists($custom) ? $custom : self::packagePath($name));
     }
 
     /**
-    * @param array<string, string> $replacements Key without {{}}, e.g. ['class' => 'Foo']
-    */
+     * @param array<string, string> $replacements keys without {{ }}, e.g. ['class' => 'Foo']
+     */
     public static function render(string $stub, array $replacements): string
     {
         $search = [];

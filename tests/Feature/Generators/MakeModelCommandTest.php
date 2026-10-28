@@ -1,9 +1,9 @@
 <?php
 
-namespace Modular\Tests\Feature\Generators;
+namespace Modulith\Tests\Feature\Generators;
 
 use Illuminate\Support\Facades\Artisan;
-use Modular\Tests\TestCase;
+use Modulith\Tests\TestCase;
 
 class MakeModelCommandTest extends TestCase
 {
