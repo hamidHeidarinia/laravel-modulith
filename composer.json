@@ -1,8 +1,8 @@
 {
     "name": "hamidheidarinia/laravel-modulith",
-    "description": "A modular monolith toolkit for Laravel: create and manage isolated modules for large applications and SaaS platforms.",
+    "description": "Modular-monolith (modulith) toolkit for Laravel 12 and 13: module scaffolding, code generators and module-aware Artisan commands.",
     "type": "library",
-    "license": "GPL-3.0",
+    "license": "GPL-3.0-or-later",
     "authors": [
         {
             "name": "Hamid Heidarinia",
@@ -12,38 +12,39 @@
     "keywords": [
         "laravel",
         "modules",
-        "modular",
-        "modular-monolith",
         "modulith",
+        "modular-monolith",
+        "artisan",
+        "generator",
         "sail"
     ],
     "require": {
-        "php": "^8.1",
+        "php": "^8.2",
         "illuminate/support": "^12.0|^13.0",
         "illuminate/console": "^12.0|^13.0",
         "illuminate/filesystem": "^12.0|^13.0"
     },
     "require-dev": {
-        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0",
-        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
     },
     "autoload": {
         "psr-4": {
-            "Modular\\": "src/"
+            "Modulith\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Modular\\Tests\\": "tests/"
+            "Modulith\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Modular\\ModularServiceProvider"
+                "Modulith\\ModulithServiceProvider"
             ],
             "aliases": {
-                "Module": "Modular\\Facades\\Module"
+                "Module": "Modulith\\Facades\\Module"
             }
         }
     },
@@ -51,6 +52,9 @@
         "test": "phpunit",
         "test:unit": "phpunit --testsuite=Unit",
         "test:feature": "phpunit --testsuite=Feature"
+    },
+    "config": {
+        "sort-packages": true
     },
     "minimum-stability": "stable",
     "prefer-stable": true
