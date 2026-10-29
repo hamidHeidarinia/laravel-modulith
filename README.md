@@ -18,7 +18,7 @@ A **modular-monolith (modulith)** toolkit for Laravel 12 and 13. Split your appl
 ## Installation
 
 ```bash
-composer require yourvendor/laravel-modulith
+composer require hamidheidarinia/laravel-modulith
 ```
 
 The service provider and the `Module` facade are discovered automatically. Optionally publish the configuration and the generator stubs:
@@ -120,7 +120,7 @@ The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) an
 |---|---|
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Users — full command reference |
 | [docs/DEVELOPER_GUIDE.docx](docs/DEVELOPER_GUIDE.docx) | Contributors — architecture, file-by-file specification and build order |
-| [CHANGELOG.md](CHANGELOG.md) | Everyone — release history |
+
 
 ## Contributing
 
