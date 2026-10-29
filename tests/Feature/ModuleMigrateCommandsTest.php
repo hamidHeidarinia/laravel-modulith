@@ -91,6 +91,9 @@ class ModuleMigrateCommandsTest extends TestCase
 
     public function test_status_lists_module_migrations_only(): void
     {
+        // migrate:status fails with "Migration table not found." until something has been migrated
+        Artisan::call('module:migrate', ['module' => 'Blog']);
+
         $exit = Artisan::call('module:migrate-status', ['module' => 'Blog']);
         $output = Artisan::output();
 

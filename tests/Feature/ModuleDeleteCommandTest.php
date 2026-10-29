@@ -13,11 +13,12 @@ class ModuleDeleteCommandTest extends TestCase
         Artisan::call('module:make', ['name' => 'Shop']);
 
         $exit = Artisan::call('module:delete', ['name' => 'Blog', '--force' => true]);
+        $output = Artisan::output();   // fetch() clears the buffer, so read it only once
 
-        $this->assertSame(0, $exit, Artisan::output());
+        $this->assertSame(0, $exit, $output);
         $this->assertDirectoryDoesNotExist($this->modulePath('Blog'));
         $this->assertDirectoryExists($this->modulePath('Shop'));
-        $this->assertStringContainsString('Module Blog was deleted.', Artisan::output());
+        $this->assertStringContainsString('Module Blog was deleted.', $output);
     }
 
     public function test_it_removes_only_the_psr4_mappings_of_the_deleted_module(): void
@@ -95,7 +96,9 @@ class ModuleDeleteCommandTest extends TestCase
     {
         Artisan::call('module:make', ['name' => 'Blog']);
 
-        $exit = Artisan::call('module:delete', ['name' => 'Blog']);
+        // ArrayInput is interactive by default and confirm() would wait for STDIN forever,
+        // so the non-interactive mode must be requested explicitly.
+        $exit = Artisan::call('module:delete', ['name' => 'Blog', '--no-interaction' => true]);
 
         $this->assertSame(1, $exit);
         $this->assertStringContainsString('Aborted', Artisan::output());

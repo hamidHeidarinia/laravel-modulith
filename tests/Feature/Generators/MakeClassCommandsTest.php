@@ -62,10 +62,11 @@ class MakeClassCommandsTest extends TestCase
     public function test_unknown_module_fails(): void
     {
         $exit = Artisan::call('module:make-controller', ['module' => 'Ghost', 'name' => 'Post']);
+        $output = Artisan::output();   // fetch() clears the buffer, so read it only once
 
         $this->assertSame(1, $exit);
-        $this->assertStringContainsString('Ghost', Artisan::output());
-        $this->assertStringContainsString('was not found', Artisan::output());
+        $this->assertStringContainsString('Ghost', $output);
+        $this->assertStringContainsString('was not found', $output);
     }
 
     public function test_module_name_is_resolved_loosely(): void

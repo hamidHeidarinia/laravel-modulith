@@ -22,10 +22,11 @@ class EnableDisableCommandTest extends TestCase
     public function test_disable_command_fails_for_unknown_module(): void
     {
         $exit = Artisan::call('module:disable', ['name' => 'Ghost']);
+        $output = Artisan::output();   // fetch() clears the buffer, so read it only once
 
         $this->assertSame(1, $exit);
-        $this->assertStringContainsString('Ghost', Artisan::output());
-        $this->assertStringContainsString('was not found', Artisan::output());
+        $this->assertStringContainsString('Ghost', $output);
+        $this->assertStringContainsString('was not found', $output);
         $this->assertFileDoesNotExist($this->statusFile());
     }
 
