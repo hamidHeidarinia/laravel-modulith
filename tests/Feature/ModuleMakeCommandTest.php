@@ -42,9 +42,9 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_no_placeholders_are_left_in_file_names_or_contents(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        $base = $this->modulePath('TaskManager/Hamid');
+        $base = $this->modulePath('TaskManager/Task');
         $checked = 0;
 
         foreach ($this->app['files']->allFiles($base) as $file) {
@@ -64,9 +64,9 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_generated_php_files_are_syntactically_valid(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        foreach ($this->app['files']->allFiles($this->modulePath('TaskManager/Hamid')) as $file) {
+        foreach ($this->app['files']->allFiles($this->modulePath('TaskManager/Task')) as $file) {
             $path = $file->getPathname();
 
             if (! str_ends_with($path, '.php') || str_ends_with($path, '.blade.php')) {
@@ -81,61 +81,61 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_nested_module_gets_correct_namespaces_routes_and_alias(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        $base = $this->modulePath('TaskManager/Hamid');
+        $base = $this->modulePath('TaskManager/Task');
 
-        $this->assertFileExists("{$base}/app/Providers/HamidServiceProvider.php");
+        $this->assertFileExists("{$base}/app/Providers/TaskServiceProvider.php");
 
-        $provider = file_get_contents("{$base}/app/Providers/HamidServiceProvider.php");
-        $this->assertStringContainsString('namespace Modules\\TaskManager\\Hamid\\Providers;', $provider);
-        $this->assertStringContainsString('class HamidServiceProvider', $provider);
-        $this->assertStringContainsString("'task-manager-hamid'", $provider);
+        $provider = file_get_contents("{$base}/app/Providers/TaskServiceProvider.php");
+        $this->assertStringContainsString('namespace Modules\\TaskManager\\Task\\Providers;', $provider);
+        $this->assertStringContainsString('class TaskServiceProvider', $provider);
+        $this->assertStringContainsString("'task-manager-task'", $provider);
 
         $routes = file_get_contents("{$base}/routes/web.php");
-        $this->assertStringContainsString("prefix('task-manager/hamid')", $routes);
-        $this->assertStringContainsString("->name('task-manager.hamid.index')", $routes);
-        $this->assertStringContainsString('use Modules\\TaskManager\\Hamid\\Http\\Controllers\\HamidController;', $routes);
+        $this->assertStringContainsString("prefix('task-manager/task')", $routes);
+        $this->assertStringContainsString("->name('task-manager.task.index')", $routes);
+        $this->assertStringContainsString('use Modules\\TaskManager\\Task\\Http\\Controllers\\TaskController;', $routes);
 
         $this->assertStringContainsString(
-            "prefix('api/task-manager/hamid')",
+            "prefix('api/task-manager/task')",
             file_get_contents("{$base}/routes/api.php")
         );
 
         $this->assertStringContainsString(
-            "view('task-manager-hamid::index')",
-            file_get_contents("{$base}/app/Http/Controllers/HamidController.php")
+            "view('task-manager-task::index')",
+            file_get_contents("{$base}/app/Http/Controllers/TaskController.php")
         );
 
         $this->assertStringContainsString(
-            "config('task-manager-hamid.name')",
+            "config('task-manager-task.name')",
             file_get_contents("{$base}/resources/views/index.blade.php")
         );
 
-        $test = file_get_contents("{$base}/tests/Feature/HamidTest.php");
-        $this->assertStringContainsString('namespace Modules\\TaskManager\\Hamid\\Tests\\Feature;', $test);
-        $this->assertStringContainsString("get('/task-manager/hamid')", $test);
+        $test = file_get_contents("{$base}/tests/Feature/TaskTest.php");
+        $this->assertStringContainsString('namespace Modules\\TaskManager\\Task\\Tests\\Feature;', $test);
+        $this->assertStringContainsString("get('/task-manager/task')", $test);
     }
 
     public function test_module_composer_json_is_valid_json_with_nested_namespace(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        $json = json_decode(file_get_contents($this->modulePath('TaskManager/Hamid/composer.json')), true);
+        $json = json_decode(file_get_contents($this->modulePath('TaskManager/Task/composer.json')), true);
 
         $this->assertNotNull($json, 'composer.json of the module is not valid JSON');
-        $this->assertSame('modules/task-manager-hamid', $json['name']);
-        $this->assertSame('app/', $json['autoload']['psr-4']['Modules\\TaskManager\\Hamid\\']);
+        $this->assertSame('modules/task-manager-task', $json['name']);
+        $this->assertSame('app/', $json['autoload']['psr-4']['Modules\\TaskManager\\Task\\']);
     }
 
     public function test_module_json_contains_name_and_alias(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        $meta = json_decode(file_get_contents($this->modulePath('TaskManager/Hamid/module.json')), true);
+        $meta = json_decode(file_get_contents($this->modulePath('TaskManager/Task/module.json')), true);
 
-        $this->assertSame('Hamid', $meta['name']);
-        $this->assertSame('task-manager-hamid', $meta['alias']);
+        $this->assertSame('Task', $meta['name']);
+        $this->assertSame('task-manager-task', $meta['alias']);
     }
 
     public function test_it_registers_psr4_mappings_in_root_composer_json(): void
@@ -153,13 +153,13 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_it_registers_psr4_mappings_for_nested_module(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
         $psr4 = $this->rootComposerJson()['autoload']['psr-4'];
 
-        $this->assertSame('Modules/TaskManager/Hamid/app/', $psr4['Modules\\TaskManager\\Hamid\\']);
-        $this->assertArrayHasKey('Modules\\TaskManager\\Hamid\\Database\\Factories\\', $psr4);
-        $this->assertArrayHasKey('Modules\\TaskManager\\Hamid\\Database\\Seeders\\', $psr4);
+        $this->assertSame('Modules/TaskManager/Task/app/', $psr4['Modules\\TaskManager\\Task\\']);
+        $this->assertArrayHasKey('Modules\\TaskManager\\Task\\Database\\Factories\\', $psr4);
+        $this->assertArrayHasKey('Modules\\TaskManager\\Task\\Database\\Seeders\\', $psr4);
     }
 
     public function test_it_runs_composer_dump_autoload_once(): void
@@ -171,12 +171,12 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_created_module_is_discoverable_after_rescan(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
         $this->manager()->scan();
 
-        $this->assertTrue($this->manager()->has('TaskManager/Hamid'));
-        $this->assertTrue($this->manager()->find('TaskManager/Hamid')->enabled);
+        $this->assertTrue($this->manager()->has('TaskManager/Task'));
+        $this->assertTrue($this->manager()->find('TaskManager/Task')->enabled);
     }
 
     public function test_input_name_is_normalized_to_studly_case(): void
@@ -289,13 +289,13 @@ class ModuleMakeCommandTest extends TestCase
 
     public function test_flags_work_for_nested_modules(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid', '--repository' => true]);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task', '--repository' => true]);
 
-        $base = $this->modulePath('TaskManager/Hamid/app');
+        $base = $this->modulePath('TaskManager/Task/app');
 
         $this->assertStringContainsString(
-            'namespace Modules\\TaskManager\\Hamid\\Repositories\\Contracts;',
-            file_get_contents("{$base}/Repositories/Contracts/HamidRepositoryInterface.php")
+            'namespace Modules\\TaskManager\\Task\\Repositories\\Contracts;',
+            file_get_contents("{$base}/Repositories/Contracts/TaskRepositoryInterface.php")
         );
     }
 

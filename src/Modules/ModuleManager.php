@@ -103,7 +103,7 @@ class ModuleManager
 
     /**
      * Finds a module from the name the user typed; besides an exact match it ignores letter
-     * case and - / _ characters (blog, task-manager/hamid and TaskManager/Hamid are the same).
+     * case and - / _ characters (blog, task-manager/task and TaskManager/Task are the same).
      */
     public function resolve(string $name): ?Module
     {

@@ -22,16 +22,16 @@ class ModuleTest extends TestCase
 
     public function test_nested_module(): void
     {
-        $module = new Module('TaskManager/Hamid', '/app/Modules/TaskManager/Hamid');
+        $module = new Module('TaskManager/Task', '/app/Modules/TaskManager/Task');
 
-        $this->assertSame(['TaskManager', 'Hamid'], $module->segments());
-        $this->assertSame('Hamid', $module->shortName());
-        $this->assertSame('TaskManager\\Hamid', $module->namespacePath());
-        $this->assertSame('task-manager-hamid', $module->alias());
-        $this->assertSame('task-manager/hamid', $module->routePrefix());
-        $this->assertSame('task-manager.hamid', $module->routeName());
+        $this->assertSame(['TaskManager', 'Task'], $module->segments());
+        $this->assertSame('Task', $module->shortName());
+        $this->assertSame('TaskManager\\Task', $module->namespacePath());
+        $this->assertSame('task-manager-task', $module->alias());
+        $this->assertSame('task-manager/task', $module->routePrefix());
+        $this->assertSame('task-manager.task', $module->routeName());
         $this->assertSame(
-            'Modules\\TaskManager\\Hamid\\Providers\\HamidServiceProvider',
+            'Modules\\TaskManager\\Task\\Providers\\TaskServiceProvider',
             $module->serviceProviderClass()
         );
     }

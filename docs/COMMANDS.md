@@ -42,25 +42,25 @@ With Laravel Sail:
 | Form | Example | Result |
 |---|---|---|
 | Simple | `Blog` | directory `Modules/Blog` |
-| Nested | `TaskManager/Hamid` | directory `Modules/TaskManager/Hamid`; the separator is `/` (or `\`) |
+| Nested | `TaskManager/Task` | directory `Modules/TaskManager/Task`; the separator is `/` (or `\`) |
 
 - Every segment must start with a **letter** and may contain only letters, numbers, `-` and `_`.
 - When a module is created its name is converted to **StudlyCase**: `task-manager/blog_post` becomes `TaskManager/BlogPost`.
 - The following values are derived from the name automatically:
 
-| Value | For `TaskManager/Hamid` |
+| Value | For `TaskManager/Task` |
 |---|---|
-| Namespace | `Modules\TaskManager\Hamid` |
-| Alias (view and config key) | `task-manager-hamid` |
-| Route prefix | `task-manager/hamid` |
-| Route name prefix | `task-manager.hamid` |
-| Provider class | `Modules\TaskManager\Hamid\Providers\HamidServiceProvider` |
+| Namespace | `Modules\TaskManager\Task` |
+| Alias (view and config key) | `task-manager-task` |
+| Route prefix | `task-manager/task` |
+| Route name prefix | `task-manager.task` |
+| Provider class | `Modules\TaskManager\Task\Providers\TaskServiceProvider` |
 
 ### 1.3 Name resolution
 
 | Command group | Matching rule |
 |---|---|
-| `module:make-*`, `migrate*`, `seed`, `route-list`, `test`, `publish`, `delete` | **Forgiving**: case, `-` and `_` are ignored, so `blog`, `Blog` and `task-manager/hamid` all work. |
+| `module:make-*`, `migrate*`, `seed`, `route-list`, `test`, `publish`, `delete` | **Forgiving**: case, `-` and `_` are ignored, so `blog`, `Blog` and `task-manager/task` all work. |
 | `module:enable`, `module:disable` | **Exact**: use the name exactly as shown by `module:list`. |
 
 ### 1.4 Enabled and disabled modules
@@ -197,7 +197,7 @@ Modules/Order/
 
 ```bash
 php artisan module:make Order                    # simple module
-php artisan module:make TaskManager/Hamid        # nested module
+php artisan module:make TaskManager/Task        # nested module
 php artisan module:make Order --repository       # with repository + interface
 php artisan module:make Order --force            # overwrite an existing module
 ```
@@ -225,7 +225,7 @@ php artisan module:list
 | Column | Description |
 |---|---|
 | Name | Module name (nested modules use `/`) |
-| Namespace | For example `Modules\TaskManager\Hamid` |
+| Namespace | For example `Modules\TaskManager\Task` |
 | Status | `Enabled` or `Disabled` |
 | Path | Absolute path of the module directory |
 
@@ -240,7 +240,7 @@ php artisan module:enable {name}
 php artisan module:disable {name}
 ```
 
-- The name must match **exactly** what `module:list` shows (for example `TaskManager/Hamid`).
+- The name must match **exactly** what `module:list` shows (for example `TaskManager/Task`).
 - The operations are idempotent: disabling a disabled module is not an error and never creates duplicate entries in the status file.
 - Unknown module: error, exit code `1`, status file untouched.
 - The change is stored in `modules_statuses.json` and takes effect on the next application boot.
@@ -696,8 +696,8 @@ php artisan module:make-policy Blog Post --model=Article
 #### Command
 
 ```bash
-php artisan module:make-command TaskManager/Hamid SendEmails
-# default signature: task-manager-hamid:send-emails
+php artisan module:make-command TaskManager/Task SendEmails
+# default signature: task-manager-task:send-emails
 php artisan module:make-command Blog Cleanup --command=blog:cleanup
 ```
 
@@ -781,9 +781,9 @@ php artisan module:make-config {module} {name} [--force]
 ```
 
 ```bash
-php artisan module:make-config TaskManager/Hamid services
+php artisan module:make-config TaskManager/Task services
 # output: config/services.php
-# usage:  config('task-manager-hamid.services')
+# usage:  config('task-manager-task.services')
 ```
 
 Additional `config/*.php` files are merged automatically under the key `{alias}.{file name}` (for modules created with the current stub). `config.php` itself is registered under `{alias}`.
@@ -1053,7 +1053,7 @@ Then edit the file in `stubs/modulith/generators/`. A file with the same name th
 | `{{ model }}` / `{{ modelVariable }}` | `Post` / `post` |
 | `{{ moduleNamespace }}` | `Modules\Blog` |
 | `{{ module }}` | short module name: `Blog` |
-| `{{ alias }}` | `blog` or `task-manager-hamid` |
+| `{{ alias }}` | `blog` or `task-manager-task` |
 | `{{ command }}` | command signature (`make-command`) |
 | `{{ view }}` | view name (`make-component`, `make-mail`) |
 | `{{ table }}` | table name (`make-migration`) |
@@ -1088,8 +1088,8 @@ Then edit the file in `stubs/modulith/generators/`. A file with the same name th
 
 ```json
 {
-    "name": "Hamid",
-    "alias": "task-manager-hamid",
+    "name": "Task",
+    "alias": "task-manager-task",
     "description": "",
     "priority": 0
 }
@@ -1107,7 +1107,7 @@ Then edit the file in `stubs/modulith/generators/`. A file with the same name th
 An array with the names of the **disabled** modules:
 
 ```json
-["Blog", "TaskManager/Hamid"]
+["Blog", "TaskManager/Task"]
 ```
 
 A module that is not listed is enabled.

@@ -45,14 +45,14 @@ class MakeViewAndConfigCommandsTest extends TestCase
 
     public function test_config_file_is_created_and_key_is_reported(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        $exit = Artisan::call('module:make-config', ['module' => 'TaskManager/Hamid', 'name' => 'services']);
+        $exit = Artisan::call('module:make-config', ['module' => 'TaskManager/Task', 'name' => 'services']);
 
         $this->assertSame(0, $exit);
-        $this->assertFileExists($this->modulePath('TaskManager/Hamid/config/services.php'));
-        $this->assertStringContainsString("config('task-manager-hamid.services')", Artisan::output());
-        $this->assertSame(1, Artisan::call('module:make-config', ['module' => 'TaskManager/Hamid', 'name' => 'services']));
+        $this->assertFileExists($this->modulePath('TaskManager/Task/config/services.php'));
+        $this->assertStringContainsString("config('task-manager-task.services')", Artisan::output());
+        $this->assertSame(1, Artisan::call('module:make-config', ['module' => 'TaskManager/Task', 'name' => 'services']));
     }
 
     public function test_config_invalid_name(): void

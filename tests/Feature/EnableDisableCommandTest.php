@@ -53,13 +53,13 @@ class EnableDisableCommandTest extends TestCase
 
     public function test_nested_module_can_be_disabled_and_enabled_via_commands(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        $this->assertSame(0, Artisan::call('module:disable', ['name' => 'TaskManager/Hamid']));
-        $this->assertFalse($this->manager()->find('TaskManager/Hamid')->enabled);
+        $this->assertSame(0, Artisan::call('module:disable', ['name' => 'TaskManager/Task']));
+        $this->assertFalse($this->manager()->find('TaskManager/Task')->enabled);
 
-        $this->assertSame(0, Artisan::call('module:enable', ['name' => 'TaskManager/Hamid']));
-        $this->assertTrue($this->manager()->find('TaskManager/Hamid')->enabled);
+        $this->assertSame(0, Artisan::call('module:enable', ['name' => 'TaskManager/Task']));
+        $this->assertTrue($this->manager()->find('TaskManager/Task')->enabled);
     }
 
     public function test_disabling_one_module_does_not_affect_others(): void

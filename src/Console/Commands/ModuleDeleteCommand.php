@@ -13,7 +13,7 @@ class ModuleDeleteCommand extends Command
 {
     use InteractsWithModules;
 
-    protected $signature = 'module:delete {name : Module name, e.g. Blog or TaskManager/Hamid}
+    protected $signature = 'module:delete {name : Module name, e.g. Blog or TaskManager/Task}
                             {--force : Delete without asking for confirmation}
                             {--with-nested : Also delete modules nested inside this module}';
 

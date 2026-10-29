@@ -10,7 +10,7 @@ use Modulith\Support\ComposerRunner;
 
 class ModuleMakeCommand extends Command
 {
-    protected $signature = 'module:make {name : Module name; for a nested module use /, e.g. TaskManager/Hamid}
+    protected $signature = 'module:make {name : Module name; for a nested module use /, e.g. TaskManager/Task}
                             {--force : Overwrite if it already exists}
                             {--repository : Create a Repository and its Interface (app/Repositories)}';
 
@@ -24,14 +24,14 @@ class ModuleMakeCommand extends Command
             return self::FAILURE;
         }
 
-        $name = implode('/', $segments);           // "TaskManager/Hamid"
-        $shortName = end($segments);                 // "Hamid"
-        $namespacePath = implode('\\', $segments);    // "TaskManager\Hamid"  (single backslash, for php files)
-        $namespacePathJson = implode('\\\\', $segments); // "TaskManager\\Hamid" (double backslash, for json files)
+        $name = implode('/', $segments);           // "TaskManager/Task"
+        $shortName = end($segments);                 // "Task"
+        $namespacePath = implode('\\', $segments);    // "TaskManager\Task"  (single backslash, for php files)
+        $namespacePathJson = implode('\\\\', $segments); // "TaskManager\\Task" (double backslash, for json files)
         $kebabSegments = array_map(fn ($s) => Str::kebab($s), $segments);
-        $moduleAlias = implode('-', $kebabSegments);      // "task-manager-hamid"
-        $moduleRoute = implode('/', $kebabSegments);      // "task-manager/hamid"
-        $moduleRouteName = implode('.', $kebabSegments);  // "task-manager.hamid"
+        $moduleAlias = implode('-', $kebabSegments);      // "task-manager-task"
+        $moduleRoute = implode('/', $kebabSegments);      // "task-manager/task"
+        $moduleRouteName = implode('.', $kebabSegments);  // "task-manager.task"
 
         $base = $manager->modulesPath($name);
 
@@ -89,7 +89,7 @@ class ModuleMakeCommand extends Command
 
     /**
      * Splits the name by / into segments and validates each segment.
-     * Example: "TaskManager/Hamid" -> ['TaskManager', 'Hamid']
+     * Example: "TaskManager/Task" -> ['TaskManager', 'Task']
      */
     protected function parseSegments(string $raw): ?array
     {
@@ -105,7 +105,7 @@ class ModuleMakeCommand extends Command
             if (! preg_match('/^[A-Za-z][A-Za-z0-9_-]*$/', $part)) {
                 $this->error("The segment '{$part}' of the module name is invalid.");
                 $this->line('Each segment must start with a letter and contain only letters, numbers, hyphens, or underscores.');
-                $this->line('For a nested module use /, e.g.: TaskManager/Hamid');
+                $this->line('For a nested module use /, e.g.: TaskManager/Task');
                 return null;
             }
         }

@@ -78,13 +78,13 @@ class MakeRepositoryCommandTest extends TestCase
 
     public function test_nested_module_namespace(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        Artisan::call('module:make-repository', ['module' => 'TaskManager/Hamid', 'name' => 'Task']);
+        Artisan::call('module:make-repository', ['module' => 'TaskManager/Task', 'name' => 'Task']);
 
-        $concrete = file_get_contents($this->modulePath('TaskManager/Hamid/app/Repositories/TaskRepository.php'));
-        $this->assertStringContainsString('namespace Modules\\TaskManager\\Hamid\\Repositories;', $concrete);
-        $this->assertStringContainsString('use Modules\\TaskManager\\Hamid\\Models\\Task;', $concrete);
+        $concrete = file_get_contents($this->modulePath('TaskManager/Task/app/Repositories/TaskRepository.php'));
+        $this->assertStringContainsString('namespace Modules\\TaskManager\\Task\\Repositories;', $concrete);
+        $this->assertStringContainsString('use Modules\\TaskManager\\Task\\Models\\Task;', $concrete);
     }
 
     public function test_it_refuses_to_overwrite_and_writes_nothing_partially(): void

@@ -3,7 +3,7 @@
 A **modular-monolith (modulith)** toolkit for Laravel 12 and 13. Split your application into self-contained modules, generate code inside them with module-aware Artisan commands, and keep a single deployable application.
 
 - **Module scaffolding** — `module:make` creates a complete module (provider, routes, views, config, migrations, factory, seeder, test).
-- **Nested modules** — `TaskManager/Hamid` is supported everywhere (namespace, alias, route prefix).
+- **Nested modules** — `TaskManager/Task` is supported everywhere (namespace, alias, route prefix).
 - **53 Artisan commands** — 39 generators, module-aware `migrate`, `seed`, `route:list`, `test` and `publish`, plus enable, disable and delete.
 - **Repository pattern out of the box** — `--repository` creates a repository, its interface and the container binding.
 - **Customisable stubs** — override any generator template from your project.
@@ -81,7 +81,7 @@ Every module is autoloaded through PSR-4 mappings that `module:make` adds to you
 | Migrations | `module:migrate`, `migrate-rollback`, `migrate-reset`, `migrate-refresh`, `migrate-status` |
 | Runtime | `module:seed`, `module:route-list`, `module:test`, `module:publish` |
 
-Commands with an optional `{module?}` argument run on **all enabled modules** when no name is given. Module names are matched forgivingly (`blog`, `Blog`, `task-manager/hamid`) by every command except `enable` and `disable`, which need the exact name.
+Commands with an optional `{module?}` argument run on **all enabled modules** when no name is given. Module names are matched forgivingly (`blog`, `Blog`, `task-manager/task`) by every command except `enable` and `disable`, which need the exact name.
 
 The complete reference with every argument, option, behaviour and example is in **[docs/COMMANDS.md](docs/COMMANDS.md)**.
 

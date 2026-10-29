@@ -106,11 +106,11 @@ class MakeMigrationCommandsTest extends TestCase
 
     public function test_nested_module_gets_migration_in_its_own_folder(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        Artisan::call('module:make-migration', ['module' => 'TaskManager/Hamid', 'name' => 'create_tasks_table']);
+        Artisan::call('module:make-migration', ['module' => 'TaskManager/Task', 'name' => 'create_tasks_table']);
 
-        $this->assertNotNull($this->migrationFile('TaskManager/Hamid', 'create_tasks_table'));
+        $this->assertNotNull($this->migrationFile('TaskManager/Task', 'create_tasks_table'));
     }
 
     public static function tableMigrations(): array

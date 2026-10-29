@@ -18,7 +18,7 @@ class ModuleListCommandTest extends TestCase
     public function test_it_lists_modules_with_full_namespace(): void
     {
         $this->createBareModule('Blog');
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
         $exit = Artisan::call('module:list');
         $output = Artisan::output();
@@ -26,8 +26,8 @@ class ModuleListCommandTest extends TestCase
         $this->assertSame(0, $exit);
         $this->assertStringContainsString('Blog', $output);
         $this->assertStringContainsString('Modules\\Blog', $output);
-        $this->assertStringContainsString('TaskManager/Hamid', $output);
-        $this->assertStringContainsString('Modules\\TaskManager\\Hamid', $output);
+        $this->assertStringContainsString('TaskManager/Task', $output);
+        $this->assertStringContainsString('Modules\\TaskManager\\Task', $output);
         $this->assertStringNotContainsString('No modules found', $output);
     }
 

@@ -7,7 +7,7 @@ use Illuminate\Support\Str;
 class Module
 {
     /**
-     * @param string $name Relative module path separated by /, e.g. "TaskManager/Hamid"
+     * @param string $name Relative module path separated by /, e.g. "TaskManager/Task"
      */
     public function __construct(
         public string $name,
@@ -17,7 +17,7 @@ class Module
     }
 
     /**
-     * Name segments in StudlyCase, e.g. ['TaskManager', 'Hamid']
+     * Name segments in StudlyCase, e.g. ['TaskManager', 'Task']
      */
     public function segments(): array
     {
@@ -28,7 +28,7 @@ class Module
     }
 
     /**
-     * Last name segment (used for class names), e.g. "Hamid"
+     * Last name segment (used for class names), e.g. "Task"
      */
     public function shortName(): string
     {
@@ -37,7 +37,7 @@ class Module
     }
 
     /**
-     * Full namespace joined by \ (without the Modules prefix), e.g. "TaskManager\Hamid"
+     * Full namespace joined by \ (without the Modules prefix), e.g. "TaskManager\Task"
      */
     public function namespacePath(): string
     {
@@ -45,7 +45,7 @@ class Module
     }
 
     /**
-     * Unique flat alias (kebab-case joined by -) for config/view/lang, e.g. "task-manager-hamid"
+     * Unique flat alias (kebab-case joined by -) for config/view/lang, e.g. "task-manager-task"
      */
     public function alias(): string
     {
@@ -53,7 +53,7 @@ class Module
     }
 
     /**
-     * Nested route prefix (kebab-case joined by /), e.g. "task-manager/hamid"
+     * Nested route prefix (kebab-case joined by /), e.g. "task-manager/task"
      */
     public function routePrefix(): string
     {
@@ -61,7 +61,7 @@ class Module
     }
 
     /**
-     * Route name prefix joined by ".", e.g. "task-manager.hamid"
+     * Route name prefix joined by ".", e.g. "task-manager.task"
      */
     public function routeName(): string
     {

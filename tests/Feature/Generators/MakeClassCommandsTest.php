@@ -71,22 +71,22 @@ class MakeClassCommandsTest extends TestCase
 
     public function test_module_name_is_resolved_loosely(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        $exit = Artisan::call('module:make-controller', ['module' => 'task-manager/hamid', 'name' => 'Post']);
+        $exit = Artisan::call('module:make-controller', ['module' => 'task-manager/task', 'name' => 'Post']);
 
         $this->assertSame(0, $exit);
-        $this->assertFileExists($this->modulePath('TaskManager/Hamid/app/Http/Controllers/PostController.php'));
+        $this->assertFileExists($this->modulePath('TaskManager/Task/app/Http/Controllers/PostController.php'));
     }
 
     public function test_nested_module_namespace(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        Artisan::call('module:make-event', ['module' => 'TaskManager/Hamid', 'name' => 'Done']);
+        Artisan::call('module:make-event', ['module' => 'TaskManager/Task', 'name' => 'Done']);
 
-        $code = file_get_contents($this->modulePath('TaskManager/Hamid/app/Events/Done.php'));
-        $this->assertStringContainsString('namespace Modules\\TaskManager\\Hamid\\Events;', $code);
+        $code = file_get_contents($this->modulePath('TaskManager/Task/app/Events/Done.php'));
+        $this->assertStringContainsString('namespace Modules\\TaskManager\\Task\\Events;', $code);
     }
 
     public function test_sub_directories_in_name_become_namespace_and_folders(): void
@@ -188,15 +188,15 @@ class MakeClassCommandsTest extends TestCase
 
     public function test_command_generator_default_and_custom_signature(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        Artisan::call('module:make-command', ['module' => 'TaskManager/Hamid', 'name' => 'SendEmails']);
-        Artisan::call('module:make-command', ['module' => 'TaskManager/Hamid', 'name' => 'Other', '--command' => 'tasks:other']);
+        Artisan::call('module:make-command', ['module' => 'TaskManager/Task', 'name' => 'SendEmails']);
+        Artisan::call('module:make-command', ['module' => 'TaskManager/Task', 'name' => 'Other', '--command' => 'tasks:other']);
 
-        $dir = $this->modulePath('TaskManager/Hamid/app/Console/Commands');
+        $dir = $this->modulePath('TaskManager/Task/app/Console/Commands');
 
         $this->assertStringContainsString(
-            "'task-manager-hamid:send-emails'",
+            "'task-manager-task:send-emails'",
             file_get_contents("{$dir}/SendEmails.php")
         );
         $this->assertStringContainsString("'tasks:other'", file_get_contents("{$dir}/Other.php"));

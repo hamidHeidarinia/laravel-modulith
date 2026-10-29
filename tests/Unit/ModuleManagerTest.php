@@ -71,12 +71,12 @@ class ModuleManagerTest extends TestCase
 
     public function test_discovers_nested_modules_with_relative_slash_name(): void
     {
-        $this->makeModule('TaskManager/Hamid');
+        $this->makeModule('TaskManager/Task');
         $this->makeModule('Shop/Orders/Refunds');
 
         $manager = $this->manager();
 
-        $this->assertTrue($manager->has('TaskManager/Hamid'));
+        $this->assertTrue($manager->has('TaskManager/Task'));
         $this->assertTrue($manager->has('Shop/Orders/Refunds'));
         // the intermediate directory has no module.json, so it is not a module
         $this->assertFalse($manager->has('TaskManager'));
@@ -186,12 +186,12 @@ class ModuleManagerTest extends TestCase
 
     public function test_nested_module_can_be_disabled_by_its_full_name(): void
     {
-        $this->makeModule('TaskManager/Hamid');
+        $this->makeModule('TaskManager/Task');
         $manager = $this->manager();
 
-        $manager->disable('TaskManager/Hamid');
+        $manager->disable('TaskManager/Task');
 
-        $this->assertFalse($manager->find('TaskManager/Hamid')->enabled);
+        $this->assertFalse($manager->find('TaskManager/Task')->enabled);
     }
 
     public function test_modules_path_helper(): void
@@ -206,14 +206,14 @@ class ModuleManagerTest extends TestCase
     public function test_resolve_matches_exact_and_loose_names(): void
     {
         $this->makeModule('Blog');
-        $this->makeModule('TaskManager/Hamid');
+        $this->makeModule('TaskManager/Task');
         $manager = $this->manager();
 
         $this->assertSame('Blog', $manager->resolve('Blog')->name);
         $this->assertSame('Blog', $manager->resolve('blog')->name);
-        $this->assertSame('TaskManager/Hamid', $manager->resolve('task-manager/hamid')->name);
-        $this->assertSame('TaskManager/Hamid', $manager->resolve('task_manager\\HAMID')->name);
-        $this->assertSame('TaskManager/Hamid', $manager->resolve('/TaskManager/Hamid/')->name);
+        $this->assertSame('TaskManager/Task', $manager->resolve('task-manager/task')->name);
+        $this->assertSame('TaskManager/Task', $manager->resolve('task_manager\\TASK')->name);
+        $this->assertSame('TaskManager/Task', $manager->resolve('/TaskManager/Task/')->name);
     }
 
     public function test_resolve_returns_null_for_unknown_or_empty_names(): void

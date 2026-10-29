@@ -41,7 +41,7 @@ final class GeneratorDefinition
     {
         $parts = [
             $this->commandName(),
-            '{module : Module name, e.g. Blog or TaskManager/Hamid}',
+            '{module : Module name, e.g. Blog or TaskManager/Task}',
             '{name : Class name (may include sub-directories, e.g. Admin/Post)}',
             '{--force : Overwrite if it already exists}',
             ...$this->options,

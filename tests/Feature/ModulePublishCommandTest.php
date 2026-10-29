@@ -24,9 +24,9 @@ class ModulePublishCommandTest extends TestCase
 
     public function test_valid_tags_are_accepted(): void
     {
-        $this->createBareModule('TaskManager/Hamid');
+        $this->createBareModule('TaskManager/Task');
 
-        $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Hamid']), Artisan::output());
-        $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Hamid', '--tag' => ['config', 'lang']]), Artisan::output());
+        $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Task']), Artisan::output());
+        $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Task', '--tag' => ['config', 'lang']]), Artisan::output());
     }
 }

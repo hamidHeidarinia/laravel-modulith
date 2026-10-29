@@ -71,12 +71,12 @@ class ModuleDeleteCommandTest extends TestCase
 
     public function test_module_name_is_resolved_loosely(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
 
-        $exit = Artisan::call('module:delete', ['name' => 'task-manager/hamid', '--force' => true]);
+        $exit = Artisan::call('module:delete', ['name' => 'task-manager/task', '--force' => true]);
 
         $this->assertSame(0, $exit);
-        $this->assertDirectoryDoesNotExist($this->modulePath('TaskManager/Hamid'));
+        $this->assertDirectoryDoesNotExist($this->modulePath('TaskManager/Task'));
     }
 
     public function test_unknown_module_fails_and_changes_nothing(): void
@@ -167,10 +167,10 @@ class ModuleDeleteCommandTest extends TestCase
 
     public function test_empty_parent_directories_are_pruned_but_not_shared_ones(): void
     {
-        Artisan::call('module:make', ['name' => 'TaskManager/Hamid']);
+        Artisan::call('module:make', ['name' => 'TaskManager/Task']);
         Artisan::call('module:make', ['name' => 'TaskManager/Other']);
 
-        Artisan::call('module:delete', ['name' => 'TaskManager/Hamid', '--force' => true]);
+        Artisan::call('module:delete', ['name' => 'TaskManager/Task', '--force' => true]);
 
         $this->assertDirectoryExists($this->modulePath('TaskManager'), 'shared parent must stay');
 
