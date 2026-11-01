@@ -114,13 +114,19 @@ composer test:feature    # Artisan commands and the service provider
 
 The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) and runs every test inside an isolated temporary directory, so it never touches real project files. To run the tests of nested modules in your own application, add `./Modules/*/*/tests` to the test suite in `phpunit.xml`.
 
+```xml
+  <testsuite name="Modules">
+      <directory>./Modules/*/tests</directory>
+      <directory>./Modules/*/*/tests</directory>
+  </testsuite>
+  ```
 ## Documentation
 
 | Document | Audience |
 |---|---|
 | [docs/COMMANDS.md](docs/COMMANDS.md) | Users — full command reference |
 | [docs/DEVELOPER_GUIDE.docx](docs/DEVELOPER_GUIDE.docx) | Contributors — architecture, file-by-file specification and build order |
-
+| [CHANGELOG.md](CHANGELOG.md) | Everyone — release history |
 
 ## Contributing
 
