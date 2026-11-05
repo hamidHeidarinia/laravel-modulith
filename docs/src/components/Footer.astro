@@ -1,0 +1,41 @@
+---
+import Logo from './Logo.astro';
+import { href, type Dict } from '../i18n';
+import { site } from '../config/site';
+import type { Locale } from '../i18n/config';
+
+interface Props { locale: Locale; t: Dict }
+const { locale, t } = Astro.props;
+const year = new Date().getFullYear();
+const linkCls = 'text-muted transition-colors hover:text-ink';
+---
+<footer class="mt-24 border-t border-line bg-sunken">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <div class="flex items-center gap-2.5 font-bold">
+        <Logo class="size-7 text-brand" /> Laravel Modulith
+      </div>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">{t.footer.tagline}</p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">{t.footer.docs}</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class={linkCls} href={href(locale, 'commands')}>{t.nav.commands}</a></li>
+        <li><a class={linkCls} href={href(locale, 'developers')}>{t.nav.developers}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">{t.footer.resources}</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class={linkCls} href={site.github} target="_blank" rel="noopener">{t.nav.github}</a></li>
+        <li><a class={linkCls} href={site.packagist} target="_blank" rel="noopener">{t.footer.packagist}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-5 text-xs text-muted sm:flex-row sm:justify-between sm:px-6">
+      <p>© {year} {t.footer.rights}</p>
+      <p>{t.footer.license}</p>
+    </div>
+  </div>
+</footer>

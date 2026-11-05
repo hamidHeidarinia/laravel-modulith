@@ -1,0 +1,117 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { locales, localeMeta, type Locale } from '../i18n/config';
+import { href, type Dict } from '../i18n';
+import { site } from '../config/site';
+
+interface Props { locale: Locale; t: Dict; path: string }
+const { locale, t, path } = Astro.props;
+const links = [
+  { path: '', label: t.nav.home },
+  { path: 'commands', label: t.nav.commands },
+  { path: 'developers', label: t.nav.developers },
+];
+const linkBase = 'rounded-md px-3 py-2 text-sm font-medium transition-colors';
+---
+<header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur" x-data="{ menu: false }" @keydown.escape.window="menu = false">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
+    <a href={href(locale)} class="flex items-center gap-2.5 font-bold tracking-tight">
+      <Logo class="size-7 text-brand" />
+      <span class="text-[1.05rem]">Laravel Modulith</span>
+    </a>
+
+    <nav class="ms-6 hidden items-center gap-1 md:flex" aria-label={t.nav.main}>
+      {links.map((l) => (
+        <a
+          href={href(locale, l.path)}
+          aria-current={l.path === path ? 'page' : undefined}
+          class:list={[linkBase, l.path === path ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink']}
+        >{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="ms-auto flex items-center gap-1">
+      <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
+        <button
+          type="button"
+          class="flex h-9 items-center gap-1.5 rounded-md px-2.5 text-sm font-medium text-muted transition-colors hover:bg-sunken hover:text-ink"
+          @click="open = !open"
+          :aria-expanded="open"
+          aria-haspopup="true"
+          aria-label={t.nav.language}
+        >
+          <Icon name="lucide:languages" class="size-[1.15rem]" />
+          <span dir="ltr">{localeMeta[locale].short}</span>
+          <Icon name="lucide:chevron-down" class="size-3.5" />
+        </button>
+        <ul
+          x-show="open" x-cloak x-transition.opacity.duration.150ms
+          class="absolute end-0 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-xl"
+        >
+          {locales.map((l) => (
+            <li>
+              <a
+                href={href(l, path)}
+                hreflang={localeMeta[l].hreflang}
+                lang={localeMeta[l].hreflang}
+                data-lang={l}
+                aria-current={l === locale ? 'true' : undefined}
+                class:list={['flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-sunken', l === locale && 'bg-brand-soft font-semibold text-brand']}
+              >
+                <span dir={localeMeta[l].dir}>{localeMeta[l].native}</span>
+                <span class="flex items-center gap-2 text-xs text-muted">
+                  {localeMeta[l].hint && <span dir={localeMeta[l].dir}>{localeMeta[l].hint}</span>}
+                  {l === locale && <Icon name="lucide:check" class="size-4 text-brand" />}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <button
+        type="button"
+        class="flex size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-sunken hover:text-ink"
+        @click="$store.theme.toggle()"
+        :aria-pressed="$store.theme.dark"
+        aria-label={t.nav.theme}
+      >
+        <Icon name="lucide:sun" class="hidden size-5 dark:block" />
+        <Icon name="lucide:moon" class="size-5 dark:hidden" />
+      </button>
+
+      <a href={site.github} target="_blank" rel="noopener" aria-label={t.nav.github}
+         class="hidden size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-sunken hover:text-ink sm:flex">
+        <Icon name="simple-icons:github" class="size-5" />
+      </a>
+
+      <button
+        type="button"
+        class="flex size-9 items-center justify-center rounded-md text-muted hover:bg-sunken hover:text-ink md:hidden"
+        @click="menu = !menu"
+        :aria-expanded="menu"
+        :aria-label={`menu ? '${t.nav.closeMenu}' : '${t.nav.openMenu}'`}
+      >
+        <Icon name="lucide:menu" class="size-5" x-show="!menu" />
+        <Icon name="lucide:x" class="size-5" x-show="menu" x-cloak />
+      </button>
+    </div>
+  </div>
+
+  <nav x-show="menu" x-cloak x-transition.opacity class="border-t border-line bg-bg md:hidden" aria-label={t.nav.main}>
+    <ul class="mx-auto max-w-6xl space-y-1 px-4 py-3">
+      {links.map((l) => (
+        <li>
+          <a href={href(locale, l.path)} aria-current={l.path === path ? 'page' : undefined}
+             class:list={['block rounded-lg px-3 py-3 text-base font-medium', l.path === path ? 'bg-brand-soft text-brand' : 'text-ink hover:bg-sunken']}>{l.label}</a>
+        </li>
+      ))}
+      <li>
+        <a href={site.github} target="_blank" rel="noopener" class="flex items-center gap-2 rounded-lg px-3 py-3 text-base font-medium hover:bg-sunken">
+          <Icon name="simple-icons:github" class="size-5" />{t.nav.github}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
