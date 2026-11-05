@@ -1,0 +1,40 @@
+---
+type Line = { text: string; kind: 'dir' | 'file' | 'new' };
+const tree: Line[] = [
+  { text: 'Modules/Order/', kind: 'dir' },
+  { text: '├── module.json', kind: 'file' },
+  { text: '├── app/', kind: 'dir' },
+  { text: '│   ├── Http/Controllers/OrderController.php', kind: 'file' },
+  { text: '│   ├── Models/Order.php', kind: 'file' },
+  { text: '│   ├── Providers/OrderServiceProvider.php', kind: 'file' },
+  { text: '│   └── Repositories/', kind: 'new' },
+  { text: '│       ├── Contracts/OrderRepositoryInterface.php', kind: 'new' },
+  { text: '│       └── OrderRepository.php', kind: 'new' },
+  { text: '├── database/migrations/', kind: 'dir' },
+  { text: '├── routes/{web,api}.php', kind: 'file' },
+  { text: '├── resources/views/index.blade.php', kind: 'file' },
+  { text: '└── tests/Feature/OrderTest.php', kind: 'file' },
+];
+const start = 2300;
+const step = 110;
+const after = start + tree.length * step + 250;
+---
+<div dir="ltr" aria-hidden="true" class="overflow-hidden rounded-2xl border border-white/10 bg-code text-left shadow-2xl shadow-brand/10">
+  <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+    <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+    <span class="size-3 rounded-full bg-[#febc2e]"></span>
+    <span class="size-3 rounded-full bg-[#28c840]"></span>
+    <span class="ms-3 font-mono text-xs t-dim">~/shop</span>
+  </div>
+  <div class="overflow-x-auto p-4 font-mono text-[0.78rem] leading-6 sm:text-[0.82rem]">
+    <div class="t-file">
+      <span class="t-dim">$ </span><span class="t-type" style="--n:42;--d:400ms;--t:1.5s">php artisan module:make Order --repository</span>
+    </div>
+    {tree.map((l, i) => (
+      <div class={`t-line t-${l.kind}`} style={`--d:${start + i * step}ms`}>{l.text}</div>
+    ))}
+    <div class="t-file mt-2">
+      <span class="t-dim">$ </span><span class="t-type" style={`--n:32;--d:${after}ms;--t:1.1s`}>php artisan module:migrate Order</span><span class="t-line t-caret" style={`--d:${after + 1100}ms`}></span>
+    </div>
+  </div>
+</div>
