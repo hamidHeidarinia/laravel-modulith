@@ -5,9 +5,13 @@ import alpinejs from '@astrojs/alpinejs';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import sitemap from '@astrojs/sitemap';
+
+import icon from 'astro-icon';
+
 // https://astro.build/config
 export default defineConfig({
-  integrations: [alpinejs()],
+  integrations: [alpinejs(), sitemap(), icon()],
 
   vite: {
     plugins: [tailwindcss()]

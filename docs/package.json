@@ -13,10 +13,17 @@
   },
   "dependencies": {
     "@astrojs/alpinejs": "^1.0.0",
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource-variable/vazirmatn": "^5.3.0",
+    "@iconify-json/lucide": "^1.2.151",
+    "@iconify-json/simple-icons": "^1.2.101",
     "@tailwindcss/vite": "^4.3.3",
     "@types/alpinejs": "^3.17.0",
     "alpinejs": "^3.17.5",
     "astro": "^7.4.4",
+    "astro-icon": "^1.2.0",
     "tailwindcss": "^4.3.3"
   }
 }
