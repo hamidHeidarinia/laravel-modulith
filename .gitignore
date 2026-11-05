@@ -247,7 +247,7 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
-data/
+dataR&D/
 /vendor
 /composer.lock
 /.phpunit.cache
