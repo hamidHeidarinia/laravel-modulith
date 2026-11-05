@@ -1,0 +1,9 @@
+---
+import { rich } from '../i18n';
+interface Props { id?: string; title: string; text?: string; class?: string }
+const { id, title, text, class: className = '' } = Astro.props;
+---
+<div class:list={['max-w-2xl', className]}>
+  <h2 id={id} class="scroll-mt-32 text-2xl font-bold tracking-tight text-balance sm:text-3xl rtl:leading-snug">{title}</h2>
+  {text && <p class="rich mt-3 text-base leading-relaxed text-muted sm:text-lg" set:html={rich(text)} />}
+</div>

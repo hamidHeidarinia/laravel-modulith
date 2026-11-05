@@ -1,0 +1,18 @@
+---
+interface Props { items: { id: string; label: string }[]; label: string }
+const { items, label } = Astro.props;
+---
+<nav x-data="spy" aria-label={label} class="sticky top-16 z-40 border-b border-line bg-bg/90 backdrop-blur">
+  <ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 sm:px-6 [scrollbar-width:none]">
+    {items.map((i) => (
+      <li class="shrink-0">
+        <a
+          href={`#${i.id}`}
+          :class={`active === '${i.id}' ? 'bg-brand-soft text-brand' : 'text-muted hover:text-ink'`}
+          :aria-current={`active === '${i.id}' ? 'location' : null`}
+          class="block rounded-md px-3 py-1.5 text-sm font-medium transition-colors"
+        >{i.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

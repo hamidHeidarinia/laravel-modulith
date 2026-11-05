@@ -1,0 +1,15 @@
+---
+import { Icon } from 'astro-icon/components';
+import { rich } from '../i18n';
+
+interface Props { title?: string; text: string; tone?: 'info' | 'warning' }
+const { title, text, tone = 'info' } = Astro.props;
+const warn = tone === 'warning';
+---
+<aside class:list={['flex gap-3 rounded-xl border p-4 text-sm leading-relaxed', warn ? 'border-warn/40 bg-warn-soft' : 'border-line bg-brand-soft']}>
+  <Icon name={warn ? 'lucide:triangle-alert' : 'lucide:info'} class:list={['mt-0.5 size-5 shrink-0', warn ? 'text-warn' : 'text-brand']} />
+  <div>
+    {title && <p class="font-semibold">{title}</p>}
+    <p class:list={['rich', title && 'mt-1', 'text-muted']} set:html={rich(text)} />
+  </div>
+</aside>

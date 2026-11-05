@@ -1,0 +1,14 @@
+---
+import { Code } from 'astro:components';
+import CopyButton from './CopyButton.astro';
+
+interface Props { code: string; lang?: string; title?: string; class?: string }
+const { code, lang = 'bash', title, class: className = '' } = Astro.props;
+---
+<div dir="ltr" class:list={['overflow-hidden rounded-xl border border-line bg-code text-left shadow-sm', className]}>
+  <div class="flex items-center justify-between border-b border-white/10 ps-4 pe-1.5 py-1">
+    <span class="font-mono text-xs text-slate-400">{title ?? lang}</span>
+    <Co/run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/Callout.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/CodeBlock.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/CopyButton.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/Footer.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/Header.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/HeroTerminal.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/Logo.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/SectionHeading.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/SubNav.astro /run/media/taymaz/workspace/workspace/projects/laravel-modulith/dataR&D/modulith-site/src/components/YouTubeEmbed.astropyButton text={code} />
+  </div>
+  <Code code={code} lang={lang as any} theme="tokyo-night" />
+</div>
