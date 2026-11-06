@@ -1,0 +1,200 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import CopyButton from '../../components/CopyButton.astro';
+import Callout from '../../components/Callout.astro';
+import SubNav from '../../components/SubNav.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { locales, type Locale } from '../../i18n/config';
+import { useDict, rich } from '../../i18n';
+import { commands, derived, recipes, stubsCode, type Group } from '../../data/commands';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const locale = Astro.params.lang as Locale;
+const t = useDict(locale);
+const C = t.commands;
+const groups: Group[] = ['management', 'generators', 'runtime'];
+const dot: Record<Group, string> = { management: 'bg-brand', generators: 'bg-accent', runtime: 'bg-ok' };
+
+const items = commands.map((c) => ({
+  id: c.id,
+  group: c.group,
+  hay: [c.name, c.options.join(' '), C.desc[c.id] ?? '', t.common.group[c.group]].join(' ').toLowerCase(),
+}));
+
+const sections = [
+  { id: 'explorer', label: C.nav.explorer },
+  { id: 'concepts', label: C.nav.concepts },
+  { id: 'derived', label: C.nav.derived },
+  { id: 'options', label: C.nav.options },
+  { id: 'recipes', label: C.nav.recipes },
+  { id: 'troubleshooting', label: C.nav.troubleshooting },
+  { id: 'stubs', label: C.nav.stubs },
+];
+const recipeKeys = ['layered', 'entity', 'queue', 'remove', 'ci'] as const;
+const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
+---
+<BaseLayout locale={locale} t={t} title={t.meta.commands.title} description={t.meta.commands.description} path="commands">
+  <header class="relative overflow-hidden border-b border-line">
+    <div class="bg-blueprint absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <h1 class="text-3xl font-extrabold tracking-tight sm:text-5xl rtl:leading-snug">{C.hero.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-muted">{C.hero.subtitle}</p>
+    </div>
+  </header>
+  <SubNav items={sections} label={t.nav.onThisPage} />
+
+  <div class="mx-auto max-w-6xl space-y-20 px-4 py-14 sm:px-6">
+    <!-- Explorer -->
+    <section x-data="explorer" data-items={JSON.stringify(items)} data-results={C.explorer.results}>
+      <SectionHeading id="explorer" title={C.explorer.title} />
+      <div class="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center">
+        <label class="relative block flex-1">
+          <span class="sr-only">{C.explorer.placeholder}</span>
+          <Icon name="lucide:search" class="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <input type="search" x-model="q" @keydown.escape="q = ''" placeholder={C.explorer.placeholder} autocomplete="off" dir="auto"
+            class="h-11 w-full rounded-lg border border-line bg-surface ps-10 pe-3 text-sm placeholder:text-muted focus:border-brand focus:outline-none" />
+        </label>
+        <div class="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="group">
+          <button type="button" @click="group = 'all'" :aria-pressed="group === 'all'"
+            :class="group === 'all' ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted hover:text-ink'"
+            class="shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors">{C.explorer.all}</button>
+          {groups.map((g) => (
+            <button type="button" @click={`group = '${g}'`} :aria-pressed={`group === '${g}'`}
+              :class={`group === '${g}' ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted hover:text-ink'`}
+              class="flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors">
+              <span class:list={['size-2 rounded-full', dot[g]]}></span>{t.common.group[g]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p class="mt-4 flex items-center justify-between text-sm text-muted" aria-live="polite">
+        <span x-text="label"></span>
+        <span class="rich hidden sm:inline" set:html={rich(C.explorer.hint)}></span>
+      </p>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {commands.map((c) => (
+          <article x-show="shown.has($el.dataset.id)" data-id={c.id} class="flex flex-col rounded-xl border border-line bg-surface p-4">
+            <header class="flex items-start justify-between gap-3">
+              <h3 dir="ltr" class="break-all font-mono text-[0.9rem] font-semibold text-brand">{c.name}</h3>
+              <span class="flex shrink-0 items-center gap-1.5 text-xs text-muted">
+                <span class:list={['size-2 rounded-full', dot[c.group]]}></span>{t.common.group[c.group]}
+              </span>
+            </header>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{C.desc[c.id]}</p>
+            <div dir="ltr" class="mt-4 flex items-center gap-1 self-stretch rounded-lg bg-code ps-3 pe-1">
+              <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2 font-mono text-[0.72rem] text-slate-200">{c.syntax}</code>
+              <CopyButton text={c.syntax} />
+            </div>
+          </article>
+        ))}
+      </div>
+      <div x-show="count === 0" x-cloak class="rounded-xl border border-dashed border-line p-10 text-center">
+        <p class="text-muted">{C.explorer.empty}</p>
+        <button type="button" @click="reset()" class="mt-4 rounded-lg border border-line px-4 py-2 text-sm font-medium hover:bg-sunken">{C.explorer.clear}</button>
+      </div>
+    </section>
+
+    <!-- Concepts -->
+    <section>
+      <SectionHeading id="concepts" title={C.concepts.title} />
+      <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {C.concepts.items.map((i) => (
+          <div class="border-t-2 border-brand pt-4">
+            <h3 class="font-bold">{i.title}</h3>
+            <p class="rich mt-2 leading-relaxed text-muted" set:html={rich(i.text)} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Derived names -->
+    <section>
+      <SectionHeading id="derived" title={C.derived.title} text={C.derived.text} />
+      <div class="mt-8 overflow-hidden rounded-xl border border-line bg-surface">
+        <p class="border-b border-line bg-sunken px-4 py-3 text-sm text-muted">
+          {C.derived.example}: <code dir="ltr" class="font-mono font-semibold text-ink">{derived.example}</code>
+        </p>
+        <dl class="divide-y divide-line">
+          {(['namespace', 'alias', 'routePrefix', 'routeName', 'provider'] as const).map((k) => (
+            <div class="grid gap-1 px-4 py-3 sm:grid-cols-[14rem_1fr] sm:gap-4">
+              <dt class="text-sm text-muted">{C.derived.rows[k]}</dt>
+              <dd dir="ltr" class="break-all text-start font-mono text-sm">{derived[k]}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- Options -->
+    <section>
+      <SectionHeading id="options" title={C.options.title} text={C.options.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        {[C.options.controller, C.options.model].map((tbl) => (
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{tbl.title}</h3>
+            <table class="mt-3 w-full text-sm">
+              <thead><tr class="border-b border-line"><th class={th}>{t.common.option}</th><th class={th}>{t.common.result}</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                {tbl.rows.map((r) => (
+                  <tr><td class="py-2.5 pe-4 align-top"><code dir="ltr" class="whitespace-nowrap font-mono text-[0.8rem]">{r.opt}</code></td><td class="py-2.5 text-muted">{r.text}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            {'note' in tbl && <p class="rich mt-4 text-sm text-muted" set:html={rich((tbl as any).note)} />}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Recipes -->
+    <section x-data="{ tab: 'layered' }">
+      <SectionHeading id="recipes" title={C.recipes.title} text={C.recipes.text} />
+      <div class="mt-6 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="tablist">
+        {recipeKeys.map((k) => (
+          <button type="button" role="tab" @click={`tab = '${k}'`} :aria-selected={`tab === '${k}'`}
+            :class={`tab === '${k}' ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted hover:text-ink'`}
+            class="shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors">{C.recipes.tabs[k]}</button>
+        ))}
+      </div>
+      <div class="mt-4">
+        {recipeKeys.map((k) => (
+          <div x-show={`tab === '${k}'`} x-cloak={k !== 'layered'} role="tabpanel">
+            <CodeBlock lang={recipes[k].lang} code={recipes[k].code} />
+          </div>
+        ))}
+      </div>
+      <div class="mt-4" x-show="tab === 'remove'" x-cloak><Callout tone="warning" text={C.recipes.warning} /></div>
+    </section>
+
+    <!-- Troubleshooting -->
+    <section>
+      <SectionHeading id="troubleshooting" title={C.trouble.title} />
+      <div class="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
+        {C.trouble.items.map((i) => (
+          <details class="group">
+            <summary class="flex items-center justify-between gap-4 px-4 py-4 font-medium">
+              <span class="rich" set:html={rich(i.q)} />
+              <Icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="rich px-4 pb-4 leading-relaxed text-muted" set:html={rich(i.a)} />
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Stubs -->
+    <section class="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <div>
+        <SectionHeading id="stubs" title={C.stubs.title} text={C.stubs.text} />
+        <div class="mt-4"><Callout text={C.stubs.note} /></div>
+      </div>
+      <CodeBlock lang="bash" code={stubsCode} />
+    </section>
+  </div>
+</BaseLayout>
