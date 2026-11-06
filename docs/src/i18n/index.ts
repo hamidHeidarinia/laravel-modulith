@@ -3,12 +3,12 @@ import en from './locales/en';
 import fa from './locales/fa';
 import az from './locales/az';
 import tr from './locales/tr';
-import azir from './locales/azir';
+import azir from './locales/az-ir';
 import { defaultLocale, type Locale } from './config';
 
 export type Dict = typeof en;
 
-const dictionaries: Record<Locale, Dict> = { en, fa, az, tr, azir };
+const dictionaries: Record<Locale, Dict> = { en, fa, az, tr, 'az-ir': azir };
 
 export function useDict(locale: Locale): Dict {
   return dictionaries[locale] ?? dictionaries[defaultLocale];
