@@ -1,11 +1,38 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { locales, defaultLocale } from '../i18n/config';
+import { href } from '../i18n';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const urls = Object.fromEntries(locales.map((l) => [l, href(l)]));
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laravel Modulith</title>
+    <meta http-equiv="refresh" content={`0; url=${urls[defaultLocale]}`} />
+    <link rel="canonical" href={urls[defaultLocale]} />
+    <meta name="robots" content="noindex" />
+    <script is:inline define:vars={{ urls, fallback: defaultLocale }}>
+      (function () {
+        var target = null;
+        try { target = localStorage.getItem('lang'); } catch (e) {}
+        if (!target || !urls[target]) {
+          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < list.length && !target; i++) {
+            var l = String(list[i]).toLowerCase();
+            if (l.indexOf('fa') === 0) target = 'fa';
+            else if (l === 'az-ir' || l === 'az-ir' || l.indexOf('az-ir') === 0) target = 'az-ir';
+            else if (l.indexOf('az') === 0) target = 'az';
+            else if (l.indexOf('tr') === 0) target = 'tr';
+            else if (l.indexOf('en') === 0) target = 'en';
+          }
+        }
+        location.replace(urls[target || fallback]);
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href={urls[defaultLocale]}>Laravel Modulith</a></p>
+  </body>
+</html>
