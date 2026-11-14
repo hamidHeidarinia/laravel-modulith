@@ -100,7 +100,8 @@ const tr: typeof en = {
       items: [
         { title: 'Paketi kurun', text: 'Composer ile ekleyin. Service provider otomatik keşfedilir.' },
         { title: 'Modül oluşturun', text: 'Modül iskeletini oluşturun; isterseniz repository ve arayüzüyle birlikte.' },
-        { title: 'Migrate edin ve test edin', text: 'Migration ve testleri yalnızca o modül için çalıştırın.' },
+        { title: 'Migrasyon', text: 'Yalnızca o modülün migrasyonlarını çalıştırın.' },
+        { title: 'Test', text: 'Kendi uygulamanızda modülün ve iç içe modüllerin testlerini çalıştırmak için test paketini phpunit.xml dosyasına ekleyin' },
       ],
     },
     compat: {

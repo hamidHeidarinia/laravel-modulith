@@ -99,7 +99,8 @@ const en = {
       items: [
         { title: 'Install the package', text: 'Add it with Composer. The service provider is discovered automatically.' },
         { title: 'Create a module', text: 'Generate the skeleton, with a repository and its interface if you want one.' },
-        { title: 'Migrate and test', text: 'Run the migrations and tests of that module only.' },
+        { title: 'Migrate', text: 'Run the migrations of that module only.' },
+        { title: 'Test', text: 'To run the tests of module and nested modules in your own application, add the test suite in phpunit.xml' },
       ],
     },
     compat: {

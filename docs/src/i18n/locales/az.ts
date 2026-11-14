@@ -100,7 +100,8 @@ const az: typeof en = {
       items: [
         { title: 'Paketi quraşdırın', text: 'Composer ilə əlavə edin. Service provider avtomatik aşkarlanır.' },
         { title: 'Modul yaradın', text: 'Modul skeletini yaradın; istəsəniz repository və onun interfeysi ilə birlikdə.' },
-        { title: 'Miqrasiya edin və test edin', text: 'Miqrasiya və testləri yalnız həmin modul üçün işlədin.' },
+        { title: 'Miqrasiya', text: 'Yalnız həmin modulun miqrasiyalarını işə salın.' },
+        { title: 'Test', text: 'Öz tətbiqinizdə modulun və iç-içə modulların testlərini işə salmaq üçün test dəstini phpunit.xml faylına əlavə edin' },
       ],
     },
     compat: {
