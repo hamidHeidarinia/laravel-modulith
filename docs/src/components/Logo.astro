@@ -1,11 +1,7 @@
 ---
-const { class: className = "" } = Astro.props;
+// Logo mark. Two PNGs: the charcoal pieces are lightened in the dark theme.
+const { class: className = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-
-<svg viewBox="0 0 32 32" class={className} aria-hidden="true">
-  <rect x="3" y="3" width="12" height="12" rx="3" fill="currentColor" />
-  <rect x="17" y="3" width="12" height="12" rx="3" fill="currentColor" opacity=".45" />
-  <rect x="3" y="17" width="12" height="12" rx="3" fill="currentColor" opacity=".45" />
-  <rect x="17" y="17" width="12" height="12" rx="3" class="fill-accent" />
-</svg>
-
+<img src={`${base}/logo-icon.png`} alt="" width="256" height="250" decoding="async" class:list={[className, 'dark:hidden']} />
+<img src={`${base}/logo-icon-dark.png`} alt="" width="256" height="250" decoding="async" class:list={[className, 'hidden dark:block']} />

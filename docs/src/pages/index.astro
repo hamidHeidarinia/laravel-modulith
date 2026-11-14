@@ -1,9 +1,10 @@
 ---
-import { locales, defaultLocale } from '../i18n/config';
-import { href } from '../i18n';
+import { locales, defaultLocale } from "../i18n/config";
+import { href } from "../i18n";
 
 const urls = Object.fromEntries(locales.map((l) => [l, href(l)]));
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -16,17 +17,22 @@ const urls = Object.fromEntries(locales.map((l) => [l, href(l)]));
     <script is:inline define:vars={{ urls, fallback: defaultLocale }}>
       (function () {
         var target = null;
-        try { target = localStorage.getItem('lang'); } catch (e) {}
+        try {
+          target = localStorage.getItem("lang");
+        } catch (e) {}
         if (!target || !urls[target]) {
-          var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          
+          var list =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || ""];
           for (var i = 0; i < list.length && !target; i++) {
             var l = String(list[i]).toLowerCase();
-            if (l.indexOf('fa') === 0) target = 'fa';
-            else if (l === 'az-ir' || l === 'az-ir' === 0) target = 'az-ir';
-            else if (l.indexOf('az') === 0) target = 'az';
-            else if (l.indexOf('tr') === 0) target = 'tr';
-            else if (l.indexOf('en') === 0) target = 'en';
+            if (l.indexOf("fa") === 0) target = "fa";
+            else if (l === "azb" || l === "az-ir" || l.indexOf("az-arab") === 0)
+              target = "azb";
+            else if (l.indexOf("az") === 0) target = "az";
+            else if (l.indexOf("tr") === 0) target = "tr";
+            else if (l.indexOf("en") === 0) target = "en";
           }
         }
         location.replace(urls[target || fallback]);

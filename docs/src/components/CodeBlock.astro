@@ -1,28 +1,14 @@
 ---
-import { Code } from "astro:components";
-import CopyButton from "./CopyButton.astro";
+import { Code } from 'astro:components';
+import CopyButton from './CopyButton.astro';
 
-interface Props {
-  code: string;
-  lang?: string;
-  title?: string;
-  class?: string;
-}
-const { code, lang = "bash", title, class: className = "" } = Astro.props;
+interface Props { code: string; lang?: string; title?: string; class?: string }
+const { code, lang = 'bash', title, class: className = '' } = Astro.props;
 ---
-
-<div
-  dir="ltr"
-  class:list={[
-    "overflow-hidden rounded-xl border border-line bg-code text-left shadow-sm",
-    className,
-  ]}
->
-  <div
-    class="flex items-center justify-between border-b border-white/10 ps-4 pe-1.5 py-1"
-  >
+<div dir="ltr" class:list={['overflow-hidden rounded-xl border border-line bg-code text-left shadow-sm', className]}>
+  <div class="flex items-center justify-between border-b border-white/10 ps-4 pe-1.5 py-1">
     <span class="font-mono text-xs text-slate-400">{title ?? lang}</span>
     <CopyButton text={code} />
   </div>
-  <Code code={code} lang={lang as any} theme="tokyo-night" />
+  <Code code={code} lang={lang as any} theme="vesper" />
 </div>
