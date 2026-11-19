@@ -8,7 +8,12 @@ import SubNav from '../../components/SubNav.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { locales, type Locale } from '../../i18n/config';
 import { useDict, rich } from '../../i18n';
-import { commands, derived, recipes, stubsCode, type Group } from '../../data/commands';
+import {
+  commands, derived, recipes, stubsCode, type Group,
+  syntaxCode, configRows, configPublish, moduleJsonCode, moduleJsonKeys, statusJsonCode,
+  makeTree, psr4Code, migrationDetect, tableMigrations, migrateOptions,
+  runtimeKeys, runtimeCode, publishTags, stubUsage, placeholderRows,
+} from '../../data/commands';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -17,6 +22,7 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const t = useDict(locale);
 const C = t.commands;
+const X = t.cmdx;
 const groups: Group[] = ['management', 'generators', 'runtime'];
 const dot: Record<Group, string> = { management: 'bg-brand', generators: 'bg-accent', runtime: 'bg-ok' };
 
@@ -29,13 +35,20 @@ const items = commands.map((c) => ({
 const sections = [
   { id: 'explorer', label: C.nav.explorer },
   { id: 'concepts', label: C.nav.concepts },
+  { id: 'files', label: X.nav.files },
   { id: 'derived', label: C.nav.derived },
+  { id: 'anatomy', label: X.nav.anatomy },
   { id: 'options', label: C.nav.options },
+  { id: 'migrations', label: X.nav.migrations },
+  { id: 'runtime', label: X.nav.runtime },
   { id: 'recipes', label: C.nav.recipes },
   { id: 'troubleshooting', label: C.nav.troubleshooting },
   { id: 'stubs', label: C.nav.stubs },
 ];
-const recipeKeys = ['layered', 'entity', 'queue', 'remove', 'ci'] as const;
+const recipeKeys = ['layered', 'entity', 'queue', 'env', 'remove', 'ci'] as const;
+const recipeLabel = (k: (typeof recipeKeys)[number]) => (k === 'env' ? X.recipeEnv : C.recipes.tabs[k]);
+const troubleItems = [...C.trouble.items, ...X.trouble];
+const mono = 'font-mono text-[0.8rem]';
 const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
 ---
 <BaseLayout locale={locale} t={t} title={t.meta.commands.title} description={t.meta.commands.description} path="commands">
@@ -104,12 +117,54 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
     <section>
       <SectionHeading id="concepts" title={C.concepts.title} />
       <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
-        {C.concepts.items.map((i) => (
+        {[...C.concepts.items, ...X.concepts].map((i) => (
           <div class="border-t-2 border-brand pt-4">
             <h3 class="font-bold">{i.title}</h3>
             <p class="rich mt-2 leading-relaxed text-muted" set:html={rich(i.text)} />
           </div>
         ))}
+      </div>
+      <div class="mt-8 max-w-2xl"><CodeBlock lang="bash" code={syntaxCode} /></div>
+    </section>
+
+    <!-- Config and files -->
+    <section>
+      <SectionHeading id="files" title={X.files.title} text={X.files.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-xl border border-line bg-surface p-5 lg:col-span-2">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.files.config.title}</h3>
+          <table class="mt-3 w-full text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.files.config.columns.key}</th><th class={th}>{X.files.config.columns.def}</th><th class={th}>{X.files.config.columns.desc}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {configRows.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`whitespace-nowrap ${mono}`}>{r.key}</code></td>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`whitespace-nowrap ${mono}`}>{r.def}</code></td>
+                  <td class="py-2.5 text-muted">{X.files.config.rows[r.key]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-4 text-sm text-muted">{X.files.config.publish}</p>
+          <div class="mt-2"><CodeBlock lang="bash" code={configPublish} /></div>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.files.moduleJson.title}</h3>
+          <div class="mt-3"><CodeBlock lang="json" code={moduleJsonCode} /></div>
+          <dl class="mt-4 divide-y divide-line text-sm">
+            {moduleJsonKeys.map((k) => (
+              <div class="grid gap-1 py-2.5 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                <dt><code dir="ltr" class={mono}>{k}</code></dt>
+                <dd class="text-muted">{X.files.moduleJson.rows[k]}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.files.status.title}</h3>
+          <div class="mt-3"><CodeBlock lang="json" code={statusJsonCode} /></div>
+          <p class="mt-4 text-sm leading-relaxed text-muted">{X.files.status.text}</p>
+        </div>
       </div>
     </section>
 
@@ -128,6 +183,35 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+
+    <!-- module:make anatomy -->
+    <section>
+      <SectionHeading id="anatomy" title={X.anatomy.title} text={X.anatomy.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div>
+          <ol class="space-y-4">
+            {X.anatomy.steps.map((st, i) => (
+              <li class="flex gap-3">
+                <span dir="ltr" class="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand">{i + 1}</span>
+                <p class="rich pt-0.5 leading-relaxed" set:html={rich(st)} />
+              </li>
+            ))}
+          </ol>
+          <p class="mt-6 text-sm leading-relaxed text-muted">{X.anatomy.errors}</p>
+          <div class="mt-4"><Callout tone="warning" text={X.anatomy.warning} /></div>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <p class="mb-2 text-sm font-semibold">{X.anatomy.treeTitle}</p>
+            <CodeBlock lang="text" code={makeTree} />
+          </div>
+          <div>
+            <p class="mb-2 text-sm font-semibold">{X.anatomy.psr4Title}</p>
+            <CodeBlock lang="json" code={psr4Code} />
+          </div>
+        </div>
       </div>
     </section>
 
@@ -152,6 +236,97 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
       </div>
     </section>
 
+    <!-- Migrations -->
+    <section>
+      <SectionHeading id="migrations" title={X.migrations.title} text={X.migrations.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.migrations.detectTitle}</h3>
+          <table class="mt-3 w-full text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.migrations.columns.name}</th><th class={th}>{X.migrations.columns.table}</th><th class={th}>{X.migrations.columns.type}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {migrationDetect.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`break-all ${mono}`}>{r.name}</code></td>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={mono}>{r.table}</code></td>
+                  <td class="py-2.5 align-top text-muted">{X.migrations.types[r.type]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="rich mt-4 text-sm leading-relaxed text-muted" set:html={rich(X.migrations.note)} />
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 class="text-sm font-semibold">{X.migrations.tablesTitle}</h3>
+          <p class="rich mt-1 text-sm text-muted" set:html={rich(X.migrations.tablesText)} />
+          <div class="mt-3 overflow-x-auto">
+            <table class="w-full min-w-[26rem] text-sm">
+              <thead><tr class="border-b border-line"><th class={th}>{X.migrations.tableColumns.cmd}</th><th class={th}>{X.migrations.tableColumns.tables}</th><th class={th}>{X.migrations.tableColumns.file}</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                {tableMigrations.map((r) => (
+                  <tr>
+                    <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`whitespace-nowrap ${mono}`}>{r.cmd}</code></td>
+                    <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={mono}>{r.tables}</code></td>
+                    <td class="py-2.5 align-top"><code dir="ltr" class={`whitespace-nowrap ${mono}`}>{r.file}</code></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Runtime details -->
+    <section x-data="{ tab: 'migrate' }">
+      <SectionHeading id="runtime" title={X.runtime.title} text={X.runtime.text} />
+      <div class="mt-6 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]" role="tablist">
+        {runtimeKeys.map((k) => (
+          <button type="button" role="tab" @click={`tab = '${k}'`} :aria-selected={`tab === '${k}'`}
+            :class={`tab === '${k}' ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted hover:text-ink'`}
+            class="shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors">{X.runtime.tabs[k]}</button>
+        ))}
+      </div>
+      {runtimeKeys.map((k) => (
+        <div x-show={`tab === '${k}'`} x-cloak={k !== 'migrate'} role="tabpanel" class="mt-6 grid gap-6 lg:grid-cols-2 lg:items-start">
+          <ul class="space-y-3">
+            {X.runtime.points[k].map((pt) => (
+              <li class="flex gap-2.5 text-sm"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-brand" /><span class="rich leading-relaxed" set:html={rich(pt)} /></li>
+            ))}
+          </ul>
+          <div class="space-y-4">
+            <CodeBlock lang="bash" code={runtimeCode[k]} />
+            {k === 'migrate' && (
+              <div class="rounded-xl border border-line bg-surface p-5">
+                <h3 class="text-sm font-semibold">{X.runtime.optionsTitle}</h3>
+                <dl class="mt-2 divide-y divide-line text-sm">
+                  {migrateOptions.map(([opt, key]) => (
+                    <div class="grid gap-1 py-2 sm:grid-cols-[9rem_1fr] sm:gap-4">
+                      <dt><code dir="ltr" class={mono}>{opt}</code></dt>
+                      <dd class="text-muted">{X.runtime.optionRows[key]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+            {k === 'publish' && (
+              <div class="rounded-xl border border-line bg-surface p-5">
+                <h3 class="text-sm font-semibold">{X.runtime.publishTitle}</h3>
+                <table class="mt-2 w-full text-sm">
+                  <thead><tr class="border-b border-line"><th class={th}>{X.runtime.tagColumns.tag}</th><th class={th}>{X.runtime.tagColumns.dest}</th></tr></thead>
+                  <tbody class="divide-y divide-line">
+                    {publishTags.map(([tag, dest]) => (
+                      <tr><td class="py-2 pe-4"><code dir="ltr" class={mono}>{tag}</code></td><td class="py-2"><code dir="ltr" class={mono}>{dest}</code></td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </section>
+
     <!-- Recipes -->
     <section x-data="{ tab: 'layered' }">
       <SectionHeading id="recipes" title={C.recipes.title} text={C.recipes.text} />
@@ -159,7 +334,7 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
         {recipeKeys.map((k) => (
           <button type="button" role="tab" @click={`tab = '${k}'`} :aria-selected={`tab === '${k}'`}
             :class={`tab === '${k}' ? 'border-brand bg-brand-soft text-brand' : 'border-line text-muted hover:text-ink'`}
-            class="shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors">{C.recipes.tabs[k]}</button>
+            class="shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors">{recipeLabel(k)}</button>
         ))}
       </div>
       <div class="mt-4">
@@ -176,7 +351,7 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
     <section>
       <SectionHeading id="troubleshooting" title={C.trouble.title} />
       <div class="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
-        {C.trouble.items.map((i) => (
+        {troubleItems.map((i) => (
           <details class="group">
             <summary class="flex items-center justify-between gap-4 px-4 py-4 font-medium">
               <span class="rich" set:html={rich(i.q)} />
@@ -195,6 +370,34 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
         <div class="mt-4"><Callout text={C.stubs.note} /></div>
       </div>
       <CodeBlock lang="bash" code={stubsCode} />
+      <div class="grid gap-6 lg:col-span-2 lg:grid-cols-2 lg:items-start">
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 class="text-sm font-semibold">{X.stubs.usageTitle}</h3>
+          <table class="mt-3 w-full text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.stubs.usageColumns.stub}</th><th class={th}>{X.stubs.usageColumns.usedBy}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {stubUsage.map(([stub, by]) => (
+                <tr><td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`break-all ${mono}`}>{stub}</code></td><td class="py-2.5 align-top"><code dir="ltr" class={`break-all ${mono}`}>{by}</code></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 class="text-sm font-semibold">{X.stubs.phTitle}</h3>
+          <table class="mt-3 w-full min-w-[28rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.stubs.phColumns.ph}</th><th class={th}>{X.stubs.phColumns.meaning}</th><th class={th}>{X.stubs.phColumns.ex}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {placeholderRows.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`whitespace-nowrap ${mono}`}>{r.ph}</code></td>
+                  <td class="py-2.5 pe-4 align-top text-muted">{X.stubs.ph[r.key]}</td>
+                  <td class="py-2.5 align-top"><code dir="ltr" class={`break-all ${mono}`}>{r.ex}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </div>
 </BaseLayout>

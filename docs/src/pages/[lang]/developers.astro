@@ -8,7 +8,12 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import { locales, type Locale } from '../../i18n/config';
 import { useDict, rich } from '../../i18n';
 import { site } from '../../config/site';
-import { layers, flowIds, flowCommands, tree, dirRows, extendCode, roadmap } from '../../data/dev';
+import {
+  layers, flowIds, flowCommands, tree, dirRows, extendCode, roadmap,
+  stackRows, glossaryKeys, glossaryTerms, moduleMethods, managerMethods, scanCode, validators,
+  providerConfigRows, traitMethods, definitionFields, keyMessages, skeletonPlaceholders,
+  testInventory, commandCatalogue, snippetsCode,
+} from '../../data/dev';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -17,7 +22,26 @@ export function getStaticPaths() {
 const locale = Astro.params.lang as Locale;
 const t = useDict(locale);
 const D = t.dev;
-const sections = (Object.keys(D.nav) as (keyof typeof D.nav)[]).map((id) => ({ id, label: D.nav[id] }));
+const X = t.devx;
+const sections = [
+  { id: 'overview', label: X.nav.overview },
+  { id: 'architecture', label: D.nav.architecture },
+  { id: 'flows', label: D.nav.flows },
+  { id: 'structure', label: D.nav.structure },
+  { id: 'domain', label: X.nav.domain },
+  { id: 'provider', label: X.nav.provider },
+  { id: 'decisions', label: D.nav.decisions },
+  { id: 'conventions', label: X.nav.conventions },
+  { id: 'stubsystem', label: X.nav.stubsystem },
+  { id: 'extending', label: D.nav.extending },
+  { id: 'testing', label: D.nav.testing },
+  { id: 'roadmap', label: D.nav.roadmap },
+  { id: 'quality', label: D.nav.quality },
+  { id: 'appendix', label: X.nav.appendix },
+];
+const mono = 'font-mono text-xs';
+const decisions = [...D.decisions.items, ...X.decisions];
+const createSteps = X.createSteps;
 const extKeys = ['generator', 'command', 'skeleton', 'variant'] as const;
 const metaChips = [
   { k: D.meta.package, v: site.package },
@@ -52,6 +76,50 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
   <SubNav items={sections} label={t.nav.onThisPage} />
 
   <div class="mx-auto max-w-6xl space-y-20 px-4 py-14 sm:px-6">
+    <!-- Overview -->
+    <section>
+      <SectionHeading id="overview" title={X.overview.title} text={X.overview.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        {[
+          { title: X.overview.scope.inTitle, items: X.overview.scope.inItems, icon: 'lucide:circle-check', tone: 'text-ok' },
+          { title: X.overview.scope.outTitle, items: X.overview.scope.outItems, icon: 'lucide:circle-x', tone: 'text-muted' },
+        ].map((col) => (
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="font-bold">{col.title}</h3>
+            <ul class="mt-3 space-y-2.5">
+              {col.items.map((it) => (
+                <li class="flex gap-2.5 text-sm"><Icon name={col.icon} class={`mt-0.5 size-4 shrink-0 ${col.tone}`} /><span class="leading-relaxed">{it}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <h3 class="mt-12 font-bold">{X.overview.stack.title}</h3>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-line bg-surface px-4">
+        <table class="w-full min-w-[32rem] text-sm">
+          <thead><tr class="border-b border-line"><th class={th}>{X.overview.stack.columns.component}</th><th class={th}>{X.overview.stack.columns.version}</th><th class={th}>{X.overview.stack.columns.role}</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            {stackRows.map((r) => (
+              <tr>
+                <td class="py-3 pe-4 align-top font-medium"><span dir="ltr">{r.component}</span></td>
+                <td class="py-3 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.version}</code></td>
+                <td class="rich py-3 align-top text-muted" set:html={rich(X.overview.stack.roles[r.key])} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-12 font-bold">{X.overview.glossary.title}</h3>
+      <dl class="mt-4 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {glossaryKeys.map((k) => (
+          <div class="bg-surface p-5">
+            <dt dir="ltr" class="text-start font-mono text-sm font-semibold text-brand">{glossaryTerms[k]}</dt>
+            <dd class="rich mt-2 text-sm leading-relaxed text-muted" set:html={rich(X.overview.glossary.defs[k])} />
+          </div>
+        ))}
+      </dl>
+    </section>
+
     <!-- Architecture -->
     <section>
       <SectionHeading id="architecture" title={D.architecture.title} text={D.architecture.text} />
@@ -86,7 +154,7 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
         <div x-show={`tab === '${k}'`} x-cloak={k !== 'create'} role="tabpanel" class="mt-6">
           <p dir="ltr" class="inline-block rounded-md bg-code px-3 py-1.5 font-mono text-xs text-slate-200">{flowCommands[k]}</p>
           <ol class="mt-5 space-y-0">
-            {D.flows.steps[k].map((s, i, arr) => (
+            {(k === 'create' ? createSteps : D.flows.steps[k]).map((s, i, arr) => (
               <li class="relative flex gap-4 pb-6 last:pb-0">
                 {i < arr.length - 1 && <span class="absolute start-[0.95rem] top-9 bottom-0 w-px bg-line"></span>}
                 <span dir="ltr" class="relative flex size-8 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-sm font-bold text-brand">{i + 1}</span>
@@ -123,16 +191,236 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
       </div>
     </section>
 
+    <!-- Domain model -->
+    <section>
+      <SectionHeading id="domain" title={X.domain.title} text={X.domain.text} />
+      <div class="mt-8 space-y-6">
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.domain.module.title}</h3>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{X.domain.module.text}</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[36rem] text-sm">
+              <thead><tr class="border-b border-line"><th class={th}>{X.domain.module.columns.method}</th><th class={th}>{X.domain.module.columns.what}</th><th class={th}>{X.domain.module.columns.ex}</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                {moduleMethods.map((r) => (
+                  <tr>
+                    <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.m}</code></td>
+                    <td class="py-2.5 pe-4 align-top text-muted">{X.domain.module.rows[r.k]}</td>
+                    <td class="py-2.5 align-top"><code dir="ltr" class={`${mono} break-all`}>{r.ex}</code></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.domain.manager.title}</h3>
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{X.domain.manager.text}</p>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full min-w-[32rem] text-sm">
+              <thead><tr class="border-b border-line"><th class={th}>{X.domain.manager.columns.method}</th><th class={th}>{X.domain.manager.columns.behaviour}</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                {managerMethods.map((r) => (
+                  <tr>
+                    <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.m}</code></td>
+                    <td class="py-2.5 align-top text-muted">{X.domain.manager.rows[r.k]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+          <div>
+            <h3 class="font-bold">{X.domain.scanTitle}</h3>
+            <div class="mt-3"><CodeBlock lang="text" code={scanCode} /></div>
+          </div>
+          <div>
+            <h3 class="font-bold">{X.domain.rulesTitle}</h3>
+            <ul class="mt-3 space-y-2.5">
+              {X.domain.rules.map((r) => (
+                <li class="flex gap-2.5 text-sm"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-brand" /><span class="rich leading-relaxed text-muted" set:html={rich(r)} /></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold">{X.domain.namesTitle}</h3>
+          <p class="rich mt-2 max-w-3xl text-sm leading-relaxed text-muted" set:html={rich(X.domain.namesText)} />
+          <div class="mt-4 overflow-x-auto rounded-xl border border-line bg-surface px-4">
+            <table class="w-full min-w-[34rem] text-sm">
+              <thead><tr class="border-b border-line"><th class={th}>{X.domain.namesColumns.validator}</th><th class={th}>{X.domain.namesColumns.rule}</th><th class={th}>{X.domain.namesColumns.used}</th></tr></thead>
+              <tbody class="divide-y divide-line">
+                {validators.map((r) => (
+                  <tr>
+                    <td class="py-2.5 pe-4 align-top">{X.domain.validators[r.k]}</td>
+                    <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} break-all`}>{r.rule}</code></td>
+                    <td class="py-2.5 align-top"><code dir="ltr" class={`${mono} break-all`}>{r.used}</code></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Provider and configuration -->
+    <section>
+      <SectionHeading id="provider" title={X.provider.title} text={X.provider.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface px-4">
+          <table class="w-full min-w-[28rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.provider.phaseColumns.phase}</th><th class={th}>{X.provider.phaseColumns.does}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {(['register', 'publishing', 'commands', 'modules'] as const).map((k) => (
+                <tr>
+                  <td class="py-3 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{k === 'register' ? 'register()' : `boot() · ${k}`}</code></td>
+                  <td class="rich py-3 align-top text-muted" set:html={rich(X.provider.phases[k])} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">config/modulith.php</h3>
+          <table class="mt-3 w-full min-w-[28rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.provider.configColumns.key}</th><th class={th}>{X.provider.configColumns.def}</th><th class={th}>{X.provider.configColumns.desc}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {providerConfigRows.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.key}</code></td>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.def}</code></td>
+                  <td class="py-2.5 align-top text-muted">{X.provider.configRows[r.key === 'sail.auto_wrap_sail' ? 'sail' : r.key]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="rich mt-6 max-w-3xl text-sm leading-relaxed text-muted" set:html={rich(X.provider.facade)} />
+      <h3 class="mt-10 font-bold">{X.provider.moduleTitle}</h3>
+      <p class="mt-2 text-sm text-muted">{X.provider.moduleText}</p>
+      <ul class="mt-4 grid gap-x-10 gap-y-3 md:grid-cols-2">
+        {X.provider.moduleItems.map((it) => (
+          <li class="flex gap-2.5 text-sm"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-brand" /><span class="rich leading-relaxed" set:html={rich(it)} /></li>
+        ))}
+      </ul>
+    </section>
+
     <!-- Decisions: ruled grid -->
     <section>
       <SectionHeading id="decisions" title={D.decisions.title} />
       <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-        {D.decisions.items.map((d) => (
+        {decisions.map((d) => (
           <div class="bg-surface p-6">
             <h3 class="font-bold">{d.title}</h3>
             <p class="rich mt-2 text-sm leading-relaxed text-muted" set:html={rich(d.text)} />
           </div>
         ))}
+      </div>
+    </section>
+
+    <!-- Command rules -->
+    <section>
+      <SectionHeading id="conventions" title={X.conventions.title} text={X.conventions.text} />
+      <ul class="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
+        {X.conventions.items.map((it) => (
+          <li class="flex gap-3"><Icon name="lucide:circle-check" class="mt-0.5 size-5 shrink-0 text-ok" /><span class="rich leading-relaxed" set:html={rich(it)} /></li>
+        ))}
+      </ul>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.conventions.traitTitle}</h3>
+          <dl class="mt-3 divide-y divide-line text-sm">
+            {traitMethods.map((m, i) => (
+              <div class="py-3">
+                <dt><code dir="ltr" class={`${mono} break-all`}>{m}</code></dt>
+                <dd class="rich mt-1 leading-relaxed text-muted" set:html={rich(X.conventions.traitRows[i])} />
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 dir="ltr" class="font-mono text-sm font-semibold text-brand">{X.conventions.defTitle}</h3>
+          <table class="mt-3 w-full min-w-[30rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.conventions.defColumns.field}</th><th class={th}>{X.conventions.defColumns.meaning}</th><th class={th}>{X.conventions.defColumns.ex}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {definitionFields.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={mono}>{r.f}</code></td>
+                  <td class="rich py-2.5 pe-4 align-top text-muted" set:html={rich(X.conventions.defRows[r.f])} />
+                  <td class="py-2.5 align-top"><code dir="ltr" class={`${mono} break-all`}>{r.ex}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mt-10 grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-start">
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 class="font-bold">{X.conventions.msgTitle}</h3>
+          <p class="mt-1 text-sm text-muted">{X.conventions.msgText}</p>
+          <table class="mt-3 w-full min-w-[30rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.conventions.msgColumns.situation}</th><th class={th}>{X.conventions.msgColumns.message}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {keyMessages.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top text-muted">{X.conventions.msgRows[r.k]}</td>
+                  <td class="py-2.5 align-top"><code dir="ltr" class={`${mono} break-words`}>{r.msg}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="rounded-xl border border-line bg-surface p-5">
+          <h3 class="font-bold">{X.conventions.exitTitle}</h3>
+          <dl class="mt-3 space-y-4 text-sm">
+            <div><dt><code dir="ltr" class="font-mono text-base font-bold text-ok">0</code></dt><dd class="mt-1 leading-relaxed text-muted">{X.conventions.exitZero}</dd></div>
+            <div><dt><code dir="ltr" class="font-mono text-base font-bold text-brand">1</code></dt><dd class="rich mt-1 leading-relaxed text-muted" set:html={rich(X.conventions.exitOne)} /></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stub system -->
+    <section>
+      <SectionHeading id="stubsystem" title={X.stubsystem.title} text={X.stubsystem.text} />
+      <div class="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 class="font-bold">{X.stubsystem.skeletonTitle}</h3>
+          <p class="mt-1 text-sm text-muted">{X.stubsystem.skeletonText}</p>
+          <table class="mt-3 w-full min-w-[28rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.stubsystem.columns.ph}</th><th class={th}>{X.stubsystem.columns.meaning}</th><th class={th}>{X.stubsystem.columns.ex}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {skeletonPlaceholders.map((r) => (
+                <tr>
+                  <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} whitespace-nowrap`}>{r.ph}</code></td>
+                  <td class="py-2.5 pe-4 align-top text-muted">{X.stubsystem.meaning[r.k]}</td>
+                  <td class="py-2.5 align-top"><code dir="ltr" class={`${mono} break-all`}>{r.ex}</code></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-bold">{X.stubsystem.generatorsTitle}</h3>
+            <p class="rich mt-2 text-sm leading-relaxed text-muted" set:html={rich(X.stubsystem.generatorsText)} />
+          </div>
+          <div>
+            <h3 class="font-bold">{X.stubsystem.orderTitle}</h3>
+            <ol class="mt-3 space-y-3">
+              {X.stubsystem.order.map((st, i) => (
+                <li class="flex gap-3">
+                  <span dir="ltr" class="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand">{i + 1}</span>
+                  <p class="rich pt-0.5 text-sm leading-relaxed" set:html={rich(st)} />
+                </li>
+              ))}
+            </ol>
+          </div>
+          <Callout text={X.stubsystem.quality} />
+        </div>
       </div>
     </section>
 
@@ -178,6 +466,34 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
         ))}
       </ul>
       <p class="rich mt-6 text-sm text-muted" set:html={rich(D.testing.ci)} />
+      <div class="mt-12 grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div class="overflow-x-auto rounded-xl border border-line bg-surface p-5">
+          <h3 class="font-bold">{X.testing.inventoryTitle}</h3>
+          <p class="mt-1 text-sm text-muted">{X.testing.inventoryText}</p>
+          <table class="mt-3 w-full min-w-[22rem] text-sm">
+            <thead><tr class="border-b border-line"><th class={th}>{X.testing.columns.file}</th><th class={`${th} text-end`}>{X.testing.columns.methods}</th></tr></thead>
+            <tbody class="divide-y divide-line">
+              {testInventory.map(([file, n]) => (
+                <tr><td class="py-2 pe-4"><code dir="ltr" class={`${mono} break-all`}>{file}</code></td><td dir="ltr" class="py-2 text-end font-mono text-xs">{n}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="font-bold">{X.testing.pitfallsTitle}</h3>
+          <div class="mt-3 divide-y divide-line rounded-xl border border-line bg-surface">
+            {X.testing.pitfalls.map((i) => (
+              <details class="group">
+                <summary class="flex items-center justify-between gap-4 px-4 py-3.5 text-sm font-medium">
+                  <span class="rich" set:html={rich(i.q)} />
+                  <Icon name="lucide:chevron-down" class="size-4 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                </summary>
+                <p class="rich px-4 pb-4 text-sm leading-relaxed text-muted" set:html={rich(i.a)} />
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Roadmap -->
@@ -217,6 +533,43 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
           <p class="mt-3 text-sm leading-relaxed text-muted">{D.quality.license.text}</p>
         </div>
       </div>
+      <div class="mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <h3 class="font-bold">{X.quality.codingTitle}</h3>
+          <ul class="mt-3 space-y-2.5">
+            {X.quality.coding.map((it) => (
+              <li class="flex gap-2.5 text-sm"><Icon name="lucide:check" class="mt-0.5 size-4 shrink-0 text-brand" /><span class="rich leading-relaxed text-muted" set:html={rich(it)} /></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold">{X.quality.versionTitle}</h3>
+          <p class="rich mt-3 text-sm leading-relaxed text-muted" set:html={rich(X.quality.versionText)} />
+        </div>
+      </div>
+    </section>
+
+    <!-- Appendix -->
+    <section>
+      <SectionHeading id="appendix" title={X.appendix.title} />
+      <h3 class="mt-8 font-bold">{X.appendix.catalogueTitle}</h3>
+      <p class="mt-1 text-sm text-muted">{X.appendix.catalogueText}</p>
+      <div class="mt-4 overflow-x-auto rounded-xl border border-line bg-surface px-4">
+        <table class="w-full min-w-[40rem] text-sm">
+          <thead><tr class="border-b border-line"><th class={th}>{X.appendix.columns.command}</th><th class={th}>{X.appendix.columns.impl}</th><th class={th}>{X.appendix.columns.registered}</th></tr></thead>
+          <tbody class="divide-y divide-line">
+            {commandCatalogue.map(([cmd, impl, how]) => (
+              <tr>
+                <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} break-words`}>{cmd}</code></td>
+                <td class="py-2.5 pe-4 align-top"><code dir="ltr" class={`${mono} break-words`}>{impl}</code></td>
+                <td class="py-2.5 align-top text-muted">{X.appendix.registered[how]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-10 font-bold">{X.appendix.snippetsTitle}</h3>
+      <div class="mt-4 max-w-3xl"><CodeBlock lang="php" code={snippetsCode} /></div>
     </section>
   </div>
 </BaseLayout>
