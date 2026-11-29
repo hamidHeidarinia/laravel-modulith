@@ -119,4 +119,71 @@ class ModuleMigrateCommandsTest extends TestCase
         $this->assertStringContainsString('No migration directory', Artisan::output());
         $this->assertFalse(Schema::hasTable('posts'));
     }
+
+    private function createSeedingModule(string $name): string
+    {
+        Artisan::call('module:make', ['name' => $name]);
+
+        $file = $this->modulePath("{$name}/database/seeders/{$name}DatabaseSeeder.php");
+        file_put_contents($file, str_replace(
+            "        //\n",
+            "        file_put_contents(base_path('seeded.marker'), static::class);\n",
+            file_get_contents($file)
+        ));
+        require_once $file;
+
+        return $this->workspace . '/seeded.marker';
+    }
+
+    public function test_seed_option_runs_the_seeder_of_the_module_not_the_application_seeder(): void
+    {
+        $marker = $this->createSeedingModule('SeedMigrate');
+
+        $exit = Artisan::call('module:migrate', ['module' => 'SeedMigrate', '--seed' => true]);
+
+        $this->assertSame(0, $exit, Artisan::output());
+        $this->assertFileExists($marker);
+        $this->assertSame('Modules\\SeedMigrate\\Database\\Seeders\\SeedMigrateDatabaseSeeder', file_get_contents($marker));
+    }
+
+    public function test_seed_option_of_refresh_runs_the_seeder_of_the_module(): void
+    {
+        $marker = $this->createSeedingModule('SeedRefresh');
+        Artisan::call('module:migrate', ['module' => 'SeedRefresh']);
+        $this->assertFileDoesNotExist($marker);
+
+        $exit = Artisan::call('module:migrate-refresh', ['module' => 'SeedRefresh', '--seed' => true]);
+
+        $this->assertSame(0, $exit, Artisan::output());
+        $this->assertFileExists($marker);
+    }
+
+    public function test_seeder_option_without_a_module_name_fails_before_migrating(): void
+    {
+        $exit = Artisan::call('module:migrate', ['--seed' => true, '--seeder' => 'PostSeeder']);
+        $output = Artisan::output();
+
+        $this->assertSame(1, $exit);
+        $this->assertStringContainsString('You must specify a module name when using --seeder.', $output);
+        $this->assertFalse(Schema::hasTable('posts'));
+    }
+
+    public function test_seed_option_is_ignored_for_a_dry_run(): void
+    {
+        $exit = Artisan::call('module:migrate', ['module' => 'Blog', '--seed' => true, '--pretend' => true]);
+        $output = Artisan::output();
+
+        $this->assertSame(0, $exit, $output);
+        $this->assertStringNotContainsString('Seeder class not found', $output);
+    }
+
+    public function test_seed_option_reports_a_missing_seeder_after_migrating(): void
+    {
+        $exit = Artisan::call('module:migrate', ['module' => 'Blog', '--seed' => true]);
+        $output = Artisan::output();
+
+        $this->assertSame(1, $exit);
+        $this->assertTrue(Schema::hasTable('posts'), 'the migration itself must still have run');
+        $this->assertStringContainsString('Seeder class not found', $output);
+    }
 }
