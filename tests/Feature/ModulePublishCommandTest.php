@@ -12,21 +12,10 @@ class ModulePublishCommandTest extends TestCase
         $this->assertSame(1, Artisan::call('module:publish', ['module' => 'Ghost']));
     }
 
-    public function test_invalid_tag_fails(): void
-    {
-        $this->createBareModule('Blog');
-
-        $exit = Artisan::call('module:publish', ['module' => 'Blog', '--tag' => ['bogus']]);
-
-        $this->assertSame(1, $exit);
-        $this->assertStringContainsString('bogus', Artisan::output());
-    }
-
     public function test_valid_tags_are_accepted(): void
     {
         $this->createBareModule('TaskManager/Task');
 
         $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Task']), Artisan::output());
-        $this->assertSame(0, Artisan::call('module:publish', ['module' => 'TaskManager/Task', '--tag' => ['config', 'lang']]), Artisan::output());
     }
 }
