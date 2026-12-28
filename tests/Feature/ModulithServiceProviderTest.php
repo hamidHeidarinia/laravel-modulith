@@ -39,7 +39,7 @@ class ModulithServiceProviderTest extends TestCase
             'module:migrate', 'module:migrate-rollback', 'module:migrate-reset', 'module:migrate-refresh',
             'module:migrate-status', 'module:seed', 'module:route-list', 'module:test', 'module:publish',
             'module:make-controller', 'module:make-model', 'module:make-migration', 'module:make-view',
-            'module:make-config', 'module:make-repository', 'module:make-service',
+            'module:make-config', 'module:make-repository',
         ];
 
         foreach ($expected as $command) {

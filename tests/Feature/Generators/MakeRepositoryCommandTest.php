@@ -127,25 +127,4 @@ class MakeRepositoryCommandTest extends TestCase
         $this->assertDirectoryDoesNotExist($this->modulePath('Order/app/Repositories'));
     }
 
-    public function test_service_with_repository_option_injects_the_interface(): void
-    {
-        $this->createBareModule('Order');
-
-        Artisan::call('module:make-service', ['module' => 'Order', 'name' => 'Order', '--repository' => true]);
-
-        $service = $this->assertValidPhp($this->modulePath('Order/app/Services/OrderService.php'));
-        $this->assertStringContainsString('namespace Modules\\Order\\Services;', $service);
-        $this->assertStringContainsString('use Modules\\Order\\Repositories\\Contracts\\OrderRepositoryInterface;', $service);
-        $this->assertStringContainsString('protected OrderRepositoryInterface $repository', $service);
-    }
-
-    public function test_plain_service_has_no_repository(): void
-    {
-        $this->createBareModule('Order');
-
-        Artisan::call('module:make-service', ['module' => 'Order', 'name' => 'OrderService']);
-
-        $service = $this->assertValidPhp($this->modulePath('Order/app/Services/OrderService.php'));
-        $this->assertStringNotContainsString('Repository', $service);
-    }
 }
