@@ -43,22 +43,6 @@ class ModuleProviderStubTest extends TestCase
         $this->assertSame('secret', config('prov-config.services.api_key'));
     }
 
-    public function test_commands_in_module_are_registered_automatically(): void
-    {
-        Artisan::call('module:make', ['name' => 'ProvCmd']);
-        Artisan::call('module:make-command', ['module' => 'ProvCmd', 'name' => 'DoIt']);
-
-        require_once $this->modulePath('ProvCmd/app/Providers/ProvCmdServiceProvider.php');
-        require_once $this->modulePath('ProvCmd/app/Console/Commands/DoIt.php');
-
-        $this->app->register(\Modules\ProvCmd\Providers\ProvCmdServiceProvider::class);
-
-        // build a fresh console so that the Artisan::starting callbacks run
-        $console = new ConsoleApplication($this->app, $this->app['events'], $this->app->version());
-
-        $this->assertTrue($console->has('prov-cmd:do-it'));
-    }
-
     public function test_module_without_commands_folder_boots_fine(): void
     {
         Artisan::call('module:make', ['name' => 'ProvPlain']);

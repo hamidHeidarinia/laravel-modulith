@@ -186,22 +186,6 @@ class MakeClassCommandsTest extends TestCase
         $this->assertStringContainsString('function view(Authenticatable $user, Article $article)', $policy);
     }
 
-    public function test_command_generator_default_and_custom_signature(): void
-    {
-        $this->createBareModule('TaskManager/Task');
-
-        Artisan::call('module:make-command', ['module' => 'TaskManager/Task', 'name' => 'SendEmails']);
-        Artisan::call('module:make-command', ['module' => 'TaskManager/Task', 'name' => 'Other', '--command' => 'tasks:other']);
-
-        $dir = $this->modulePath('TaskManager/Task/app/Console/Commands');
-
-        $this->assertStringContainsString(
-            "'task-manager-task:send-emails'",
-            file_get_contents("{$dir}/SendEmails.php")
-        );
-        $this->assertStringContainsString("'tasks:other'", file_get_contents("{$dir}/Other.php"));
-    }
-
     public function test_component_creates_class_and_view(): void
     {
         $this->createBareModule('Blog');

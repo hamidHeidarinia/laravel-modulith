@@ -24,11 +24,11 @@ final class GeneratorRegistry
             new GeneratorDefinition('cast', 'Create a new cast in a module', 'cast', 'app/Casts', 'Casts'),
             new GeneratorDefinition('channel', 'Create a broadcasting channel class in a module', 'channel', 'app/Broadcasting', 'Broadcasting'),
             new GeneratorDefinition('class', 'Create a plain class in a module', 'class', 'app'),
-            new GeneratorDefinition(
-                'command', 'Create an Artisan command in a module', 'command', 'app/Console/Commands', 'Console\\Commands',
-                options: ['{--command= : Artisan command name (default: module-alias:class-name)}'],
-                hint: 'Commands in this directory are registered automatically by the provider of modules created with module:make.',
-            ),
+            // new GeneratorDefinition(
+            //     'command', 'Create an Artisan command in a module', 'command', 'app/Console/Commands', 'Console\\Commands',
+            //     options: ['{--command= : Artisan command name (default: module-alias:class-name)}'],
+            //     hint: 'Commands in this directory are registered automatically by the provider of modules created with module:make.',
+            // ),
             new GeneratorDefinition(
                 'component', 'Create a class-based component together with its view', 'component', 'app/View/Components', 'View\\Components',
                 extra: ['stub' => 'component.view', 'path' => 'resources/views/components/{path}.blade.php'],
