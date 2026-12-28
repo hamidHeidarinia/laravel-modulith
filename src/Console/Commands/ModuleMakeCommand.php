@@ -64,7 +64,7 @@ class ModuleMakeCommand extends Command
 
         $this->newLine();
         $this->line('To view the list of modules:');
-        $this->line('  ./vendor/bin/sail artisan module:list  (or php artisan module:list)');
+        $this->line(' php artisan module:list');
 
         return $optionalStatus;
     }
