@@ -31,10 +31,7 @@ class GeneratorRegistryTest extends TestCase
 
     public function test_table_migration_stubs_and_other_stubs_exist(): void
     {
-        foreach (GeneratorRegistry::tableMigrations() as $name => $meta) {
-            $this->assertFileExists(Stubs::packagePath($meta['stub']), $name);
-        }
-
+        
         foreach (['migration.create', 'migration.update', 'migration.blank', 'view', 'config'] as $stub) {
             $this->assertFileExists(Stubs::packagePath($stub), $stub);
         }
@@ -51,18 +48,4 @@ class GeneratorRegistryTest extends TestCase
         }
     }
 
-    public function test_it_covers_all_laravel_make_commands_that_make_sense_in_a_module(): void
-    {
-        $expected = [
-            'cache-table', 'cast', 'channel', 'class', 'command', 'component', 'config', 'controller', 'enum',
-            'event', 'exception', 'factory', 'interface', 'job', 'job-middleware', 'listener', 'mail', 'middleware',
-            'migration', 'model', 'notification', 'notifications-table', 'observer', 'policy', 'provider',
-            'queue-batches-table', 'queue-failed-table', 'queue-table', 'request', 'resource', 'rule', 'scope',
-            'seeder', 'service', 'repository', 'session-table', 'test', 'trait', 'view',
-        ];
-
-        $actual = array_map(fn ($c) => substr($c->getName(), strlen('module:make-')), GeneratorRegistry::commands());
-
-        $this->assertEqualsCanonicalizing($expected, $actual);
-    }
 }

@@ -8,7 +8,6 @@ use Modulith\Console\Commands\Make\MakeConfigCommand;
 use Modulith\Console\Commands\Make\MakeMigrationCommand;
 use Modulith\Console\Commands\Make\MakeModelCommand;
 use Modulith\Console\Commands\Make\MakeRepositoryCommand;
-use Modulith\Console\Commands\Make\MakeTableMigrationCommand;
 use Modulith\Console\Commands\Make\MakeViewCommand;
 
 /**
@@ -105,23 +104,6 @@ final class GeneratorRegistry
     }
 
     /**
-     * Ready-made table migrations (equivalents of Laravel's make:*-table commands).
-     *
-     * @return array<string, array{description: string, stub: string, migration: string}>
-     */
-    public static function tableMigrations(): array
-    {
-        return [
-            'cache-table' => ['description' => 'Create the cache table migration', 'stub' => 'migration.cache', 'migration' => 'create_cache_table'],
-            'notifications-table' => ['description' => 'Create the notifications table migration', 'stub' => 'migration.notifications', 'migration' => 'create_notifications_table'],
-            'queue-table' => ['description' => 'Create the jobs table migration', 'stub' => 'migration.jobs', 'migration' => 'create_jobs_table'],
-            'queue-batches-table' => ['description' => 'Create the job_batches table migration', 'stub' => 'migration.job-batches', 'migration' => 'create_job_batches_table'],
-            'queue-failed-table' => ['description' => 'Create the failed_jobs table migration', 'stub' => 'migration.failed-jobs', 'migration' => 'create_failed_jobs_table'],
-            'session-table' => ['description' => 'Create the sessions table migration', 'stub' => 'migration.sessions', 'migration' => 'create_sessions_table'],
-        ];
-    }
-
-    /**
      * All generator commands (as instances, because their signature is built from data).
      *
      * @return Command[]
@@ -134,15 +116,6 @@ final class GeneratorRegistry
             $commands[] = $definition->name === 'model'
                 ? new MakeModelCommand($definition)
                 : new MakeClassCommand($definition);
-        }
-
-        foreach (self::tableMigrations() as $name => $meta) {
-            $commands[] = new MakeTableMigrationCommand(
-                'module:make-' . $name,
-                $meta['description'],
-                $meta['stub'],
-                $meta['migration'],
-            );
         }
 
         $commands[] = new MakeRepositoryCommand();
