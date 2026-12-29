@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 - `module:test` no longer lets the test process inherit the variables of `.env`. The parent artisan process has loaded `.env` into its environment; PHPUnit ignores the `<env>` entries of `phpunit.xml` for variables that already exist, and `artisan test` cannot clear variables it inherited. As a result POST, PUT and DELETE requests failed with 419 (CSRF checks only skip in the `testing` environment) and tests could run against the real database. The runner now starts `php artisan test <path>` with the variables loaded from `.env` removed from the child environment (real overrides with a different value are kept) and `vlucas/phpdotenv` is a declared requirement.
 
-## [0.1.0]
+## [1.0.0]
 
 ### Added
 - Module core: `Module`, `ModuleManager`, service provider, `Module` facade and `config/modulith.php`.

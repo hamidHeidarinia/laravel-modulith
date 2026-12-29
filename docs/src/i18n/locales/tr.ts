@@ -3,9 +3,9 @@ import type en from './en';
 const tr: typeof en = {
   meta: {
     home: {
-      title: 'Laravel için modüler monolit araç seti',
+      title: 'Laravel için modüler araç seti',
       description:
-        'Laravel uygulamalarını bağımsız modüller olarak geliştirin. Her modülü oluşturmak, migrate etmek, seed etmek, test etmek ve yönetmek için 53 Artisan komutu.',
+        'Laravel uygulamalarını bağımsız modüller olarak geliştirin. Her modülü oluşturmak, migrate etmek, seed etmek, test etmek ve yönetmek için 45 Artisan komutu.',
     },
     commands: {
       title: 'Komut başvurusu',
@@ -110,7 +110,7 @@ const tr: typeof en = {
       items: [
         { label: 'Laravel', value: '12.x ve 13.x', note: 'illuminate/support, console ve filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13’ün kendisi 8.3 veya üstünü gerektirir' },
-        { label: 'Testler', value: '176 metot', note: '21 dosyada, PHPUnit 11.5 ve 12 üzerinde' },
+        { label: 'Testler', value: '167 metot', note: '21 dosyada, PHPUnit 11.5 ve 12 üzerinde' },
         { label: 'Lisans', value: 'GPL-3.0-or-later', note: 'Komutların ürettiği kod projenize aittir' },
       ],
     },
@@ -258,7 +258,6 @@ const tr: typeof en = {
       'make-cast': 'Eloquent öznitelik cast sınıfı',
       'make-channel': 'Broadcasting kanal yetkilendirme sınıfı',
       'make-class': 'Düz PHP sınıfı',
-      'make-command': 'Otomatik kaydedilen Artisan komutu',
       'make-component': 'Görünümüyle birlikte Blade bileşen sınıfı',
       'make-controller': 'Düz, API, invokable veya resource varyantlı controller',
       'make-enum': 'String tabanlı enum',
@@ -281,19 +280,12 @@ const tr: typeof en = {
       'make-rule': 'Doğrulama kuralı',
       'make-scope': 'Global scope',
       'make-seeder': 'Veritabanı seeder',
-      'make-service': 'Servis sınıfı; isteğe bağlı repository bağlantılı',
       'make-test': 'Feature veya unit test',
       'make-trait': 'Trait',
       'make-repository': 'Repository ve arayüzü, otomatik bağlanır',
       'make-migration': 'Migration; oluşturma veya güncelleme addan algılanır',
       'make-view': 'Blade görünümü',
       'make-config': 'Modül aliası altında birleştirilen ek yapılandırma dosyası',
-      'make-cache-table': 'cache ve cache_locks tabloları için migration',
-      'make-queue-table': 'jobs tablosu için migration',
-      'make-queue-batches-table': 'job_batches tablosu için migration',
-      'make-queue-failed-table': 'failed_jobs tablosu için migration',
-      'make-notifications-table': 'notifications tablosu için migration',
-      'make-session-table': 'sessions tablosu için migration',
       migrate: 'Tek bir modülün ya da tüm etkin modüllerin migration’larını çalıştırır.',
       'migrate-rollback': 'Bir modülün son migration’larını geri alır.',
       'migrate-reset': 'Bir modülün tüm migration’larını geri alır.',
@@ -485,7 +477,7 @@ const tr: typeof en = {
           'Kod, stub ve test aynı commit’tedir.',
           'Başarı yolu ve en az iki hata yolu test edilmiştir.',
           'Yeni veya değişen stub’lar render edilir ve php -l kontrolünden geçer.',
-          'docs/COMMANDS.md, README.md ve CHANGELOG.md güncellenmiştir.',
+          'docs/commands, README.md ve CHANGELOG.md güncellenmiştir.',
           'composer test, CI matrisinde yeşildir.',
         ],
       },
@@ -564,15 +556,12 @@ const tr: typeof en = {
       warning: '--force, mevcut modülün dosyalarının üzerine yazar. Önce elle yaptığınız değişiklikleri commit edin.',
     },
     migrations: {
-      title: 'Migration’lar ve hazır tablolar',
+      title: 'Migration’lar',
       text: 'Migration türü adından anlaşılır. Değiştirmek için --create= veya --table= kullanın.',
       detectTitle: 'module:make-migration',
       columns: { name: 'Migration adı', table: 'Tablo', type: 'Tür' },
       types: { create: 'Tablo oluşturma', update: 'Tablo değiştirme', blank: 'Boş migration' } as Record<string, string>,
       note: '--create=articles tablo oluşturma migration’ı zorlar. --table=articles tablo değiştirme migration’ı zorlar. Aynı adlı migration reddedilir.',
-      tablesTitle: 'Hazır tablolar',
-      tablesText: 'Biçim: module:make-<name> {module}. Aynı modül için ikinci kez çalıştırmak hata verir, çünkü migration zaten vardır.',
-      tableColumns: { cmd: 'Komut', tables: 'Tablolar', file: 'Dosya adı' },
     },
     runtime: {
       title: 'Çalışma zamanı komutları ayrıntılı',
@@ -641,10 +630,6 @@ const tr: typeof en = {
         a: 'Test süreci, üst artisan sürecinin .env değişkenlerini devralmış. laravel-modulith’in güncel sürümünü kullanın: module:test bu değişkenleri alt süreç ortamından kaldırır ve testleri php artisan test üzerinden başlatır.',
       },
       {
-        q: 'make-command ile oluşturulan komut kaydedilmiyor',
-        a: 'Modül eski bir stub ile oluşturulmuş. Modül provider’ını güncel stub’dan güncelleyin ya da modülü --force ile yeniden oluşturun.',
-      },
-      {
         q: 'Repository’nin otomatik bağlanması çalışmıyor',
         a: 'Modül provider’ı eski. Provider’ı güncel stub’dan güncelleyin.',
       },
@@ -661,7 +646,6 @@ const tr: typeof en = {
         moduleNamespace: 'Modülün namespace’i',
         module: 'Kısa modül adı',
         alias: 'Modül alias’ı',
-        command: 'Komut imzası (make-command)',
         view: 'View adı (make-component, make-mail)',
         table: 'Tablo adı (make-migration)',
         name: 'View adı (make-view)',

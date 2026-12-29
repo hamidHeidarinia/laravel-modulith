@@ -3,9 +3,9 @@ import type en from './en';
 const fa: typeof en = {
   meta: {
     home: {
-      title: 'ابزار مونولیت ماژولار برای لاراول',
+      title: 'ابزار ماژولار برای لاراول',
       description:
-        'برنامه‌های لاراول را به‌صورت ماژول‌های مستقل بسازید. ۵۳ دستور Artisan برای ساخت، مایگریشن، سید، تست و مدیریت هر ماژول.',
+        'برنامه‌های لاراول را به‌صورت ماژول‌های مستقل بسازید. ۴۵ دستور Artisan برای ساخت، مایگریشن، سید، تست و مدیریت هر ماژول.',
     },
     commands: {
       title: 'راهنمای دستورات',
@@ -110,7 +110,7 @@ const fa: typeof en = {
       items: [
         { label: 'لاراول', value: '12.x و 13.x', note: 'illuminate/support، console و filesystem' },
         { label: 'PHP', value: '8.2 تا 8.4', note: 'خود لاراول ۱۳ به نسخهٔ ۸٫۳ یا بالاتر نیاز دارد' },
-        { label: 'تست‌ها', value: '۱۷۶ متد', note: 'در ۲۱ فایل، روی PHPUnit 11.5 و 12' },
+        { label: 'تست‌ها', value: '۱۶۷ متد', note: 'در ۲۱ فایل، روی PHPUnit 11.5 و 12' },
         { label: 'مجوز', value: 'GPL-3.0-or-later', note: 'کدی که دستورات تولید می‌کنند متعلق به پروژهٔ شماست' },
       ],
     },
@@ -258,7 +258,6 @@ const fa: typeof en = {
       'make-cast': 'Cast برای ویژگی‌های Eloquent',
       'make-channel': 'کلاس مجوزدهی کانال Broadcasting',
       'make-class': 'کلاس ساده PHP',
-      'make-command': 'دستور Artisan که خودکار ثبت می‌شود',
       'make-component': 'کلاس کامپوننت Blade همراه با ویو',
       'make-controller': 'کنترلر با حالت‌های ساده، API، invokable یا resource',
       'make-enum': 'Enum با مقدار رشته‌ای',
@@ -281,19 +280,12 @@ const fa: typeof en = {
       'make-rule': 'قانون اعتبارسنجی',
       'make-scope': 'Global Scope',
       'make-seeder': 'سیدر دیتابیس',
-      'make-service': 'کلاس سرویس، در صورت نیاز متصل به ریپازیتوری',
       'make-test': 'تست Feature یا Unit',
       'make-trait': 'Trait',
       'make-repository': 'ریپازیتوری و اینترفیس آن، با بایند خودکار',
       'make-migration': 'مایگریشن؛ ساخت یا ویرایش جدول از روی نام تشخیص داده می‌شود',
       'make-view': 'ویو Blade',
       'make-config': 'فایل کانفیگ اضافی که زیر alias ماژول ادغام می‌شود',
-      'make-cache-table': 'مایگریشن جدول‌های cache و cache_locks',
-      'make-queue-table': 'مایگریشن جدول jobs',
-      'make-queue-batches-table': 'مایگریشن جدول job_batches',
-      'make-queue-failed-table': 'مایگریشن جدول failed_jobs',
-      'make-notifications-table': 'مایگریشن جدول notifications',
-      'make-session-table': 'مایگریشن جدول sessions',
       migrate: 'مایگریشن‌های یک ماژول یا همهٔ ماژول‌های فعال را اجرا می‌کند.',
       'migrate-rollback': 'آخرین مایگریشن‌های یک ماژول را برمی‌گرداند.',
       'migrate-reset': 'همهٔ مایگریشن‌های یک ماژول را برمی‌گرداند.',
@@ -485,7 +477,7 @@ const fa: typeof en = {
           'کد، stub و تست در یک کامیت هستند.',
           'مسیر موفقیت و دست‌کم دو مسیر شکست تست شده‌اند.',
           'stubهای جدید یا تغییرکرده رندر می‌شوند و php -l را می‌گذرانند.',
-          'docs/COMMANDS.md، README.md و CHANGELOG.md به‌روز شده‌اند.',
+          'docs/commands، README.md و CHANGELOG.md به‌روز شده‌اند.',
           'composer test روی ماتریس CI سبز است.',
         ],
       },
@@ -564,15 +556,12 @@ const fa: typeof en = {
       warning: '--force فایل‌های ماژول موجود را بازنویسی می‌کند. ابتدا تغییرات دستی خود را commit کنید.',
     },
     migrations: {
-      title: 'مایگریشن‌ها و جدول‌های آماده',
+      title: 'مایگریشن‌ها',
       text: 'نوع مایگریشن از روی نام آن تشخیص داده می‌شود. با --create= یا --table= می‌توانید آن را تغییر دهید.',
       detectTitle: 'module:make-migration',
       columns: { name: 'نام مایگریشن', table: 'جدول', type: 'نوع' },
       types: { create: 'ساخت جدول', update: 'تغییر جدول', blank: 'مایگریشن خالی' } as Record<string, string>,
       note: '--create=articles مایگریشن ساخت جدول را اجبار می‌کند و --table=articles مایگریشن تغییر جدول را. مایگریشنی با همان نام پذیرفته نمی‌شود.',
-      tablesTitle: 'جدول‌های آماده',
-      tablesText: 'قالب: module:make-<name> {module}. اجرای دوبارهٔ یکی از آن‌ها برای یک ماژول شکست می‌خورد، چون مایگریشن از قبل وجود دارد.',
-      tableColumns: { cmd: 'دستور', tables: 'جدول‌ها', file: 'نام فایل' },
     },
     runtime: {
       title: 'دستورات اجرایی با جزئیات',
@@ -641,10 +630,6 @@ const fa: typeof en = {
         a: 'پردازش تست متغیرهای .env پردازش artisan والد را به ارث برده است. از نسخهٔ فعلی laravel-modulith استفاده کنید: module:test این متغیرها را از محیط فرزند حذف می‌کند و تست‌ها را از طریق php artisan test اجرا می‌کند.',
       },
       {
-        q: 'دستوری که با make-command ساخته شده ثبت نمی‌شود',
-        a: 'ماژول با stub قدیمی ساخته شده. provider ماژول را از stub فعلی به‌روز کنید یا ماژول را با --force دوباره بسازید.',
-      },
-      {
         q: 'bind خودکار ریپازیتوری کار نمی‌کند',
         a: 'provider ماژول قدیمی است. آن را از stub فعلی به‌روز کنید.',
       },
@@ -661,7 +646,6 @@ const fa: typeof en = {
         moduleNamespace: 'namespace ماژول',
         module: 'نام کوتاه ماژول',
         alias: 'alias ماژول',
-        command: 'signature دستور (make-command)',
         view: 'نام view (make-component و make-mail)',
         table: 'نام جدول (make-migration)',
         name: 'نام view (make-view)',

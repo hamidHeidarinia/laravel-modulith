@@ -3,9 +3,9 @@ import type en from './en';
 const az: typeof en = {
   meta: {
     home: {
-      title: 'Laravel üçün modul əsaslı monolit alət dəsti',
+      title: 'Laravel üçün modul əsaslı alət dəsti',
       description:
-        'Laravel tətbiqlərini müstəqil modullar kimi qurun. Hər modulu yaratmaq, miqrasiya etmək, doldurmaq, test etmək və idarə etmək üçün 53 Artisan əmri.',
+        'Laravel tətbiqlərini müstəqil modullar kimi qurun. Hər modulu yaratmaq, miqrasiya etmək, doldurmaq, test etmək və idarə etmək üçün 45 Artisan əmri.',
     },
     commands: {
       title: 'Əmrlər üzrə məlumat',
@@ -110,7 +110,7 @@ const az: typeof en = {
       items: [
         { label: 'Laravel', value: '12.x və 13.x', note: 'illuminate/support, console və filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13-ün özü 8.3 və ya daha yeni versiya tələb edir' },
-        { label: 'Testlər', value: '176 metod', note: '21 faylda, PHPUnit 11.5 və 12 üzərində' },
+        { label: 'Testlər', value: '167 metod', note: '21 faylda, PHPUnit 11.5 və 12 üzərində' },
         { label: 'Lisenziya', value: 'GPL-3.0-or-later', note: 'Əmrlərin yaratdığı kod sizin layihənizə məxsusdur' },
       ],
     },
@@ -258,7 +258,6 @@ const az: typeof en = {
       'make-cast': 'Eloquent atribut cast-ı',
       'make-channel': 'Broadcasting kanalının icazə sinfi',
       'make-class': 'Sadə PHP sinfi',
-      'make-command': 'Avtomatik qeydiyyatdan keçən Artisan əmri',
       'make-component': 'Görünüşü ilə birlikdə Blade komponent sinfi',
       'make-controller': 'Sadə, API, invokable və ya resource variantlı kontroller',
       'make-enum': 'String tipli enum',
@@ -281,19 +280,12 @@ const az: typeof en = {
       'make-rule': 'Validasiya qaydası',
       'make-scope': 'Global scope',
       'make-seeder': 'Verilənlər bazası seeder-i',
-      'make-service': 'Servis sinfi; istəyə görə repository ilə əlaqəli',
       'make-test': 'Feature və ya unit testi',
       'make-trait': 'Trait',
       'make-repository': 'Repository və interfeysi, avtomatik bağlanır',
       'make-migration': 'Miqrasiya; yaratma və ya dəyişmə addan müəyyən edilir',
       'make-view': 'Blade görünüşü',
       'make-config': 'Modul aliasının altında birləşdirilən əlavə konfiqurasiya faylı',
-      'make-cache-table': 'cache və cache_locks cədvəlləri üçün miqrasiya',
-      'make-queue-table': 'jobs cədvəli üçün miqrasiya',
-      'make-queue-batches-table': 'job_batches cədvəli üçün miqrasiya',
-      'make-queue-failed-table': 'failed_jobs cədvəli üçün miqrasiya',
-      'make-notifications-table': 'notifications cədvəli üçün miqrasiya',
-      'make-session-table': 'sessions cədvəli üçün miqrasiya',
       migrate: 'Bir modulun və ya bütün aktiv modulların miqrasiyalarını icra edir.',
       'migrate-rollback': 'Modulun son miqrasiyalarını geri qaytarır.',
       'migrate-reset': 'Modulun bütün miqrasiyalarını geri qaytarır.',
@@ -485,7 +477,7 @@ const az: typeof en = {
           'Kod, stub və test eyni commit-dədir.',
           'Uğur yolu və ən azı iki uğursuzluq yolu test olunub.',
           'Yeni və ya dəyişən stub-lar render olunur və php -l yoxlamasından keçir.',
-          'docs/COMMANDS.md, README.md və CHANGELOG.md yenilənib.',
+          'docs/commands, README.md və CHANGELOG.md yenilənib.',
           'composer test CI matrisində yaşıldır.',
         ],
       },
@@ -564,15 +556,12 @@ const az: typeof en = {
       warning: '--force mövcud modulun fayllarının üstündən yazır. Əvvəlcə əl ilə etdiyiniz dəyişiklikləri commit edin.',
     },
     migrations: {
-      title: 'Miqrasiyalar və hazır cədvəllər',
+      title: 'Miqrasiyalar',
       text: 'Miqrasiyanın növü adından təyin olunur. Dəyişmək üçün --create= və ya --table= istifadə edin.',
       detectTitle: 'module:make-migration',
       columns: { name: 'Miqrasiya adı', table: 'Cədvəl', type: 'Növ' },
       types: { create: 'Cədvəl yaratma', update: 'Cədvəl dəyişmə', blank: 'Boş miqrasiya' } as Record<string, string>,
       note: '--create=articles cədvəl yaratma miqrasiyasını məcbur edir. --table=articles cədvəl dəyişmə miqrasiyasını məcbur edir. Eyni adlı miqrasiya qəbul olunmur.',
-      tablesTitle: 'Hazır cədvəllər',
-      tablesText: 'Format: module:make-<name> {module}. Eyni modul üçün ikinci dəfə işlətmək xəta verir, çünki miqrasiya artıq mövcuddur.',
-      tableColumns: { cmd: 'Əmr', tables: 'Cədvəllər', file: 'Fayl adı' },
     },
     runtime: {
       title: 'İcra əmrləri ətraflı',
@@ -641,10 +630,6 @@ const az: typeof en = {
         a: 'Test prosesi üst artisan prosesinin .env dəyişənlərini miras alıb. laravel-modulith-in cari versiyasından istifadə edin: module:test bu dəyişənləri uşaq mühitdən silir və testləri php artisan test vasitəsilə başladır.',
       },
       {
-        q: 'make-command ilə yaradılan əmr qeydiyyatdan keçmir',
-        a: 'Modul köhnə stub ilə yaradılıb. Modul provider-ini cari stub-dan yeniləyin və ya modulu --force ilə yenidən yaradın.',
-      },
-      {
         q: 'Repository-nin avtomatik bağlanması işləmir',
         a: 'Modul provider-i köhnəlib. Provider-i cari stub-dan yeniləyin.',
       },
@@ -661,7 +646,6 @@ const az: typeof en = {
         moduleNamespace: 'Modulun namespace-i',
         module: 'Modulun qısa adı',
         alias: 'Modulun alias-ı',
-        command: 'Əmr imzası (make-command)',
         view: 'View adı (make-component, make-mail)',
         table: 'Cədvəl adı (make-migration)',
         name: 'View adı (make-view)',

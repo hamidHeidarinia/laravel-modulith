@@ -137,14 +137,14 @@ export const roadmap = [
       'feat(repository): add repository and service generators',
       'feat(provider): auto-bind repository interfaces',
       'feat(make): add --repository option to module:make',
-      'docs: add command reference, README and developer guide',
+      'docs: add command reference, README and developers',
       'ci: add github actions test matrix',
-      'chore: add changelog and prepare v0.1.0',
+      'chore: add changelog and prepare v1.0.0',
     ],
   },
 ] as const;
 
-/* ───────────── Added from DEVELOPER_GUIDE.docx ───────────── */
+/* ───────────── Added from Developer guide ───────────── */
 
 export const stackRows = [
   { key: 'php', component: 'PHP', version: '8.2+' },
@@ -268,30 +268,29 @@ export const skeletonPlaceholders = [
 
 export const testInventory = [
   ['Feature/EnableDisableCommandTest.php', 6],
-  ['Feature/Generators/MakeClassCommandsTest.php', 16],
-  ['Feature/Generators/MakeMigrationCommandsTest.php', 10],
+  ['Feature/Generators/MakeClassCommandsTest.php', 15],
   ['Feature/Generators/MakeModelCommandTest.php', 4],
-  ['Feature/Generators/MakeRepositoryCommandTest.php', 10],
+  ['Feature/Generators/MakeRepositoryCommandTest.php', 8],
   ['Feature/Generators/MakeViewAndConfigCommandsTest.php', 5],
   ['Feature/ModuleDeleteCommandTest.php', 15],
   ['Feature/ModuleListCommandTest.php', 3],
   ['Feature/ModuleMakeCommandTest.php', 24],
-  ['Feature/ModuleMigrateCommandsTest.php', 9],
-  ['Feature/ModuleProviderStubTest.php', 8],
-  ['Feature/ModulePublishCommandTest.php', 3],
+  ['Feature/ModuleMigrateCommandsTest.php', 14],
+  ['Feature/ModuleProviderStubTest.php', 7],
+  ['Feature/ModulePublishCommandTest.php', 2],
   ['Feature/ModuleRouteListCommandTest.php', 5],
   ['Feature/ModuleSeedCommandTest.php', 6],
   ['Feature/ModuleTestCommandTest.php', 6],
   ['Feature/ModulithServiceProviderTest.php', 6],
-  ['Feature/PhpunitRunnerTest.php', 3],
-  ['Unit/GeneratorRegistryTest.php', 4],
+  ['Feature/PhpunitRunnerTest.php', 5],
+  ['Unit/GeneratorRegistryTest.php', 3],
   ['Unit/ModuleManagerTest.php', 21],
   ['Unit/ModuleTest.php', 7],
   ['Unit/NameParserTest.php', 5],
 ] as const;
 
-if (testInventory.reduce((n, [, c]) => n + c, 0) !== 176) {
-  throw new Error('Test inventory must add up to 176 methods');
+if (testInventory.reduce((n, [, c]) => n + c, 0) !== 167) {
+  throw new Error('Test inventory must add up to 167 methods');
 }
 
 export const commandCatalogue = [

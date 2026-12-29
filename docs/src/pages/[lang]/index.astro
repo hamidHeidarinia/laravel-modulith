@@ -22,9 +22,9 @@ const btn =
   "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors";
 
 const stats = [
-  { n: "53", label: L.stats.commands },
-  { n: "39", label: L.stats.generators },
-  { n: "176", label: L.stats.tests },
+  { n: "45", label: L.stats.commands },
+  { n: "31", label: L.stats.generators },
+  { n: "167", label: L.stats.tests },
   { n: "8.2+", label: L.stats.php },
 ];
 const stepCode = [
@@ -80,23 +80,16 @@ const f = L.features.items;
   <!-- Hero -->
   <section class="relative overflow-hidden border-b border-line">
     <div class="bg-blueprint absolute inset-0 -z-10"></div>
-    <div
-      class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24"
-    >
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-24">
       <div>
-        <p
-          class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted"
-        >
-          <span class="size-1.5 rounded-full bg-ok"></span>{L.hero.badge}
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-muted">
+          <span class="size-1.5 rounded-full bg-ok"></span>
+          {L.hero.badge}
         </p>
-        <h1
-          class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] rtl:leading-[1.45]"
-        >
+        <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] rtl:leading-[1.45]">
           {L.hero.title}
         </h1>
-        <p
-          class="mt-5 max-w-xl text-lg leading-relaxed text-muted rtl:leading-9"
-        >
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted rtl:leading-9">
           {L.hero.subtitle}
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -113,7 +106,8 @@ const f = L.features.items;
             rel="noopener"
             class:list={[btn, "border border-line bg-surface hover:bg-sunken"]}
           >
-            <Icon name="simple-icons:github" class="size-4" />{L.hero.secondary}
+            <Icon name="simple-icons:github" class="size-4" />
+            {L.hero.secondary}
           </a>
         </div>
         <div class="mt-8 max-w-xl">
@@ -123,9 +117,9 @@ const f = L.features.items;
             class="flex items-center gap-2 rounded-xl border border-white/10 bg-code py-1.5 ps-4 pe-1.5 font-mono text-[0.8rem] text-slate-100 shadow-lg"
           >
             <span class="text-slate-500">$</span>
-            <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2"
-              >{site.composer}</code
-            >
+            <code class="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-2">
+              {site.composer}
+            </code>
             <CopyButton text={site.composer} />
           </div>
         </div>
@@ -136,23 +130,19 @@ const f = L.features.items;
 
   <!-- Stats -->
   <section class="border-b border-line bg-surface">
-    <dl
-      class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-line px-4 sm:px-6 md:grid-cols-4 rtl:divide-x-reverse"
-    >
-      {
-        stats.map((s) => (
-          <div class="flex flex-col px-4 py-6 first:ps-0 sm:px-6">
-            <dt class="order-2 mt-1 text-sm text-muted">{s.label}</dt>
-            <dd
-              class="text-3xl font-bold tracking-tight"
-              dir="ltr"
-              style="text-align:start"
-            >
-              {s.n}
-            </dd>
-          </div>
-        ))
-      }
+    <dl class="mx-auto grid max-w-6xl grid-cols-2 divide-x divide-line px-4 sm:px-6 md:grid-cols-4 rtl:divide-x-reverse">
+      {stats.map((s) => (
+        <div class="flex flex-col px-4 py-6 first:ps-0 sm:px-6">
+          <dt class="order-2 mt-1 text-sm text-muted">{s.label}</dt>
+          <dd
+            class="text-3xl font-bold tracking-tight"
+            dir="ltr"
+            style="text-align:start"
+          >
+            {s.n}
+          </dd>
+        </div>
+      ))}
     </dl>
   </section>
 
@@ -160,9 +150,7 @@ const f = L.features.items;
   <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
     <SectionHeading title={L.features.title} text={L.features.subtitle} />
     <div class="mt-10 grid gap-4 md:grid-cols-6">
-      <article
-        class="rounded-3xl bg-brand p-6 text-brand-ink sm:p-8 md:col-span-4"
-      >
+      <article class="rounded-3xl bg-brand p-6 text-brand-ink sm:p-8 md:col-span-4">
         <Icon name="lucide:package-plus" class="size-7" />
         <h3 class="mt-4 text-xl font-bold">{f.scaffold.title}</h3>
         <p
@@ -170,19 +158,15 @@ const f = L.features.items;
           set:html={rich(f.scaffold.text)}
         />
         <ul dir="ltr" class="mt-6 flex flex-wrap gap-2">
-          {
-            scaffoldChips.map((c) => (
-              <li class="rounded-md bg-black/15 px-2.5 py-1 font-mono text-xs">
-                {c}
-              </li>
-            ))
-          }
+          {scaffoldChips.map((c) => (
+            <li class="rounded-md bg-black/15 px-2.5 py-1 font-mono text-xs">
+              {c}
+            </li>
+          ))}
         </ul>
       </article>
 
-      <article
-        class="rounded-xl border border-line bg-surface p-6 md:col-span-2"
-      >
+      <article class="rounded-xl border border-line bg-surface p-6 md:col-span-2">
         <Icon name="lucide:folder-tree" class="size-6 text-brand" />
         <h3 class="mt-4 text-lg font-bold">{f.nested.title}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{f.nested.text}</p>
@@ -195,28 +179,22 @@ const f = L.features.items;
         </dl>
       </article>
 
-      <article
-        class="rounded-xl border border-line bg-surface p-6 md:col-span-2"
-      >
+      <article class="rounded-xl border border-line bg-surface p-6 md:col-span-2">
         <Icon name="lucide:blocks" class="size-6 text-brand" />
         <h3 class="mt-4 text-lg font-bold">{f.generators.title}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">
           {f.generators.text}
         </p>
         <ul dir="ltr" class="mt-5 flex flex-wrap gap-1.5">
-          {
-            generatorChips.map((c) => (
-              <li class="rounded-md border border-line px-2 py-0.5 font-mono text-[0.7rem] text-muted">
-                make-{c}
-              </li>
-            ))
-          }
+          {generatorChips.map((c) => (
+            <li class="rounded-md border border-line px-2 py-0.5 font-mono text-[0.7rem] text-muted">
+              make-{c}
+            </li>
+          ))}
         </ul>
       </article>
 
-      <article
-        class="rounded-xl border border-line bg-surface p-6 md:col-span-2"
-      >
+      <article class="rounded-xl border border-line bg-surface p-6 md:col-span-2">
         <Icon name="lucide:terminal" class="size-6 text-brand" />
         <h3 class="mt-4 text-lg font-bold">{f.runtime.title}</h3>
         <p class="mt-2 text-sm leading-relaxed text-muted">{f.runtime.text}</p>
@@ -224,8 +202,12 @@ const f = L.features.items;
           dir="ltr"
           class="mt-5 space-y-1 rounded-lg bg-code p-3 font-mono text-[0.7rem] text-slate-200"
         >
-          <div><span class="text-slate-500">$ </span>module:migrate Blog</div>
-          <div><span class="text-slate-500">$ </span>module:migrate</div>
+          <div>
+            <span class="text-slate-500">$ </span>module:migrate Blog
+          </div>
+          <div>
+            <span class="text-slate-500">$ </span>module:migrate
+          </div>
           <div class="text-slate-500">module:seed · test · route-list</div>
         </div>
       </article>
@@ -249,23 +231,24 @@ const f = L.features.items;
           <span class="flex items-center gap-2">
             <span
               x-text="on ? 'Enabled' : 'Disabled'"
-              :class="on ? 'text-ok' : 'text-muted'">Enabled</span
+              :class="on ? 'text-ok' : 'text-muted'"
             >
+              Enabled
+            </span>
             <span
               class="relative h-5 w-9 rounded-full transition-colors"
               :class="on ? 'bg-ok' : 'bg-line'"
             >
               <span
                 class="absolute top-0.5 size-4 rounded-full bg-white transition-all"
-                :class="on ? 'left-[1.1rem]' : 'left-0.5'"></span>
+                :class="on ? 'left-[1.1rem]' : 'left-0.5'"
+              ></span>
             </span>
           </span>
         </button>
       </article>
 
-      <article
-        class="grid gap-6 rounded-xl border border-line bg-surface p-6 md:col-span-6 md:grid-cols-2 md:items-center"
-      >
+      <article class="grid gap-6 rounded-xl border border-line bg-surface p-6 md:col-span-6 md:grid-cols-2 md:items-center">
         <div>
           <Icon name="lucide:file-code-2" class="size-6 text-brand" />
           <h3 class="mt-4 text-lg font-bold">{f.stubs.title}</h3>
@@ -284,16 +267,15 @@ const f = L.features.items;
 
   <!-- Video -->
   <section class="border-y border-line bg-sunken py-20">
-    <div
-      class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-5"
-    >
+    <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-5">
       <div class="lg:col-span-2">
         <SectionHeading title={L.video.title} text={L.video.subtitle} />
         <p class="mt-5 flex items-start gap-2 text-sm text-muted">
           <Icon
             name="lucide:shield-check"
             class="mt-0.5 size-4 shrink-0 text-ok"
-          />{L.video.note}
+          />
+          {L.video.note}
         </p>
       </div>
       <div class="lg:col-span-3">
@@ -310,54 +292,44 @@ const f = L.features.items;
   <section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
     <SectionHeading title={L.steps.title} text={L.steps.subtitle} />
     <ol class="mt-10 space-y-8">
-      {
-        L.steps.items.map((s, i) => (
-          <li class="grid gap-4 lg:grid-cols-2 lg:items-center lg:gap-10">
-            <div class="flex gap-4">
-              <span
-                class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand"
-                dir="ltr"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <h3 class="text-lg font-bold">{s.title}</h3>
-                <p class="mt-1 text-muted">{s.text}</p>
-              </div>
+      {L.steps.items.map((s, i) => (
+        <li class="grid gap-4 lg:grid-cols-2 lg:items-center lg:gap-10">
+          <div class="flex gap-4">
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand"
+              dir="ltr"
+            >
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="text-lg font-bold">{s.title}</h3>
+              <p class="mt-1 text-muted">{s.text}</p>
             </div>
-            <CodeBlock lang={stepCode[i].lang} code={stepCode[i].code} />
-          </li>
-        ))
-      }
+          </div>
+          <CodeBlock lang={stepCode[i].lang} code={stepCode[i].code} />
+        </li>
+      ))}
     </ol>
   </section>
 
   <!-- Compatibility -->
   <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
     <SectionHeading title={L.compat.title} text={L.compat.subtitle} />
-    <dl
-      class="mt-10 grid gap-x-8 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4"
-    >
-      {
-        L.compat.items.map((c) => (
-          <div>
-            <dt class="text-sm text-muted">{c.label}</dt>
-            <dd class="mt-1 text-xl font-bold">{c.value}</dd>
-            <dd class="mt-1 text-sm leading-relaxed text-muted">{c.note}</dd>
-          </div>
-        ))
-      }
+    <dl class="mt-10 grid gap-x-8 gap-y-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+      {L.compat.items.map((c) => (
+        <div>
+          <dt class="text-sm text-muted">{c.label}</dt>
+          <dd class="mt-1 text-xl font-bold">{c.value}</dd>
+          <dd class="mt-1 text-sm leading-relaxed text-muted">{c.note}</dd>
+        </div>
+      ))}
     </dl>
   </section>
 
   <!-- CTA -->
   <section class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div
-      class="relative overflow-hidden rounded-3xl bg-brand px-6 py-14 text-center text-brand-ink sm:px-12"
-    >
-      <h2
-        class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl rtl:leading-snug"
-      >
+    <div class="relative overflow-hidden rounded-3xl bg-brand px-6 py-14 text-center text-brand-ink sm:px-12">
+      <h2 class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-balance sm:text-4xl rtl:leading-snug">
         {L.cta.title}
       </h2>
       <p class="mx-auto mt-3 max-w-xl opacity-90">{L.cta.text}</p>
@@ -365,13 +337,15 @@ const f = L.features.items;
         <a
           href={href(locale, "commands")}
           class:list={[btn, "bg-white text-slate-900 hover:bg-slate-100"]}
-          >{L.cta.commands}</a
         >
+          {L.cta.commands}
+        </a>
         <a
           href={href(locale, "developers")}
           class:list={[btn, "border border-current hover:bg-white/10"]}
-          >{L.cta.developers}</a
         >
+          {L.cta.developers}
+        </a>
       </div>
     </div>
   </section>

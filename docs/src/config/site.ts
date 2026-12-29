@@ -2,7 +2,7 @@ import type { Locale } from '../i18n/config';
 
 export const site = {
   name: 'Laravel Modulith',
-  version: '0.1.0',
+  version: '1.0.0',
   package: 'hamidheidarinia/laravel-modulith',
   github: 'https://github.com/hamidheidarinia/laravel-modulith',
   packagist: 'https://packagist.org/packages/hamidheidarinia/laravel-modulith',

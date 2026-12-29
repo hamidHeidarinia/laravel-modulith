@@ -33,7 +33,6 @@ export const commands: Cmd[] = [
   gen('cast'),
   gen('channel'),
   gen('class'),
-  gen('command', ['--command=']),
   gen('component'),
   gen('controller', ['--api', '--invokable', '--resource']),
   gen('enum'),
@@ -56,19 +55,12 @@ export const commands: Cmd[] = [
   gen('rule'),
   gen('scope'),
   gen('seeder'),
-  gen('service', ['--repository']),
   gen('test', ['--unit']),
   gen('trait'),
   gen('repository', ['--model=']),
   mk('make-migration', 'generators', '{module} {name}', ['--create=', '--table=']),
   gen('view'),
   gen('config'),
-  table('cache-table'),
-  table('queue-table'),
-  table('queue-batches-table'),
-  table('queue-failed-table'),
-  table('notifications-table'),
-  table('session-table'),
 
   // Runtime (9)
   mk('migrate', 'runtime', '{module?}', ['--database=', '--force', '--pretend', '--seed', '--step']),
@@ -82,8 +74,8 @@ export const commands: Cmd[] = [
   mk('publish', 'runtime', '{module}', ['--tag=*', '--force']),
 ];
 
-if (commands.length !== 53) {
-  throw new Error(`Expected 53 commands, found ${commands.length}`);
+if (commands.length !== 45) {
+  throw new Error(`Expected 45 commands, found ${commands.length}`);
 }
 
 /** Example values for the module `TaskManager/Task` (section 1.2 of COMMANDS.md) */
@@ -100,7 +92,6 @@ export const recipes = {
   layered: {
     lang: 'bash',
     code: `php artisan module:make Order --repository
-php artisan module:make-service Order Order --repository
 php artisan module:make-request Order StoreOrder
 php artisan module:make-migration Order create_orders_table
 php artisan module:migrate Order
@@ -113,13 +104,6 @@ php artisan module:test Order`,
 php artisan module:make-repository Blog Post
 php artisan module:make-request Blog StorePost
 php artisan module:migrate Blog`,
-  },
-  queue: {
-    lang: 'bash',
-    code: `php artisan module:make-queue-table Notifications
-php artisan module:make-queue-failed-table Notifications
-php artisan module:make-job Notifications SendDigest
-php artisan module:migrate Notifications`,
   },
   env: {
     lang: 'bash',
@@ -144,12 +128,12 @@ export const stubsCode = `php artisan vendor:publish --tag=modulith-stubs
 # edit files in stubs/modulith/generators/
 # placeholders: {{ namespace }} {{ class }} {{ model }} {{ alias }}`;
 
-/* ───────────── Added from COMMANDS.md ───────────── */
+/* ───────────── Added from commands ───────────── */
 
 export const syntaxCode = `php artisan module:<command> [arguments] [--options]
 
 # with Laravel Sail
-./vendor/bin/sail artisan module:<command> ...`;
+php artisan module:<command> ...`;
 
 export const configRows = [
   { key: 'modules_path', def: "'Modules'  (env MODULES_PATH)" },
@@ -201,15 +185,6 @@ export const migrationDetect = [
   { name: '…', table: '—', type: 'blank' },
 ] as const;
 
-export const tableMigrations = [
-  { cmd: 'make-cache-table', tables: 'cache, cache_locks', file: 'create_cache_table' },
-  { cmd: 'make-queue-table', tables: 'jobs', file: 'create_jobs_table' },
-  { cmd: 'make-queue-batches-table', tables: 'job_batches', file: 'create_job_batches_table' },
-  { cmd: 'make-queue-failed-table', tables: 'failed_jobs', file: 'create_failed_jobs_table' },
-  { cmd: 'make-notifications-table', tables: 'notifications', file: 'create_notifications_table' },
-  { cmd: 'make-session-table', tables: 'sessions', file: 'create_sessions_table' },
-] as const;
-
 export const migrateOptions = [
   ['--database=', 'database'],
   ['--force', 'force'],
@@ -253,7 +228,6 @@ export const publishTags = [
 export const stubUsage = [
   ['controller.plain / .api / .invokable / .resource', 'make-controller'],
   ['policy / policy.model', 'make-policy'],
-  ['service / service.repository', 'make-service'],
   ['repository / repository.interface', 'make-repository'],
   ['test.feature / test.unit', 'make-test'],
   ['migration.create / .update / .blank', 'make-migration'],

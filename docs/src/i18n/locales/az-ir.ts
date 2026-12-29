@@ -5,9 +5,9 @@ import type en from './en';
 const azir: typeof en = {
   meta: {
     home: {
-      title: 'لاراول اۆچون ماژولار مونولیت آلت‌لری',
+      title: 'لاراول اۆچون ماژولار آلت‌لری',
       description:
-        'لاراول پروژه‌لرینی مۆستقیل ماژول‌لار کیمی قورون. هر ماژولو یاراتماق، مایگریشن ائتمک، سید ائتمک، تست ائتمک و ایداره ائتمک اۆچون ۵۳ آرتیزان فرمانی.',
+        'لاراول پروژه‌لرینی مۆستقیل ماژول‌لار کیمی قورون. هر ماژولو یاراتماق، مایگریشن ائتمک، سید ائتمک، تست ائتمک و ایداره ائتمک اۆچون ۴۵ آرتیزان فرمانی.',
     },
     commands: {
       title: 'فرمان‌لار راهنماسی',
@@ -112,7 +112,7 @@ const azir: typeof en = {
       items: [
         { label: 'لاراول', value: '12.x و 13.x', note: 'illuminate/support، console و filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'لاراول ۱۳-ون اؤزۆ ۸٫۳ و یا داها یئنی نسخه ایستییر' },
-        { label: 'تست‌لر', value: '۱۷۶ متود', note: '۲۱ فایلدا، PHPUnit 11.5 و 12 اۆزرینده' },
+        { label: 'تست‌لر', value: '۱۶۷ متود', note: '۲۱ فایلدا، PHPUnit 11.5 و 12 اۆزرینده' },
         { label: 'لیسانس', value: 'GPL-3.0-or-later', note: 'فرمان‌لارین یاراتدیغی کود سیزین پروژه‌یه عاییددیر' },
       ],
     },
@@ -260,7 +260,6 @@ const azir: typeof en = {
       'make-cast': 'Eloquent آتریبوت cast-ی',
       'make-channel': 'Broadcasting کانالینین ایجازه کلاسی',
       'make-class': 'ساده PHP کلاسی',
-      'make-command': 'اوتوماتیک قئیدات اولان آرتیزان فرمانی',
       'make-component': 'ویوسو ایله بیرلیکده Blade کومپونئنت کلاسی',
       'make-controller': 'ساده، API، invokable و یا resource واریانتلی کنترلر',
       'make-enum': 'String تیپلی enum',
@@ -283,19 +282,12 @@ const azir: typeof en = {
       'make-rule': 'اعتبارلاما قایداسی',
       'make-scope': 'Global scope',
       'make-seeder': 'دیتابیس سیدری',
-      'make-service': 'سرویس کلاسی؛ ایستگه گؤره ریپازیتوری ایله باغلی',
       'make-test': 'Feature و یا unit تستی',
       'make-trait': 'Trait',
       'make-repository': 'ریپازیتوری و اونون اینترفئیسی، اوتوماتیک باغلانیر',
       'make-migration': 'مایگریشن؛ یارادما و یا دَییشمه آددان تایین اولونور',
       'make-view': 'Blade ویوسو',
       'make-config': 'ماژول aliasی آلتیندا بیرلشدیریلن علاوه کانفیق فایلی',
-      'make-cache-table': 'cache و cache_locks جدول‌لری اۆچون مایگریشن',
-      'make-queue-table': 'jobs جدولو اۆچون مایگریشن',
-      'make-queue-batches-table': 'job_batches جدولو اۆچون مایگریشن',
-      'make-queue-failed-table': 'failed_jobs جدولو اۆچون مایگریشن',
-      'make-notifications-table': 'notifications جدولو اۆچون مایگریشن',
-      'make-session-table': 'sessions جدولو اۆچون مایگریشن',
       migrate: 'بیر ماژولون و یا بۆتۆن فعال ماژول‌لارین مایگریشن‌لارینی ایجرا ائدیر.',
       'migrate-rollback': 'ماژولون سون مایگریشن‌لارینی گئری قایتاریر.',
       'migrate-reset': 'ماژولون بۆتۆن مایگریشن‌لارینی گئری قایتاریر.',
@@ -487,7 +479,7 @@ const azir: typeof en = {
           'کود، stub و تست همین commit-ده‌دیر.',
           'اوغور یولو و ان آز ایکی اوغورسوزلوق یولو تست اولونوب.',
           'یئنی و یا دَییشن stub-لار رندر اولونور و php -l یوخلاماسیندان کئچیر.',
-          'docs/COMMANDS.md، README.md و CHANGELOG.md یئنی‌لنیب.',
+          'docs/commands، README.md و CHANGELOG.md یئنی‌لنیب.',
           'composer test CI ماتریسینده یاشیل‌دیر.',
         ],
       },
@@ -566,15 +558,12 @@ const azir: typeof en = {
       warning: '--force موجود ماژولون فایل‌لارینین اۆستۆندن یازیر. اوّل الله ائتدیگینیز دَییشیکلیکلری commit ائدین.',
     },
     migrations: {
-      title: 'مایگریشن‌لر و حاضیر جدول‌لر',
+      title: 'مایگریشن‌لر',
       text: 'مایگریشنین نؤوعو آدیندان تاپیلیر. دَییشمک اۆچون --create= و یا --table= ایشلدین.',
       detectTitle: 'module:make-migration',
       columns: { name: 'مایگریشن آدی', table: 'جدول', type: 'نؤوع' },
       types: { create: 'جدول یاراتما', update: 'جدول دَییشمه', blank: 'بوش مایگریشن' } as Record<string, string>,
       note: '--create=articles جدول یاراتما مایگریشنینی مجبور ائدیر. --table=articles جدول دَییشمه مایگریشنینی مجبور ائدیر. ائیني آدلی مایگریشن قبول اولونمور.',
-      tablesTitle: 'حاضیر جدول‌لر',
-      tablesText: 'فورمات: module:make-<name> {module}. ائیني ماژول اۆچون ایکینجی دفعه ایشه سالماق خطا وئریر، چۆنکی مایگریشن آرتیق وار.',
-      tableColumns: { cmd: 'فرمان', tables: 'جدول‌لر', file: 'فایل آدی' },
     },
     runtime: {
       title: 'ایجرا فرمان‌لاری ایضاحلی',
@@ -643,10 +632,6 @@ const azir: typeof en = {
         a: 'تست پروسسی اوست artisan پروسسینین .env دَییشن‌لرینی میراث آلیب. laravel-modulith-ین جاری نسخه‌سیندن ایستیفاده ائدین: module:test بو دَییشن‌لری اووشاق موحیطدن سیلیر و تست‌لری php artisan test واسطه‌سیله باشلادیر.',
       },
       {
-        q: 'make-command ایله یارادیلان فرمان قئیدیاتدان کئچمیر',
-        a: 'ماژول کؤهنه stub ایله یارادیلیب. ماژول provider-ینی جاری stub-دان یئنیله‌یین و یا ماژولو --force ایله یئنیدن یاراديين.',
-      },
-      {
         q: 'Repository-نین اوتوماتیک باغلانماسی ایشلمیر',
         a: 'ماژول provider-ی کؤهنه‌لیب. Provider-ی جاری stub-دان یئنیله‌یین.',
       },
@@ -663,7 +648,6 @@ const azir: typeof en = {
         moduleNamespace: 'ماژولون namespace-ی',
         module: 'ماژولون قیسا آدی',
         alias: 'ماژولون alias-ی',
-        command: 'فرمان ایمضاسی (make-command)',
         view: 'View آدی (make-component، make-mail)',
         table: 'جدول آدی (make-migration)',
         name: 'View آدی (make-view)',
