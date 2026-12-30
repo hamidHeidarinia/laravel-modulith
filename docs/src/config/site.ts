@@ -7,7 +7,7 @@ export const site = {
   github: 'https://github.com/hamidheidarinia/laravel-modulith',
   packagist: 'https://packagist.org/packages/hamidheidarinia/laravel-modulith',
   composer: 'composer require hamidheidarinia/laravel-modulith',
-  license: 'GPL-3.0-or-later',
+  license: 'MIT',
   /**
    * YouTube video shown on the landing page.
    * Replace `default` with your own video ID (the part after "v=" in the URL).

@@ -131,4 +131,4 @@ The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) an
 
 ## License
 
-Laravel Modulith is open-source software licensed under the **GNU General Public License v3.0 or later** (GPL-3.0-or-later). See the [LICENSE](LICENSE) file for the full text.
+Laravel Modulith is open-source software licensed under the **MIT**. See the [LICENSE](LICENSE) file for the full text.

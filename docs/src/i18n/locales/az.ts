@@ -43,7 +43,7 @@ const az: typeof en = {
     docs: 'Sənədləşmə',
     resources: 'Resurslar',
     packagist: 'Packagist',
-    license: 'GPL-3.0-or-later lisenziyası ilə yayımlanır.',
+    license: 'MIT lisenziyası ilə yayımlanır.',
     rights: 'laravel-modulith',
   },
   landing: {
@@ -111,7 +111,7 @@ const az: typeof en = {
         { label: 'Laravel', value: '12.x və 13.x', note: 'illuminate/support, console və filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13-ün özü 8.3 və ya daha yeni versiya tələb edir' },
         { label: 'Testlər', value: '167 metod', note: '21 faylda, PHPUnit 11.5 və 12 üzərində' },
-        { label: 'Lisenziya', value: 'GPL-3.0-or-later', note: 'Əmrlərin yaratdığı kod sizin layihənizə məxsusdur' },
+        { label: 'Lisenziya', value: 'MIT', note: 'Əmrlərin yaratdığı kod sizin layihənizə məxsusdur' },
       ],
     },
     cta: {
@@ -492,7 +492,7 @@ const az: typeof en = {
       },
       license: {
         title: 'Lisenziya',
-        text: 'GPL-3.0-or-later. Paketi öz kodu ilə birlikdə yayan tətbiqlər GPL şərtlərinə əməl etməlidir. Əmrlərin yaratdığı kod host layihəyə məxsusdur. Bu hüquqi məsləhət deyil.',
+        text: 'MIT Lisenziyası. Orijinal müəllif hüquqları bildirişi və icazə bildirişi proqram təminatının nüsxələrinə daxil edildiyi müddətcə, bu proqram təminatından istifadə etmək, onu kopyalamaq, dəyişdirmək, digər proqramlarla birləşdirmək, dərc etmək, yaymaq, sublisenziya vermək və nüsxələrini satmaq hüququnuz var. Əmrlər vasitəsilə yaradılan kod əsas layihəyə məxsusdur. Bu mətn hüquqi məsləhət hesab edilmir.',
       },
     },
   },
@@ -601,8 +601,8 @@ const az: typeof en = {
         database: 'Verilənlər bazası bağlantısının adı',
         force: 'Production-da təsdiq istəmədən işlət',
         pretend: 'Yalnız SQL ifadələrini göstər',
-        seed: 'Migrate və ya refresh-dən sonra seeder-i işlət',
-        seeder: 'Refresh-in istifadə etdiyi seeder sinfi',
+        seed: 'Migration və ya Refresh əməliyyatını yerinə yetirdikdən sonra, eyni seçilmiş modul üçün module:seed əmrini icra edin; yəni həmin modulun Seeder sinfini (<ShortName>DatabaseSeeder).',
+        seeder: '--seed parametri tərəfindən istifadə olunan Seeder sinfi (modulun Database\Seeders ad məkanında yerləşən qısa sinif adı və ya tam ixtisaslı sinif adı). Modul adı tələb olunur.',
         step: 'Hər miqrasiyanı ayrıca batch-də işlət (migrate)',
         stepN: 'Geri qaytarılacaq miqrasiyaların sayı',
         batch: 'Müəyyən batch-i geri qaytar',

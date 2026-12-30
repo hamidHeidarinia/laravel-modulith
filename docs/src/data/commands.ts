@@ -63,7 +63,7 @@ export const commands: Cmd[] = [
   gen('config'),
 
   // Runtime (9)
-  mk('migrate', 'runtime', '{module?}', ['--database=', '--force', '--pretend', '--seed', '--step']),
+  mk('migrate', 'runtime', '{module?}', ['--database=', '--force', '--pretend', '--seed', '--seeder=' ,'--step']),
   mk('migrate-rollback', 'runtime', '{module?}', ['--database=', '--force', '--pretend', '--step=', '--batch=']),
   mk('migrate-reset', 'runtime', '{module?}', ['--database=', '--force', '--pretend']),
   mk('migrate-refresh', 'runtime', '{module?}', ['--database=', '--force', '--seed', '--seeder=', '--step=']),
@@ -204,7 +204,8 @@ export const runtimeCode: Record<(typeof runtimeKeys)[number], string> = {
 php artisan module:migrate                         # all enabled modules
 php artisan module:migrate-rollback Blog --step=1  # latest migration
 php artisan module:migrate-reset Shop              # every migration of Shop
-php artisan module:migrate-refresh Blog --seed     # rollback + migrate + seed
+php artisan module:migrate-refresh Blog --seed     # rollback + migrate + BlogDatabaseSeeder
+php artisan module:migrate Blog --seed --seeder=PostSeeder
 php artisan module:migrate-status Blog --pending`,
   seed: `php artisan module:seed                        # default seeder of every enabled module
 php artisan module:seed Blog                   # BlogDatabaseSeeder

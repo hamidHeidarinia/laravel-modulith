@@ -43,7 +43,7 @@ const tr: typeof en = {
     docs: 'Dokümantasyon',
     resources: 'Kaynaklar',
     packagist: 'Packagist',
-    license: 'GPL-3.0-or-later lisansı ile yayımlanır.',
+    license: 'MIT lisansı ile yayımlanır.',
     rights: 'laravel-modulith',
   },
   landing: {
@@ -111,7 +111,7 @@ const tr: typeof en = {
         { label: 'Laravel', value: '12.x ve 13.x', note: 'illuminate/support, console ve filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13’ün kendisi 8.3 veya üstünü gerektirir' },
         { label: 'Testler', value: '167 metot', note: '21 dosyada, PHPUnit 11.5 ve 12 üzerinde' },
-        { label: 'Lisans', value: 'GPL-3.0-or-later', note: 'Komutların ürettiği kod projenize aittir' },
+        { label: 'Lisans', value: 'GMIT', note: 'Komutların ürettiği kod projenize aittir' },
       ],
     },
     cta: {
@@ -492,7 +492,7 @@ const tr: typeof en = {
       },
       license: {
         title: 'Lisans',
-        text: 'GPL-3.0-or-later. Paketi kendi koduyla birlikte dağıtan uygulamalar GPL şartlarına uymalıdır. Komutların ürettiği kod ana projeye aittir. Bu bir hukuki tavsiye değildir.',
+        text: 'MIT Lisansı. Orijinal telif hakkı bildirimi ve izin bildirimi yazılımın kopyalarına dahil edildiği sürece, bu yazılımı kullanmakta, kopyalamakta, değiştirmekte, başka yazılımlarla birleştirmekte, yayımlamakta, dağıtmakta, alt lisans vermekte ve kopyalarını satmakta özgürsünüz. Komutlar tarafından oluşturulan kod, ana projeye aittir. Bu metin hukuki danışmanlık niteliği taşımaz.',
       },
     },
   },
@@ -601,8 +601,8 @@ const tr: typeof en = {
         database: 'Veritabanı bağlantı adı',
         force: 'Production’da onay istemeden çalıştır',
         pretend: 'Yalnızca SQL ifadelerini göster',
-        seed: 'Migrate veya refresh sonrası seeder’ı çalıştır',
-        seeder: 'Refresh’in kullandığı seeder sınıfı',
+        seed: 'Migration veya Refresh işlemini gerçekleştirdikten sonra, aynı modül seçimi için module:seed komutunu çalıştırın; yani ilgili modülün Seeder sınıfını (<ShortName>DatabaseSeeder).',
+        seeder: '--seed seçeneği tarafından kullanılan Seeder sınıfı (modülün Database\Seeders ad alanı içindeki kısa sınıf adı veya tam nitelikli sınıf adı). Modül adı gereklidir.',
         step: 'Her migration’ı ayrı bir batch’te çalıştır (migrate)',
         stepN: 'Geri alınacak migration sayısı',
         batch: 'Belirli bir batch’i geri al',

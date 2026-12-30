@@ -2,7 +2,7 @@
     "name": "hamidheidarinia/laravel-modulith",
     "description": "Modular-monolith (modulith) toolkit for Laravel 12 and 13: module scaffolding, code generators and module-aware Artisan commands.",
     "type": "library",
-    "license": "GPL-3.0-or-later",
+    "license": "MIT",
     "version": "1.0.0",
     "keywords": [
         "laravel",

@@ -27,4 +27,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - PHP 8.2 or higher and Laravel 12 or 13.
 
 ### License
-- Released under GPL-3.0-or-later.
+- Released under MIT.
