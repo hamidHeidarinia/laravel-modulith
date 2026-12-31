@@ -4,7 +4,7 @@ export const site = {
   name: 'Laravel Modulith',
   version: '1.0.0',
   package: 'hamidheidarinia/laravel-modulith',
-  github: 'https://github.com/hamidheidarinia/laravel-modulith',
+  github: 'https://github.com/hamidHeidarinia/laravel-modulith',
   packagist: 'https://packagist.org/packages/hamidheidarinia/laravel-modulith',
   composer: 'composer require hamidheidarinia/laravel-modulith',
   license: 'MIT',
