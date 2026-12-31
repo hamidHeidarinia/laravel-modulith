@@ -39,7 +39,7 @@ const tr: typeof en = {
     group: { management: 'Yönetim', generators: 'Üreticiler', runtime: 'Çalıştırma' },
   },
   footer: {
-    tagline: 'Laravel 12 ve 13 için modüler monolit araç seti.',
+    tagline: 'Laravel 12 ve 13 için modüler ve modülit araç seti.',
     docs: 'Dokümantasyon',
     resources: 'Kaynaklar',
     packagist: 'Packagist',
@@ -51,7 +51,7 @@ const tr: typeof en = {
       badge: 'Laravel 12 ve 13 için 0.1.0 sürümü',
       title: 'Laravel uygulamanızı tek büyük klasör olarak değil, modüller olarak geliştirin',
       subtitle:
-        'Her özelliğin kendi controller, model, rota, görünüm, migration ve testleri olsun. 53 Artisan komutu bunları sizin için oluşturur ve çalıştırır.',
+        'Her özelliğin kendi controller, model, rota, görünüm, migration ve testleri olsun. 45 Artisan komutu bunları sizin için oluşturur ve çalıştırır.',
       primary: 'Komut başvurusunu oku',
       secondary: 'GitHub’da görüntüle',
       install: 'Composer ile kur',
@@ -70,7 +70,7 @@ const tr: typeof en = {
           text: 'TaskManager/Task gibi adlar ek ayar olmadan çalışır. Namespace, alias ve rota öneki otomatik türetilir.',
         },
         generators: {
-          title: '39 üretici',
+          title: '32 üretici',
           text: 'Controller, model, job, policy, repository ve daha fazlası doğru modülde, doğru namespace ile oluşturulur.',
         },
         runtime: {
@@ -110,7 +110,7 @@ const tr: typeof en = {
       items: [
         { label: 'Laravel', value: '12.x ve 13.x', note: 'illuminate/support, console ve filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13’ün kendisi 8.3 veya üstünü gerektirir' },
-        { label: 'Testler', value: '167 metot', note: '21 dosyada, PHPUnit 11.5 ve 12 üzerinde' },
+        { label: 'Testler', value: '167 metot', note: '19 dosyada, PHPUnit 11.5 ve 12 üzerinde' },
         { label: 'Lisans', value: 'GMIT', note: 'Komutların ürettiği kod projenize aittir' },
       ],
     },
@@ -124,7 +124,7 @@ const tr: typeof en = {
   commands: {
     hero: {
       title: 'Komut başvurusu',
-      subtitle: '53 php artisan module:* komutunun tamamı tek yerde. Arayın, filtreleyin, kopyalayın.',
+      subtitle: '45 php artisan module:* komutunun tamamı tek yerde. Arayın, filtreleyin, kopyalayın.',
     },
     nav: {
       explorer: 'Tüm komutlar',
@@ -407,7 +407,7 @@ const tr: typeof en = {
         },
         {
           title: 'Kurala dayalı bağlantı',
-          text: 'Modül provider’ı Repositories/Contracts ve Console/Commands klasörlerini tarar; elle kayıt gerekmez.',
+          text: 'Modül provider’ı Repositories/Contracts klasörlerini tarar; elle kayıt gerekmez.',
         },
       ],
     },
@@ -420,7 +420,7 @@ const tr: typeof en = {
           'stubs/generators/action.stub dosyasını {{ namespace }} ve {{ class }} gibi yer tutucularla oluşturun.',
           'GeneratorRegistry::definitions() içine bir GeneratorDefinition ekleyin.',
           'Adı GeneratorRegistryTest içindeki beklenen listeye ekleyin.',
-          'composer test çalıştırın ve komutu COMMANDS.md ile changelog’da belgeleyin.',
+          'composer test çalıştırın ve komutu docs/ ile changelog’da belgeleyin.',
         ],
         command: [
           'Komutu oluşturun ve isteğe bağlı module argümanı için InteractsWithModules::targetModules() kullanın.',
@@ -477,7 +477,7 @@ const tr: typeof en = {
           'Kod, stub ve test aynı commit’tedir.',
           'Başarı yolu ve en az iki hata yolu test edilmiştir.',
           'Yeni veya değişen stub’lar render edilir ve php -l kontrolünden geçer.',
-          'docs/commands, README.md ve CHANGELOG.md güncellenmiştir.',
+          'docs/, README.md ve CHANGELOG.md güncellenmiştir.',
           'composer test, CI matrisinde yeşildir.',
         ],
       },
@@ -591,8 +591,7 @@ const tr: typeof en = {
           '--stop-on-failure ilk başarısız modülden sonra durur. İç içe modüller için phpunit.xml’e ./Modules/*/*/tests eklenmelidir.',
         ],
         publish: [
-          '--tag olmadan üç etiket de yayımlanır. Birden fazlası için --tag=config --tag=lang kullanın.',
-          'Geçersiz etiket hatadır ve hiçbir şey yayımlanmaz.',
+          'Yalnızca yapılandırma dosyası yayımlanır; php artisan vendor:publish komutunda olduğu gibi.',
           '--force hedefteki mevcut dosyaların üzerine yazar.',
         ],
       } as Record<string, string[]>,
@@ -608,8 +607,6 @@ const tr: typeof en = {
         batch: 'Belirli bir batch’i geri al',
         pending: 'Yalnızca çalıştırılmamış migration’ları listele',
       } as Record<string, string>,
-      publishTitle: 'Yayımlama etiketleri',
-      tagColumns: { tag: 'Etiket', dest: 'Hedef' },
     },
     recipeEnv: 'Ortama göre',
     trouble: [
@@ -790,7 +787,7 @@ const tr: typeof en = {
       phases: {
         register: 'config/modulith.php dosyasını birleştirir, ModuleManager’ı yapılandırılmış yollarla singleton olarak bağlar ve modulith alias’ını verir.',
         publishing: 'Config’i (modulith-config etiketi) ve tüm stubs klasörünü stubs/modulith altına (modulith-stubs etiketi) yayımlar.',
-        commands: 'Konsolda 14 elle yazılmış komut sınıfını ve GeneratorRegistry::commands() ile dönen nesneleri kaydeder.',
+        commands: 'Konsolda 13 elle yazılmış komut sınıfını ve GeneratorRegistry::commands() ile dönen nesneleri kaydeder.',
         modules: 'Provider sınıfı bulunan her etkin modülün provider’ını kaydeder. Provider’ı olmayan modül sessizce atlanır.',
       } as Record<string, string>,
       configTitle: 'Yapılandırma',
@@ -807,8 +804,7 @@ const tr: typeof en = {
       moduleItems: [
         'config/config.php dosyasını alias altında, diğer config/*.php dosyalarını <alias>.<file> altında birleştirir.',
         'Rotaları (web.php, api.php), view’ları, çevirileri ve migration’ları yükler.',
-        '<alias>-config, <alias>-views ve <alias>-lang etiketlerini yayımlar.',
-        'app/Console/Commands içindeki Artisan komutlarını kaydeder (yalnızca konsolda).',
+        'Yalnızca yapılandırma dosyası yayımlanır.',
         'app/Repositories/Contracts altındaki her *RepositoryInterface’i, özyinelemeli olarak, iki sınıf da varsa ilgili *Repository’ye bağlar.',
       ],
     },
@@ -859,7 +855,6 @@ const tr: typeof en = {
         noroutes: 'Rota veya test yok',
         seeder: 'Seeder atlandı',
         dupmig: 'Yinelenen migration',
-        tag: 'Geçersiz yayımlama etiketi',
       } as Record<string, string>,
       exitTitle: 'Çıkış kodu politikası',
       exitZero: 'Komut işini yaptı ya da yapılacak iş yoktu ve bir uyarı yazdırıldı.',
@@ -880,7 +875,7 @@ const tr: typeof en = {
         moduleRouteName: 'Rota adı öneki',
       } as Record<string, string>,
       generatorsTitle: 'Üretici stub’ları',
-      generatorsText: 'stubs/generators 50 dosya içerir: 33 sınıf stub’ı (varyantlar dahil), 3 view stub’ı, config, 9 migration stub’ı (create, update, blank ve 6 hazır tablo) ve 4 repository ile servis stub’ı. Yer tutucular boşluklu {{ name }} biçimindedir.',
+      generatorsText: 'stubs/generators 42 dosya içerir: 33 sınıf stub’ı (varyantlar dahil), 3 view stub’ı, config, 3 migration stub’ı (create, update, blank) ve 3 repository stub’ı. Yer tutucular boşluklu {{ name }} biçimindedir.',
       orderTitle: 'Çözümleme sırası',
       order: [
         'Stubs::get() önce ana projede stubs/modulith/generators/<name>.stub dosyasını arar.',
@@ -891,7 +886,7 @@ const tr: typeof en = {
     },
     testing: {
       inventoryTitle: 'Test envanteri',
-      inventoryText: '21 dosyada 176 test metodu. Veri odaklı testler, metot sayısından çok daha fazla durum çalıştırır.',
+      inventoryText: '19 dosyada 176 test metodu. Veri odaklı testler, metot sayısından çok daha fazla durum çalıştırır.',
       columns: { file: 'Dosya', methods: 'Metotlar' },
       pitfallsTitle: 'Test paketinin zaten çözdüğü tuzaklar',
       pitfalls: [
@@ -948,7 +943,7 @@ const tr: typeof en = {
     appendix: {
       title: 'Ek',
       catalogueTitle: 'Komut kataloğu',
-      catalogueText: '14 elle yazılmış komut + 29 sınıf üreticisi + repository, migration, view ve config + 6 tablo migration’ı = 53 komut.',
+      catalogueText: '13 elle yazılmış komut + 32 sınıf üreticisi + repository, migration, view ve config = 45 komut.',
       columns: { command: 'Komut', impl: 'Uygulama sınıfı', registered: 'Kayıt biçimi' },
       registered: { class: 'sınıf', instance: 'registry nesnesi' } as Record<string, string>,
       snippetsTitle: 'Sık gereken kod parçaları',

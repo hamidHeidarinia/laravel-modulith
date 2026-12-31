@@ -71,7 +71,7 @@ export const commands: Cmd[] = [
   mk('seed', 'runtime', '{module?}', ['--class=', '--database=', '--force']),
   mk('route-list', 'runtime', '{module?}'),
   mk('test', 'runtime', '{module?}', ['--filter=', '--stop-on-failure']),
-  mk('publish', 'runtime', '{module}', ['--tag=*', '--force']),
+  mk('publish', 'runtime', '{module}', ['--force']),
 ];
 
 if (commands.length !== 45) {
@@ -217,14 +217,9 @@ php artisan module:route-list Blog`,
 php artisan module:test --filter=PostTest
 php artisan module:test --stop-on-failure`,
   publish: `php artisan module:publish Blog
-php artisan module:publish Blog --tag=config --tag=lang --force`,
+php artisan module:publish Blog --force`,
 };
 
-export const publishTags = [
-  ['config', 'config/<alias>.php'],
-  ['views', 'resources/views/modules/<alias>'],
-  ['lang', 'lang/modules/<alias>'],
-] as const;
 
 export const stubUsage = [
   ['controller.plain / .api / .invokable / .resource', 'make-controller'],
@@ -232,7 +227,6 @@ export const stubUsage = [
   ['repository / repository.interface', 'make-repository'],
   ['test.feature / test.unit', 'make-test'],
   ['migration.create / .update / .blank', 'make-migration'],
-  ['migration.cache, .jobs, .sessions, …', 'make-*-table'],
   ['component + component.view, mail + mail.view', 'make-component, make-mail'],
 ] as const;
 
@@ -243,7 +237,6 @@ export const placeholderRows = [
   { key: 'moduleNamespace', ph: '{{ moduleNamespace }}', ex: 'Modules\\Blog' },
   { key: 'module', ph: '{{ module }}', ex: 'Blog' },
   { key: 'alias', ph: '{{ alias }}', ex: 'blog · task-manager-task' },
-  { key: 'command', ph: '{{ command }}', ex: 'blog:cleanup' },
   { key: 'view', ph: '{{ view }}', ex: 'blog::mail.welcome-mail' },
   { key: 'table', ph: '{{ table }}', ex: 'posts' },
   { key: 'name', ph: '{{ name }}', ex: 'posts.index' },

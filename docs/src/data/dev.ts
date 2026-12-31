@@ -29,10 +29,10 @@ export const tree = `laravel-modulith/
 │       └── Commands/{Make, Migrate}/ …
 ├── stubs/
 │   ├── module/
-│   └── generators/*.stub (50)
+│   └── generators/*.stub (42)
 └── tests/
     ├── Unit/ (4)
-    └── Feature/ (17)`;
+    └── Feature/ (13)`;
 
 export const dirRows = [
   { path: 'src/Modules', key: 'modules', freq: 'rare' },
@@ -116,7 +116,7 @@ export const roadmap = [
       'feat(support): add Stubs and NameParser helpers',
       'feat(generators): add data-driven module:make-* commands',
       'feat(generators): add module:make-model with relation flags',
-      'feat(generators): add migration generators and ready-made tables',
+      'feat(generators): add migration generators',
       'feat(generators): add module:make-view and module:make-config',
     ],
   },
@@ -137,7 +137,7 @@ export const roadmap = [
       'feat(repository): add repository and service generators',
       'feat(provider): auto-bind repository interfaces',
       'feat(make): add --repository option to module:make',
-      'docs: add command reference, README and developers',
+      'docs: add commands reference, README and developers',
       'ci: add github actions test matrix',
       'chore: add changelog and prepare v1.0.0',
     ],
@@ -254,7 +254,6 @@ export const keyMessages = [
   { k: 'noroutes', msg: 'No routes were found ... / No tests directory was found ...' },
   { k: 'seeder', msg: 'Module <name>: seeder not found (<class>), skipped.' },
   { k: 'dupmig', msg: 'A migration named <name> already exists.' },
-  { k: 'tag', msg: 'Invalid tag: <tag> (allowed: config, views, lang)' },
 ] as const;
 
 export const skeletonPlaceholders = [
@@ -297,11 +296,10 @@ export const commandCatalogue = [
   ['module:make · list · enable · disable · delete', 'ModuleMake/List/Enable/Disable/DeleteCommand', 'class'],
   ['module:migrate · migrate-rollback · migrate-reset · migrate-refresh · migrate-status', 'Migrate\\ModuleMigrate*Command', 'class'],
   ['module:seed · route-list · test · publish', 'ModuleSeed/RouteList/Test/PublishCommand', 'class'],
-  ['module:make-<type>  (29 class generators, model included)', 'Make\\MakeClassCommand  (MakeModelCommand for model)', 'instance'],
+  ['module:make-<type>  (32 class generators, model included)', 'Make\\MakeClassCommand  (MakeModelCommand for model)', 'instance'],
   ['module:make-repository', 'Make\\MakeRepositoryCommand', 'instance'],
   ['module:make-migration', 'Make\\MakeMigrationCommand', 'instance'],
   ['module:make-view · make-config', 'Make\\MakeViewCommand · MakeConfigCommand', 'instance'],
-  ['module:make-*-table  (6 commands)', 'Make\\MakeTableMigrationCommand', 'instance'],
 ] as const;
 
 export const snippetsCode = `// Get the manager

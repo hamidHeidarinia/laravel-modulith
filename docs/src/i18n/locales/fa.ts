@@ -39,7 +39,7 @@ const fa: typeof en = {
     group: { management: 'مدیریت', generators: 'تولیدکننده‌ها', runtime: 'اجرایی' },
   },
   footer: {
-    tagline: 'ابزار مونولیت ماژولار برای لاراول ۱۲ و ۱۳.',
+    tagline: 'مجموعه ابزارهای ماژولار و ماژولیت برای لاراول ۱۲ و ۱۳.',
     docs: 'مستندات',
     resources: 'منابع',
     packagist: 'Packagist',
@@ -51,7 +51,7 @@ const fa: typeof en = {
       badge: 'نسخهٔ ۰٫۱٫۰ برای لاراول ۱۲ و ۱۳',
       title: 'برنامهٔ لاراول را ماژول‌ماژول بسازید، نه در یک پوشهٔ بزرگ',
       subtitle:
-        'هر قابلیت کنترلر، مدل، روت، ویو، مایگریشن و تست خودش را دارد. ۵۳ دستور Artisan آن‌ها را برایتان می‌سازند و اجرا می‌کنند.',
+        'هر قابلیت کنترلر، مدل، روت، ویو، مایگریشن و تست خودش را دارد. ۴۵ دستور Artisan آن‌ها را برایتان می‌سازند و اجرا می‌کنند.',
       primary: 'مشاهدهٔ راهنمای دستورات',
       secondary: 'مشاهده در گیت‌هاب',
       install: 'نصب با Composer',
@@ -70,7 +70,7 @@ const fa: typeof en = {
           text: 'نام‌هایی مثل TaskManager/Task بدون هیچ تنظیمی کار می‌کنند. namespace، alias و پیشوند روت خودکار ساخته می‌شوند.',
         },
         generators: {
-          title: '۳۹ تولیدکننده',
+          title: '۳۲ تولیدکننده',
           text: 'کنترلر، مدل، جاب، پالیسی، ریپازیتوری و بیشتر، در ماژول درست و با namespace درست ساخته می‌شوند.',
         },
         runtime: {
@@ -110,7 +110,7 @@ const fa: typeof en = {
       items: [
         { label: 'لاراول', value: '12.x و 13.x', note: 'illuminate/support، console و filesystem' },
         { label: 'PHP', value: '8.2 تا 8.4', note: 'خود لاراول ۱۳ به نسخهٔ ۸٫۳ یا بالاتر نیاز دارد' },
-        { label: 'تست‌ها', value: '۱۶۷ متد', note: 'در ۲۱ فایل، روی PHPUnit 11.5 و 12' },
+        { label: 'تست‌ها', value: '۱۶۷ متد', note: 'در ۱۹ فایل، روی PHPUnit 11.5 و 12' },
         { label: 'مجوز', value: 'MIT', note: 'کدی که دستورات تولید می‌کنند متعلق به پروژهٔ شماست' },
       ],
     },
@@ -124,7 +124,7 @@ const fa: typeof en = {
   commands: {
     hero: {
       title: 'راهنمای دستورات',
-      subtitle: 'هر ۵۳ دستور php artisan module:* در یک صفحه. جست‌وجو، فیلتر و کپی کنید.',
+      subtitle: 'هر ۴۵ دستور php artisan module:* در یک صفحه. جست‌وجو، فیلتر و کپی کنید.',
     },
     nav: {
       explorer: 'همهٔ دستورات',
@@ -407,7 +407,7 @@ const fa: typeof en = {
         },
         {
           title: 'اتصال بر پایهٔ قرارداد',
-          text: 'پرووایدر ماژول پوشه‌های Repositories/Contracts و Console/Commands را اسکن می‌کند، پس چیزی نیاز به ثبت دستی ندارد.',
+          text: 'پرووایدر ماژول پوشه‌های Repositories/Contracts را اسکن می‌کند، پس چیزی نیاز به ثبت دستی ندارد.',
         },
       ],
     },
@@ -420,7 +420,7 @@ const fa: typeof en = {
           'فایل stubs/generators/action.stub را با جایگزین‌هایی مثل {{ namespace }} و {{ class }} بسازید.',
           'یک GeneratorDefinition به GeneratorRegistry::definitions() اضافه کنید.',
           'نام را به فهرست مورد انتظار در GeneratorRegistryTest اضافه کنید.',
-          'composer test را اجرا کنید و دستور را در COMMANDS.md و changelog مستند کنید.',
+          'composer test را اجرا کنید و دستور را در docs/ و changelog مستند کنید.',
         ],
         command: [
           'دستور را بسازید و برای آرگومان اختیاری module از InteractsWithModules::targetModules() استفاده کنید.',
@@ -477,7 +477,7 @@ const fa: typeof en = {
           'کد، stub و تست در یک کامیت هستند.',
           'مسیر موفقیت و دست‌کم دو مسیر شکست تست شده‌اند.',
           'stubهای جدید یا تغییرکرده رندر می‌شوند و php -l را می‌گذرانند.',
-          'docs/commands، README.md و CHANGELOG.md به‌روز شده‌اند.',
+          'docs/، README.md و CHANGELOG.md به‌روز شده‌اند.',
           'composer test روی ماتریس CI سبز است.',
         ],
       },
@@ -591,8 +591,7 @@ const fa: typeof en = {
           '--stop-on-failure بعد از اولین ماژول شکست‌خورده متوقف می‌شود. ماژول‌های تودرتو به ./Modules/*/*/tests در phpunit.xml نیاز دارند.',
         ],
         publish: [
-          'بدون --tag هر سه تگ منتشر می‌شوند. برای چند تگ از --tag=config --tag=lang استفاده کنید.',
-          'تگ نامعتبر خطا است و چیزی منتشر نمی‌شود.',
+          'فقط فایل پیکربندی منتشر می‌شود؛ مشابه دستور php artisan vendor:publish.',
           '--force فایل‌های موجود در مقصد را بازنویسی می‌کند.',
         ],
       } as Record<string, string[]>,
@@ -608,8 +607,6 @@ const fa: typeof en = {
         batch: 'برگرداندن یک batch مشخص',
         pending: 'فقط مایگریشن‌های اجرا‌نشده را فهرست می‌کند',
       } as Record<string, string>,
-      publishTitle: 'تگ‌های انتشار',
-      tagColumns: { tag: 'تگ', dest: 'مقصد' },
     },
     recipeEnv: 'برای هر محیط',
     trouble: [
@@ -790,7 +787,7 @@ const fa: typeof en = {
       phases: {
         register: 'config/modulith.php را ادغام می‌کند، ModuleManager را به‌صورت singleton با مسیرهای پیکربندی‌شده می‌بندد و با نام modulith برایش alias می‌گذارد.',
         publishing: 'config (تگ modulith-config) و کل پوشهٔ stubs را در stubs/modulith (تگ modulith-stubs) منتشر می‌کند.',
-        commands: 'در کنسول، ۱۴ کلاس دستور دست‌نویس و نمونه‌هایی را که GeneratorRegistry::commands() برمی‌گرداند ثبت می‌کند.',
+        commands: 'در کنسول، ۱۳ کلاس دستور دست‌نویس و نمونه‌هایی را که GeneratorRegistry::commands() برمی‌گرداند ثبت می‌کند.',
         modules: 'provider هر ماژول فعالی را که کلاس provider دارد ثبت می‌کند. ماژول بدون آن بی‌صدا رد می‌شود.',
       } as Record<string, string>,
       configTitle: 'تنظیمات',
@@ -807,8 +804,7 @@ const fa: typeof en = {
       moduleItems: [
         'config/config.php را زیر alias و هر config/*.php دیگر را زیر <alias>.<file> ادغام می‌کند.',
         'روت‌ها (web.php و api.php)، view، ترجمه‌ها و مایگریشن‌ها را بارگذاری می‌کند.',
-        'تگ‌های <alias>-config، <alias>-views و <alias>-lang را منتشر می‌کند.',
-        'دستورات Artisan داخل app/Console/Commands را ثبت می‌کند (فقط در کنسول).',
+        'فقط فایل پیکربندی منتشر می‌شود.',
         'هر *RepositoryInterface داخل app/Repositories/Contracts را، به‌صورت بازگشتی، به *Repository متناظر bind می‌کند، به شرط وجود هر دو کلاس.',
       ],
     },
@@ -859,7 +855,6 @@ const fa: typeof en = {
         noroutes: 'روت یا تستی نیست',
         seeder: 'سیدر رد شد',
         dupmig: 'مایگریشن تکراری',
-        tag: 'تگ انتشار نامعتبر',
       } as Record<string, string>,
       exitTitle: 'سیاست کد خروج',
       exitZero: 'دستور کارش را انجام داد، یا کاری نبود و یک هشدار چاپ شد.',
@@ -880,7 +875,7 @@ const fa: typeof en = {
         moduleRouteName: 'پیشوند نام روت',
       } as Record<string, string>,
       generatorsTitle: 'stubهای تولیدکننده',
-      generatorsText: 'stubs/generators شامل ۵۰ فایل است: ۳۳ stub کلاس (با حالت‌های مختلف)، ۳ stub view، config، ۹ stub مایگریشن (create، update، blank و ۶ جدول آماده) و ۴ stub ریپازیتوری و سرویس. جایگزین‌ها به شکل {{ name }} و با فاصله‌اند.',
+      generatorsText: 'stubs/generators شامل ۴۲ فایل است: ۳۳ stub کلاس (با حالت‌های مختلف)، ۳ stub view، config، ۳ stub مایگریشن (create، update، blank) و ۳ stub ریپازیتوری. جایگزین‌ها به شکل {{ name }} و با فاصله‌اند.',
       orderTitle: 'ترتیب تشخیص',
       order: [
         'Stubs::get() اول stubs/modulith/generators/<name>.stub را در پروژهٔ میزبان جستجو می‌کند.',
@@ -891,7 +886,7 @@ const fa: typeof en = {
     },
     testing: {
       inventoryTitle: 'فهرست تست‌ها',
-      inventoryText: '۱۷۶ متد تست در ۲۱ فایل. تست‌های داده‌محور موارد بسیار بیشتری از تعداد متدها اجرا می‌کنند.',
+      inventoryText: '۱۷۶ متد تست در ۱۹ فایل. تست‌های داده‌محور موارد بسیار بیشتری از تعداد متدها اجرا می‌کنند.',
       columns: { file: 'فایل', methods: 'متدها' },
       pitfallsTitle: 'تله‌هایی که مجموعهٔ تست از قبل حل کرده',
       pitfalls: [
@@ -948,7 +943,7 @@ const fa: typeof en = {
     appendix: {
       title: 'پیوست',
       catalogueTitle: 'فهرست دستورات',
-      catalogueText: '۱۴ دستور دست‌نویس + ۲۹ تولیدکنندهٔ کلاس + repository، migration، view و config + ۶ مایگریشن جدول = ۵۳ دستور.',
+      catalogueText: '۱۳ دستور دست‌نویس + ۳۲ تولیدکنندهٔ کلاس + repository، migration، view و config = ۴۵ دستور.',
       columns: { command: 'دستور', impl: 'کلاس پیاده‌سازی', registered: 'ثبت به‌صورت' },
       registered: { class: 'کلاس', instance: 'نمونه از registry' } as Record<string, string>,
       snippetsTitle: 'قطعه‌کدهای پرکاربرد',

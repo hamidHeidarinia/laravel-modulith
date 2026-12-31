@@ -39,7 +39,7 @@ const az: typeof en = {
     group: { management: 'İdarəetmə', generators: 'Generatorlar', runtime: 'İcra' },
   },
   footer: {
-    tagline: 'Laravel 12 və 13 üçün modul əsaslı monolit alət dəsti.',
+    tagline: 'Laravel 12 və 13 üçün modul və modulit alətləri dəsti.',
     docs: 'Sənədləşmə',
     resources: 'Resurslar',
     packagist: 'Packagist',
@@ -51,7 +51,7 @@ const az: typeof en = {
       badge: 'Laravel 12 və 13 üçün 0.1.0 versiyası',
       title: 'Laravel tətbiqini bir böyük qovluq kimi yox, modullar kimi qurun',
       subtitle:
-        'Hər funksiyanın öz kontrollerləri, modelləri, marşrutları, görünüşləri, miqrasiyaları və testləri olsun. 53 Artisan əmri onları sizin əvəzinizə yaradır və işə salır.',
+        'Hər funksiyanın öz kontrollerləri, modelləri, marşrutları, görünüşləri, miqrasiyaları və testləri olsun. 45 Artisan əmri onları sizin əvəzinizə yaradır və işə salır.',
       primary: 'Əmrlər bələdçisinə bax',
       secondary: 'GitHub-da bax',
       install: 'Composer ilə quraşdır',
@@ -70,7 +70,7 @@ const az: typeof en = {
           text: 'TaskManager/Task kimi adlar əlavə ayar olmadan işləyir. Namespace, alias və marşrut prefiksi avtomatik çıxarılır.',
         },
         generators: {
-          title: '39 generator',
+          title: '32 generator',
           text: 'Kontroller, model, job, policy, repository və s. düzgün modulda, düzgün namespace ilə yaradılır.',
         },
         runtime: {
@@ -110,7 +110,7 @@ const az: typeof en = {
       items: [
         { label: 'Laravel', value: '12.x və 13.x', note: 'illuminate/support, console və filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'Laravel 13-ün özü 8.3 və ya daha yeni versiya tələb edir' },
-        { label: 'Testlər', value: '167 metod', note: '21 faylda, PHPUnit 11.5 və 12 üzərində' },
+        { label: 'Testlər', value: '167 metod', note: '19 faylda, PHPUnit 11.5 və 12 üzərində' },
         { label: 'Lisenziya', value: 'MIT', note: 'Əmrlərin yaratdığı kod sizin layihənizə məxsusdur' },
       ],
     },
@@ -124,7 +124,7 @@ const az: typeof en = {
   commands: {
     hero: {
       title: 'Əmrlər üzrə məlumat',
-      subtitle: 'Bütün 53 php artisan module:* əmri bir yerdə. Axtarın, süzgəcdən keçirin, kopyalayın.',
+      subtitle: 'Bütün 45 php artisan module:* əmri bir yerdə. Axtarın, süzgəcdən keçirin, kopyalayın.',
     },
     nav: {
       explorer: 'Bütün əmrlər',
@@ -407,7 +407,7 @@ const az: typeof en = {
         },
         {
           title: 'Konvensiyaya əsaslanan bağlantı',
-          text: 'Modul provider-i Repositories/Contracts və Console/Commands qovluqlarını skan edir, ona görə əl ilə qeydiyyat tələb olunmur.',
+          text: 'Modul provider-i Repositories/Contracts qovluqlarını skan edir, ona görə əl ilə qeydiyyat tələb olunmur.',
         },
       ],
     },
@@ -420,7 +420,7 @@ const az: typeof en = {
           'stubs/generators/action.stub faylını {{ namespace }} və {{ class }} kimi yer tutucularla yaradın.',
           'GeneratorRegistry::definitions() metoduna bir GeneratorDefinition əlavə edin.',
           'Adı GeneratorRegistryTest-dəki gözlənilən siyahıya əlavə edin.',
-          'composer test işlədin və əmri COMMANDS.md və changelog-da sənədləşdirin.',
+          'composer test işlədin və əmri docs/ və changelog-da sənədləşdirin.',
         ],
         command: [
           'Əmri yaradın və ixtiyari module arqumenti üçün InteractsWithModules::targetModules() istifadə edin.',
@@ -477,7 +477,7 @@ const az: typeof en = {
           'Kod, stub və test eyni commit-dədir.',
           'Uğur yolu və ən azı iki uğursuzluq yolu test olunub.',
           'Yeni və ya dəyişən stub-lar render olunur və php -l yoxlamasından keçir.',
-          'docs/commands, README.md və CHANGELOG.md yenilənib.',
+          'docs/, README.md və CHANGELOG.md yenilənib.',
           'composer test CI matrisində yaşıldır.',
         ],
       },
@@ -591,8 +591,7 @@ const az: typeof en = {
           '--stop-on-failure ilk uğursuz moduldan sonra dayanır. İç-içə modullar üçün phpunit.xml-ə ./Modules/*/*/tests əlavə edilməlidir.',
         ],
         publish: [
-          '--tag olmadan üç teq də nəşr olunur. Bir neçəsi üçün --tag=config --tag=lang istifadə edin.',
-          'Yanlış teq xətadır və heç nə nəşr olunmur.',
+          'Yalnız konfiqurasiya faylı dərc olunur, php artisan vendor:publish əmrinə bənzər şəkildə.',
           '--force təyinat yerindəki mövcud faylların üstündən yazır.',
         ],
       } as Record<string, string[]>,
@@ -608,8 +607,6 @@ const az: typeof en = {
         batch: 'Müəyyən batch-i geri qaytar',
         pending: 'Yalnız işlədilməmiş miqrasiyaları siyahıla',
       } as Record<string, string>,
-      publishTitle: 'Nəşr teqləri',
-      tagColumns: { tag: 'Teq', dest: 'Təyinat' },
     },
     recipeEnv: 'Mühitə görə',
     trouble: [
@@ -790,7 +787,7 @@ const az: typeof en = {
       phases: {
         register: 'config/modulith.php faylını birləşdirir, ModuleManager-i konfiqurasiya olunmuş yollarla singleton kimi bağlayır və modulith alias-ı verir.',
         publishing: 'Config-i (modulith-config teqi) və bütün stubs qovluğunu stubs/modulith altında (modulith-stubs teqi) nəşr edir.',
-        commands: 'Konsolda 14 əl ilə yazılmış əmr sinfini və GeneratorRegistry::commands() ilə qayıdan nüsxələri qeydiyyatdan keçirir.',
+        commands: 'Konsolda 13 əl ilə yazılmış əmr sinfini və GeneratorRegistry::commands() ilə qayıdan nüsxələri qeydiyyatdan keçirir.',
         modules: 'Provider sinfi olan hər aktiv modulun provider-ini qeydiyyatdan keçirir. Provider-i olmayan modul səssizcə keçilir.',
       } as Record<string, string>,
       configTitle: 'Konfiqurasiya',
@@ -807,8 +804,7 @@ const az: typeof en = {
       moduleItems: [
         'config/config.php faylını alias altında, digər config/*.php fayllarını <alias>.<file> altında birləşdirir.',
         'Marşrutları (web.php, api.php), view-ları, tərcümələri və miqrasiyaları yükləyir.',
-        '<alias>-config, <alias>-views və <alias>-lang teqlərini nəşr edir.',
-        'app/Console/Commands daxilindəki Artisan əmrlərini qeydiyyatdan keçirir (yalnız konsolda).',
+        'Yalnız konfiqurasiya faylı dərc olunur.',
         'app/Repositories/Contracts altındakı hər *RepositoryInterface-i, rekursiv olaraq, hər iki sinif varsa uyğun *Repository-yə bağlayır.',
       ],
     },
@@ -859,7 +855,6 @@ const az: typeof en = {
         noroutes: 'Marşrut və ya test yoxdur',
         seeder: 'Seeder keçildi',
         dupmig: 'Təkrarlanan miqrasiya',
-        tag: 'Yanlış nəşr teqi',
       } as Record<string, string>,
       exitTitle: 'Çıxış kodu siyasəti',
       exitZero: 'Əmr işini gördü və ya görüləcək iş yox idi və xəbərdarlıq çap olundu.',
@@ -880,7 +875,7 @@ const az: typeof en = {
         moduleRouteName: 'Marşrut adı prefiksi',
       } as Record<string, string>,
       generatorsTitle: 'Generator stub-ları',
-      generatorsText: 'stubs/generators 50 fayl saxlayır: 33 sinif stub-ı (variantlar daxil), 3 view stub-ı, config, 9 miqrasiya stub-ı (create, update, blank və 6 hazır cədvəl) və 4 repository və servis stub-ı. Yer tutanlar boşluqlu {{ name }} formasındadır.',
+      generatorsText: 'stubs/generators 42 fayl saxlayır: 33 sinif stub-ı (variantlar daxil), 3 view stub-ı, config, 3 miqrasiya stub-ı (create, update, blank) və 3 repository stub-ı. Yer tutanlar boşluqlu {{ name }} formasındadır.',
       orderTitle: 'Həll sırası',
       order: [
         'Stubs::get() əvvəlcə host layihədə stubs/modulith/generators/<name>.stub faylını axtarır.',
@@ -891,7 +886,7 @@ const az: typeof en = {
     },
     testing: {
       inventoryTitle: 'Test inventarı',
-      inventoryText: '21 faylda 176 test metodu. Verilənlərlə idarə olunan testlər metodların sayından qat-qat çox hal işlədir.',
+      inventoryText: '19 faylda 176 test metodu. Verilənlərlə idarə olunan testlər metodların sayından qat-qat çox hal işlədir.',
       columns: { file: 'Fayl', methods: 'Metodlar' },
       pitfallsTitle: 'Test dəstinin artıq həll etdiyi tələlər',
       pitfalls: [
@@ -948,7 +943,7 @@ const az: typeof en = {
     appendix: {
       title: 'Əlavə',
       catalogueTitle: 'Əmr kataloqu',
-      catalogueText: '14 əl ilə yazılmış əmr + 29 sinif generatoru + repository, migration, view və config + 6 cədvəl miqrasiyası = 53 əmr.',
+      catalogueText: '13 əl ilə yazılmış əmr + 32 sinif generatoru + repository, migration, view və config = 45 əmr.',
       columns: { command: 'Əmr', impl: 'İcra sinfi', registered: 'Qeydiyyat forması' },
       registered: { class: 'sinif', instance: 'registry nüsxəsi' } as Record<string, string>,
       snippetsTitle: 'Tez-tez lazım olan kod parçaları',

@@ -31,9 +31,9 @@ Full namespace of this module: `Modules\{{ModuleNamespace}}`
 
 ## Usage with Sail
 ```bash
-./vendor/bin/sail artisan module:list
-./vendor/bin/sail artisan module:migrate {{ModuleName}}
-./vendor/bin/sail artisan module:test {{ModuleName}}
+php artisan module:list
+php artisan module:migrate {{ModuleName}}
+php artisan module:test {{ModuleName}}
 ```
 
 ## Route URL of this module

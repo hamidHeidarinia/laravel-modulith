@@ -292,19 +292,6 @@ const th = 'py-2 pe-4 text-start text-xs font-semibold text-muted';
                 </dl>
               </div>
             )}
-            {k === 'publish' && (
-              <div class="rounded-xl border border-line bg-surface p-5">
-                <h3 class="text-sm font-semibold">{X.runtime.publishTitle}</h3>
-                <table class="mt-2 w-full text-sm">
-                  <thead><tr class="border-b border-line"><th class={th}>{X.runtime.tagColumns.tag}</th><th class={th}>{X.runtime.tagColumns.dest}</th></tr></thead>
-                  <tbody class="divide-y divide-line">
-                    {publishTags.map(([tag, dest]) => (
-                      <tr><td class="py-2 pe-4"><code dir="ltr" class={mono}>{tag}</code></td><td class="py-2"><code dir="ltr" class={mono}>{dest}</code></td></tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
           </div>
         </div>
       ))}

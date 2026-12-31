@@ -41,7 +41,7 @@ const azir: typeof en = {
     group: { management: 'مدیریت', generators: 'گئنئراتورلار', runtime: 'ایجرا' },
   },
   footer: {
-    tagline: 'لاراول ۱۲ و ۱۳ اۆچون ماژولار مونولیت آلت‌لری.',
+    tagline: 'لاراول ۱۲ و ۱۳ اۆچون مودولار-مودولیت آلت‌لری.',
     docs: 'سند‌لر',
     resources: 'منبع‌لر',
     packagist: 'Packagist',
@@ -53,7 +53,7 @@ const azir: typeof en = {
       badge: 'لاراول ۱۲ و ۱۳ اۆچون ۰٫۱٫۰ نسخه‌سی',
       title: 'لاراول پروژه‌نی بیر بؤیۆک پوشه کیمی دئیل، ماژول‌لار کیمی قور',
       subtitle:
-        'هر قابلیتین اؤز کنترلر، مدل، روت، ویو، مایگریشن و تست‌لری اولسون. ۵۳ آرتیزان فرمانی اونلاری سنین اۆچون یارادیر و ایشه سالیر.',
+        'هر قابلیتین اؤز کنترلر، مدل، روت، ویو، مایگریشن و تست‌لری اولسون. ۴۵ آرتیزان فرمانی اونلاری سنین اۆچون یارادیر و ایشه سالیر.',
       primary: 'فرمان‌لار راهنماسینا باخ',
       secondary: 'گیت‌هابدا باخ',
       install: 'Composer ایله قور',
@@ -72,7 +72,7 @@ const azir: typeof en = {
           text: 'TaskManager/Task کیمی آدلار ائلاوه تنظیمسیز ایشلییر. Namespace، alias و روت پیشوندو اوتوماتیک چیخارتیلیر.',
         },
         generators: {
-          title: '۳۹ گئنئراتور',
+          title: '۳۲ گئنئراتور',
           text: 'کنترلر، مدل، جاب، پالیسی، ریپازیتوری و باشقالاری دوزگون ماژولدا، دوزگون namespace ایله یارادیلیر.',
         },
         runtime: {
@@ -112,7 +112,7 @@ const azir: typeof en = {
       items: [
         { label: 'لاراول', value: '12.x و 13.x', note: 'illuminate/support، console و filesystem' },
         { label: 'PHP', value: '8.2 – 8.4', note: 'لاراول ۱۳-ون اؤزۆ ۸٫۳ و یا داها یئنی نسخه ایستییر' },
-        { label: 'تست‌لر', value: '۱۶۷ متود', note: '۲۱ فایلدا، PHPUnit 11.5 و 12 اۆزرینده' },
+        { label: 'تست‌لر', value: '۱۶۷ متود', note: '۱۹ فایلدا، PHPUnit 11.5 و 12 اۆزرینده' },
         { label: 'لیسانس', value: 'MIT', note: 'فرمان‌لارین یاراتدیغی کود سیزین پروژه‌یه عاییددیر' },
       ],
     },
@@ -126,7 +126,7 @@ const azir: typeof en = {
   commands: {
     hero: {
       title: 'فرمان‌لار راهنماسی',
-      subtitle: 'بۆتۆن ۵۳ دانه php artisan module:* فرمانی بیر یئرده. آختارین، فیلتر ائدین، کوپی ائدین.',
+      subtitle: 'بۆتۆن ۴۵ دانه php artisan module:* فرمانی بیر یئرده. آختارین، فیلتر ائدین، کوپی ائدین.',
     },
     nav: {
       explorer: 'بۆتۆن فرمان‌لار',
@@ -409,7 +409,7 @@ const azir: typeof en = {
         },
         {
           title: 'قایداسیا دایانان باغلانتی',
-          text: 'ماژول provider-ی Repositories/Contracts و Console/Commands پوشه‌لرینی اسکن ائدیر، بونا گؤره ال ایله قئیدیات لازیم دئیل.',
+          text: 'ماژول provider-ی Repositories/Contracts پوشه‌لرینی اسکن ائدیر، بونا گؤره ال ایله قئیدیات لازیم دئیل.',
         },
       ],
     },
@@ -422,7 +422,7 @@ const azir: typeof en = {
           'stubs/generators/action.stub فایلینی {{ namespace }} و {{ class }} کیمی یئر توتوجولارلا یارادین.',
           'GeneratorRegistry::definitions() متودونا بیر GeneratorDefinition علاوه ائدین.',
           'آدی GeneratorRegistryTest-ده‌کی گؤزلنیلن سیاهییا علاوه ائدین.',
-          'composer test ایشه سالین و فرمانی COMMANDS.md و changelog-دا سندلشدیرین.',
+          'composer test ایشه سالین و فرمانی docs/ و changelog-دا سندلشدیرین.',
         ],
         command: [
           'فرمانی یارادین و ایختیاری module آرقومئنتی اۆچون InteractsWithModules::targetModules() ایستیفاده ائدین.',
@@ -479,7 +479,7 @@ const azir: typeof en = {
           'کود، stub و تست همین commit-ده‌دیر.',
           'اوغور یولو و ان آز ایکی اوغورسوزلوق یولو تست اولونوب.',
           'یئنی و یا دَییشن stub-لار رندر اولونور و php -l یوخلاماسیندان کئچیر.',
-          'docs/commands، README.md و CHANGELOG.md یئنی‌لنیب.',
+          'docs/ README.md و CHANGELOG.md یئنی‌لنیب.',
           'composer test CI ماتریسینده یاشیل‌دیر.',
         ],
       },
@@ -593,8 +593,7 @@ const azir: typeof en = {
           '--stop-on-failure ایلک اوغورسوز ماژولدان سونرا دایانیر. ایچ-ایچه ماژول‌لار اۆچون phpunit.xml-ه ./Modules/*/*/tests ائلاوه ائدیلمه‌لیدیر.',
         ],
         publish: [
-          '--tag اولمادان اۆچ تگ ده یایینلانیر. بیر نئچه‌سی اۆچون --tag=config --tag=lang ایشلدین.',
-          'یانلیش تگ خطادیر و هئچ نه یایینلانمیر.',
+          'فقط تنظیمات فایلین یاییملانیر؛ php artisan vendor:publish امرینده اولدوغو کیمی.',
           '--force هدف یئرینده‌کی موجود فایل‌لارین اۆستۆندن یازیر.',
         ],
       } as Record<string, string[]>,
@@ -610,8 +609,6 @@ const azir: typeof en = {
         batch: 'مئین بیر batch-ی گئری قایتار',
         pending: 'یالنیز ایشه سالینمامیش مایگریشن‌لری سیاهییا آل',
       } as Record<string, string>,
-      publishTitle: 'یایین تگ‌لری',
-      tagColumns: { tag: 'تگ', dest: 'هدف' },
     },
     recipeEnv: 'موحیطه گؤره',
     trouble: [
@@ -792,7 +789,7 @@ const azir: typeof en = {
       phases: {
         register: 'config/modulith.php فایلینی بیرلشدیریر، ModuleManager-ی تنظیم اولونموش یول‌لارلا singleton کیمی باغلاییر و modulith alias-ی وئریر.',
         publishing: 'Config-ی (modulith-config تگی) و بۆتۆن stubs پوشه‌سینی stubs/modulith آلتیندا (modulith-stubs تگی) یایینلاییر.',
-        commands: 'کونسولدا 14 الله یازیلمیش فرمان سینفینی و GeneratorRegistry::commands() ایله قایدان نومونه‌لری قئیدیاتا آلیر.',
+        commands: 'کونسولدا 13 الله یازیلمیش فرمان سینفینی و GeneratorRegistry::commands() ایله قایدان نومونه‌لری قئیدیاتا آلیر.',
         modules: 'Provider سینفی اولان هر فعال ماژولون provider-ینی قئیدیاتا آلیر. Provider-ی اولمایان ماژول سس‌سیزجه آتلانیر.',
       } as Record<string, string>,
       configTitle: 'تنظیم‌لر',
@@ -809,8 +806,7 @@ const azir: typeof en = {
       moduleItems: [
         'config/config.php فایلینی alias آلتیندا، قالان config/*.php فایل‌لارینی <alias>.<file> آلتیندا بیرلشدیریر.',
         'روت‌لاری (web.php، api.php)، view-لاری، ترجومه‌لری و مایگریشن‌لری یوکلییر.',
-        '<alias>-config، <alias>-views و <alias>-lang تگ‌لرینی یایینلاییر.',
-        'app/Console/Commands داخلینده‌کی Artisan فرمان‌لارینی قئیدیاتا آلیر (یالنیز کونسولدا).',
+        'فقط تنظیمات فایلین یایینلاییر.',
         'app/Repositories/Contracts آلتیندا‌کی هر *RepositoryInterface-ی، رکورسیو شکیلده، هر ایکی سینیف وارسا اویغون *Repository-یه باغلاییر.',
       ],
     },
@@ -861,7 +857,6 @@ const azir: typeof en = {
         noroutes: 'روت و یا تست یوخدور',
         seeder: 'سیدر آتلاندی',
         dupmig: 'تکرارلانان مایگریشن',
-        tag: 'یانلیش یایین تگی',
       } as Record<string, string>,
       exitTitle: 'چیخیش کودو سیاستی',
       exitZero: 'فرمان ایشینی گؤردو و یا گؤرولجک ایش یوخ ایدی و خبردارلیق چاپ اولوندو.',
@@ -882,7 +877,7 @@ const azir: typeof en = {
         moduleRouteName: 'روت آدی پیشوندو',
       } as Record<string, string>,
       generatorsTitle: 'گئنئراتور stub-لاری',
-      generatorsText: 'stubs/generators 50 فایل ساخلایار: 33 سینیف stub-ی (واریانت‌لار داخل)، 3 view stub-ی، config، 9 مایگریشن stub-ی (create، update، blank و 6 حاضیر جدول) و 4 repository و سرویس stub-ی. یئر توتانلار بوشلوقلو {{ name }} فورماسیندادیر.',
+      generatorsText: 'stubs/generators 42 فایل ساخلایار: 33 سینیف stub-ی (واریانت‌لار داخل)، 3 view stub-ی، config، 3 مایگریشن stub-ی (create، update، blank) و 3 repository stub-ی. یئر توتانلار بوشلوقلو {{ name }} فورماسیندادیر.',
       orderTitle: 'حل ترتیبی',
       order: [
         'Stubs::get() اوّل هاست پروژه‌ده stubs/modulith/generators/<name>.stub فایلینی آختاریر.',
@@ -893,7 +888,7 @@ const azir: typeof en = {
     },
     testing: {
       inventoryTitle: 'تست اینونتاری',
-      inventoryText: '21 فایلدا 176 تست مئتودو. دیتا ایله ایداره اولونان تست‌لر مئتودلارین سایىندان قات-قات چوخ حال ایشه سالیر.',
+      inventoryText: '19 فایلدا 176 تست مئتودو. دیتا ایله ایداره اولونان تست‌لر مئتودلارین سایىندان قات-قات چوخ حال ایشه سالیر.',
       columns: { file: 'فایل', methods: 'مئتودلار' },
       pitfallsTitle: 'تست دستینین آرتیق حل ائتدیگی تله‌لر',
       pitfalls: [
@@ -950,7 +945,7 @@ const azir: typeof en = {
     appendix: {
       title: 'ائلاوه',
       catalogueTitle: 'فرمان کاتالوقو',
-      catalogueText: '14 الله یازیلمیش فرمان + 29 سینیف گئنئراتورو + repository، migration، view و config + 6 جدول مایگریشنی = 53 فرمان.',
+      catalogueText: '13 الله یازیلمیش فرمان + 32 سینیف گئنئراتورو + repository، migration، view و config = 45 فرمان.',
       columns: { command: 'فرمان', impl: 'ایجرا سینفی', registered: 'قئیدیات فورماسی' },
       registered: { class: 'سینیف', instance: 'registry نومونه‌سی' } as Record<string, string>,
       snippetsTitle: 'تئز-تئز لازیم اولان کود پارچالاری',
