@@ -1,6 +1,19 @@
 # Laravel Modulith
 
-A **modular-modulith** toolkit for Laravel 12 and 13. Split your application into self-contained modules, generate code inside them with module-aware Artisan commands, and keep a single deployable application.
+<p align="center">
+  <a href="https://hamidheidarinia.github.io/laravel-modulith/en/" target="_blank">
+    <img src="https://hamidheidarinia.github.io/laravel-modulith/icon700*148.png" width="400" alt="Laravel Modulith Logo">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.2+">
+  <img src="https://img.shields.io/badge/Laravel-12.x%20%7C%2013.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 12 and 13">
+  <img src="https://img.shields.io/badge/Architecture-Modular%20Monolith-blue?style=for-the-badge" alt="Modular Monolith">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
+</p>
+
+A **modular-monolith toolkit** for Laravel 12 and 13. Split your application into self-contained modules, generate code inside them with module-aware Artisan commands, and keep a single deployable application.
 
 - **Module scaffolding** — `module:make` creates a complete module (provider, routes, views, config, migrations, factory, seeder, test).
 - **Nested modules** — `TaskManager/Task` is supported everywhere (namespace, alias, route prefix).
@@ -8,12 +21,22 @@ A **modular-modulith** toolkit for Laravel 12 and 13. Split your application int
 - **Repository pattern out of the box** — `--repository` creates a repository, its interface and the container binding.
 - **Customisable stubs** — override any generator template from your project.
 
+## Project Links
+
+| Resource | Link |
+|---|---|
+| Official Website & Documentation | [Laravel Modulith Website](https://hamidheidarinia.github.io/laravel-modulith/en/) |
+| Packagist Package | [hamidheidarinia/laravel-modulith](https://packagist.org/packages/hamidheidarinia/laravel-modulith) |
+| Package Source Code | [GitHub Repository](https://github.com/hamidHeidarinia/laravel-modulith) |
+| Example Project | [Laravel Modulith Example](https://github.com/hamidHeidarinia/laravel-modulith-example) |
+| YouTube Demo | [Watch on YouTube](YOUTUBE_VIDEO_URL) |
+
 ## Requirements
 
 | Component | Version |
 |---|---|
-| PHP | 8.2 or higher |
-| Laravel | 12.x or 13.x |
+| <img src="https://www.php.net/images/logos/new-php-logo.svg" width="20" alt="PHP"> PHP | 8.2 or higher |
+| <img src="https://laravel.com/img/logomark.min.svg" width="20" alt="Laravel"> Laravel | 12.x or 13.x |
 
 ## Installation
 
@@ -38,7 +61,6 @@ php artisan module:make Order --repository
 php artisan module:make-model Order Order --migration --factory
 php artisan module:make-request Order StoreOrder
 
-
 # 3. Run, inspect and test it
 php artisan module:migrate Order
 php artisan module:route-list Order
@@ -53,7 +75,7 @@ php artisan module:delete Order --force
 
 ## Module structure
 
-```
+```text
 Modules/Order/
 ├── module.json
 ├── composer.json
@@ -84,7 +106,7 @@ Every module is autoloaded through PSR-4 mappings that `module:make` adds to you
 
 Commands with an optional `{module?}` argument run on **all enabled modules** when no name is given. Module names are matched forgivingly (`blog`, `Blog`, `task-manager/task`) by every command except `enable` and `disable`, which need the exact name.
 
-The complete reference with every argument, option, behaviour and example is in **[laravel-modulith/en/commands](http://hamidheidarinia.github.io/laravel-modulith/en/commands/)**.
+The complete reference with every argument, option, behaviour and example is available in the [**Command Reference**](https://hamidheidarinia.github.io/laravel-modulith/en/commands/).
 
 ## Configuration
 
@@ -113,22 +135,24 @@ composer test:unit       # Module, ModuleManager, helpers
 composer test:feature    # Artisan commands and the service provider
 ```
 
-The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) and runs every test inside an isolated temporary directory, so it never touches real project files. To run the tests of nested modules in your own application, add the following test suite to your phpunit.xml file:
+The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) and runs every test inside an isolated temporary directory, so it never touches real project files.
 
-  ```xml
-  <testsuite name="Modules">
-      <directory>./Modules/*/tests</directory>
-      <directory>./Modules/*/*/tests</directory>
-  </testsuite>
-  ```
+To run the tests of nested modules in your own application, add the following test suite to your `phpunit.xml` file:
+
+```xml
+<testsuite name="Modules">
+    <directory>./Modules/*/tests</directory>
+    <directory>./Modules/*/*/tests</directory>
+</testsuite>
+```
 
 ## Documentation
 
 | Document | Audience |
 |---|---|
-| [laravel-modulith/en/commands](http://hamidheidarinia.github.io/laravel-modulith/en/commands) | Users — full command reference |
-| [laravel-modulith/en/developers](http://hamidheidarinia.github.io/laravel-modulith/en/developers) | Contributors — architecture, file-by-file specification and build order |
-| [CHANGELOG.md](CHANGELOG.md) | Everyone — release history |
+| [Command Reference](https://hamidheidarinia.github.io/laravel-modulith/en/commands/) | Users — full command reference |
+| [Developer Documentation](https://hamidheidarinia.github.io/laravel-modulith/en/developers/) | Contributors — architecture, file-by-file specification and build order |
+| CHANGELOG.md | Everyone — release history |
 
 ## Contributing
 
@@ -139,4 +163,4 @@ The suite uses [Orchestra Testbench](https://github.com/orchestral/testbench) an
 
 ## License
 
-Laravel Modulith is open-source software licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full license text.
+Laravel Modulith is open-source software licensed under the **MIT License**. See the LICENSE file for the full license text.
